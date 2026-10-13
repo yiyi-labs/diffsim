@@ -1,0 +1,20 @@
+split_seed: 30
+seeds: [11, 22, 33]
+models: [structured, lptn, fixed_conductance, structured_euler, gru, tnn]
+window: 512
+batch_size: 16
+learning_rate: 0.001
+epochs: 100
+steps_per_epoch: 24
+patience: 12
+validation_every: 5
+gradient_clip: 1.0
+threads: 4
+dt: 0.5
+initial_state: true_four_node_temperature_at_profile_start_only
+loss: temperature_MSE_divided_by_training_node_variance
+noise_input_std_fraction: 0.02
+initial_offset_c: 5.0
+observed_nodes: [1, 2, 3]
+sensor_period_s: 10.0
+threshold_c: 100.0

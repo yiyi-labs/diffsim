@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/wkirgsn/thermal-nn",
+  "commit": "6c3d245196a9b1b9fecc0161349a7521ef20340c",
+  "files": [
+    "LICENSE",
+    "NeuralOrdinaryDifferentialEq_torch.ipynb",
+    "README.md",
+    "TNN_pytorch.ipynb",
+    "TNN_tensorflow.ipynb",
+    "matlab/license.txt"
+  ]
+}

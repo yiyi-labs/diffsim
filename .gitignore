@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+data/raw/
+data/processed/
+artifacts/checkpoints/
+artifacts/predictions/
+artifacts/logs/
+frontend/dist/
+.cache/
+*.zip

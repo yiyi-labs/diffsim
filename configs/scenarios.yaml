@@ -1,0 +1,21 @@
+source_kinds: [REAL, MODEL, SYNTHETIC]
+nominal_dt_s: 0.5
+branch_horizon_s: 600
+coolant_delta_c: -5
+threshold_c: 100
+threshold_scope: course_demo_only
+input_noise_fraction_of_train_std: 0.02
+initial_temperature_offset_c: 5
+observer:
+  hidden_nodes: [pm]
+  stator_sample_period_s: 10
+  q_density_candidates: [0.0001, 0.001, 0.01]
+  r_variance_assumption: 1.0
+  initial_state: all_four_temperatures_known
+heat_pde:
+  length_m: 1
+  alpha_m2_per_s: 0.05
+  grids: [65, 129, 257]
+  boundary: homogeneous_dirichlet_for_temperature_excess
+  initial_modes: [30, 10]
+  source_kind: SYNTHETIC

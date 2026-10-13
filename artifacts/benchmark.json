@@ -1,0 +1,27 @@
+[
+  {
+    "model": "lptn",
+    "forward_backward_s": 0.029037000029347837,
+    "rollout_4096_s": 0.006453000009059906
+  },
+  {
+    "model": "structured",
+    "forward_backward_s": 0.01645320001989603,
+    "rollout_4096_s": 0.00640789995668456
+  },
+  {
+    "model": "structured_euler",
+    "forward_backward_s": 0.009203099994920194,
+    "rollout_4096_s": 0.005320099997334182
+  },
+  {
+    "model": "gru",
+    "forward_backward_s": 0.0401310000452213,
+    "rollout_4096_s": 0.05700970004545525
+  },
+  {
+    "model": "tnn",
+    "forward_backward_s": 0.0564936000155285,
+    "rollout_4096_s": 0.20137379999505356
+  }
+]

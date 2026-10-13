@@ -7,6 +7,11 @@ from . import ROOT
 from .data import metadata, load_profile, dump, sha256
 from .models import create_model, rollout
 
+def atomic_checkpoint(value,path):
+    temporary=path.with_suffix('.tmp')
+    torch.save(value,temporary)
+    temporary.replace(path)
+
 def batch(profiles,rng,B,W):
     xs=[]; ys=[]
     valid=[p for p in profiles if len(p[0])>W]
@@ -32,10 +37,20 @@ def train(name,seed,cfg,resume=False):
     scale=torch.tensor(metadata('normalization')['target_std'])
     directory=ROOT/'artifacts/checkpoints'; directory.mkdir(parents=True,exist_ok=True)
     path=directory/f'{name}_{seed}.pt'; latest=directory/f'{name}_{seed}_latest.pt'
-    best=float('inf'); start_epoch=0; stale=0; history=[]; start=time.perf_counter()
-    if resume and latest.exists():
+    best=float('inf'); start_epoch=0; stale=0; history=[]; elapsed_before=0.; start=time.perf_counter()
+    if resume:
+        if not latest.exists(): raise FileNotFoundError(f'No recovery checkpoint: {latest}')
         s=torch.load(latest,weights_only=False); model.load_state_dict(s['state_dict']); optimizer.load_state_dict(s['optimizer'])
+        if 'config' in s and (s['config']!=cfg or s['model']!=name or s['seed']!=seed):
+            raise ValueError('Recovery configuration differs from the saved run')
         start_epoch=s['epoch']+1; best=s['best']; history=s['history']; rng.bit_generator.state=s['rng_state']; torch.set_rng_state(s['torch_rng'])
+        running_best=float('inf')
+        for record in history:
+            if 'validation_macro_mae' in record:
+                if record['validation_macro_mae']<running_best: running_best=record['validation_macro_mae']; stale=0
+                else: stale+=cfg['validation_every']
+        elapsed_before=s.get('elapsed_s',history[-1]['elapsed_s'] if history else 0.)
+        if stale>=cfg['patience']: return path
     print(json.dumps({'event':'start','model':name,'seed':seed,'parameters':sum(p.numel() for p in model.parameters())}),flush=True)
     for epoch in range(start_epoch,cfg['epochs']):
         model.train(); losses=[]
@@ -47,21 +62,22 @@ def train(name,seed,cfg,resume=False):
             if not torch.isfinite(loss): raise RuntimeError(f'Nonfinite training loss: {name}/{seed}/{epoch}')
             loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(),cfg['gradient_clip']); optimizer.step()
             losses.append(float(loss.detach()))
-        record={'epoch':epoch,'loss':float(np.mean(losses)),'window':W,'elapsed_s':time.perf_counter()-start}
+        record={'epoch':epoch,'loss':float(np.mean(losses)),'window':W,'elapsed_s':elapsed_before+time.perf_counter()-start}
         if epoch%cfg['validation_every']==0 or epoch==cfg['epochs']-1:
             value=validate(model,split['validation']); record['validation_macro_mae']=value
             if value<best:
                 best=value; stale=0
                 checkpoint={'state_dict':model.state_dict(),'model':name,'seed':seed,'epoch':epoch,'validation_macro_mae':value,
                             'config':cfg,'data_sha256':metadata('data_manifest')['sha256'],'splits':split,'normalization':metadata('normalization'),
-                            'training_seconds':time.perf_counter()-start,'torch':torch.__version__,'device':'cpu',
+                            'training_seconds':elapsed_before+time.perf_counter()-start,'torch':torch.__version__,'device':'cpu',
                             'code_commit':subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout.strip() or 'uncommitted',
                             'code_sha256':{str(p.relative_to(ROOT)):sha256(p) for p in (ROOT/'src/thermotwin').glob('*.py')},
                             'parameters':sum(p.numel() for p in model.parameters())}
-                torch.save(checkpoint,path)
+                atomic_checkpoint(checkpoint,path)
             else: stale+=cfg['validation_every']
         history.append(record)
-        torch.save({'state_dict':model.state_dict(),'optimizer':optimizer.state_dict(),'epoch':epoch,'best':best,'history':history,'rng_state':rng.bit_generator.state,'torch_rng':torch.get_rng_state()},latest)
+        atomic_checkpoint({'state_dict':model.state_dict(),'optimizer':optimizer.state_dict(),'epoch':epoch,'best':best,'history':history,'rng_state':rng.bit_generator.state,'torch_rng':torch.get_rng_state(),
+                           'config':cfg,'model':name,'seed':seed,'stale':stale,'elapsed_s':elapsed_before+time.perf_counter()-start},latest)
         dump(ROOT/f'artifacts/training/{name}_{seed}.json',history)
         print(json.dumps({'model':name,'seed':seed,**record}),flush=True)
         if stale>=cfg['patience']: break

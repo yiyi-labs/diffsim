@@ -1,0 +1,6 @@
+{
+  "profile": 20,
+  "samples": 43971,
+  "max_difference_c": 0.006093283919994974,
+  "scope": "same learned parameters, same zero-order-held inputs, full validation profile"
+}

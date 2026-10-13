@@ -14,6 +14,11 @@ selected=json.loads((root/'artifacts/selected_model.json').read_text())
 diagnostics=json.loads((root/'artifacts/diagnostics.json').read_text())
 numerical=json.loads((root/'artifacts/numerical_validation.json').read_text())
 smoke=json.loads((root/'artifacts/api_smoke.json').read_text())
+startup=json.loads((root/'artifacts/startup_validation.json').read_text())
+import xml.etree.ElementTree as ET
+test_suites=ET.parse(root/'artifacts/test-results.xml').getroot()
+test_count=sum(int(s.attrib.get('tests',0)) for s in test_suites.iter('testsuite'))
+test_failures=sum(int(s.attrib.get('failures',0))+int(s.attrib.get('errors',0)) for s in test_suites.iter('testsuite'))
 run=next(r for r in result['runs'] if r['model']==selected['model'] and r['seed']==selected['seed'])
 figdir=root/'artifacts/figures';figdir.mkdir(parents=True,exist_ok=True)
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'axes.spines.top':False,'axes.spines.right':False,'axes.labelcolor':'#375965','text.color':'#264551','axes.edgecolor':'#a5b7bd','grid.color':'#e6eeee','figure.facecolor':'white'})
@@ -52,7 +57,7 @@ text=f'''# ThermoTwin Lab 实施与实验交付报告
 
 ## 完成内容
 
-研究方案升级后，已实现可审计数据流水线、五种训练模型和初值保持参考、三个随机种子、完整 profile 开环评估、减少训练数据实验、初值与输入噪声扰动、部分观测估计、局部敏感度、联合工况支持范围、三维交互、课程实验及离线启动。新增方法的作用通过对照检验，不预设其一定优于现有方法。
+研究方案升级后，已实现可审计数据流水线、基线、主模型、必要消融和初值保持参考、三个随机种子、完整 profile 开环评估、减少训练数据实验、初值与输入噪声扰动、部分观测估计、局部敏感度、联合工况支持范围、三维交互、课程实验及离线启动。新增方法的作用通过对照检验，不预设其一定优于现有方法。
 
 数据官方第3版，CC BY-SA 4.0，实际1,330,816行、69个profile。原始 SHA256：`{result['data_sha256']}`。49组训练、10组验证、10组测试；测试共 {sum(p['samples'] for p in run['profiles'].values()):,} 行。最长测试连续滚动 {max(p['duration_s'] for p in run['profiles'].values())/3600:.2f} 小时。
 
@@ -74,7 +79,7 @@ text=f'''# ThermoTwin Lab 实施与实验交付报告
 
 ## 失败与结论边界
 
-{' '.join(warnings)} 全部实验共有 {sum(r['failures'] for r in result['runs'])} 个模型种子工况组合达到预定义计算失败条件。计算未发散不代表精度合格。Euler与指数积分的拟合差异由结果表报告；只有冻结参数的独立参考实验能单独归因积分误差。
+{' '.join(warnings)} 全部实验共有 {sum(r['failures'] for r in result['runs'])} 个模型种子工况组合达到预定义计算失败条件。计算未发散不代表精度合格。Euler与指数积分的拟合差异由结果表报告；只有冻结参数的独立参考实验能单独归因积分误差。原始0.5秒采样下两者精度几乎相同，因此不支持“指数积分改善拟合精度”的结论。条件热导模型优于严格固定热导消融，但这仍是同一电机、当前预算与划分内的证据。
 
 ![最差工况](../artifacts/figures/worst_profile.png)
 
@@ -87,6 +92,8 @@ text=f'''# ThermoTwin Lab 实施与实验交付报告
 
 ## 数学与数值验证
 
+自动检查共 {test_count} 项，失败或错误 {test_failures} 项。中断恢复测试对比连续训练的每个参数和每轮损失，确认恢复优化器、随机数和早停计数后逐项一致。
+
 单节点、常数平衡、奇异A、热交换抵消、对称正参数、梯度有限差分、逐帧对齐、分块连续性、隐藏目标隔离、输入保持无未来读取、PDE最大值与能量衰减等由 tests 自动检查。单节点指数推进误差为浮点量级；不能转述为真实电机预测零误差。
 
 空间误差从 {space[0]['semidiscrete_error_c']:.6f} 降至 {space[-1]['semidiscrete_error_c']:.6f}℃；步长减半时后向Euler误差约减半。绝热常数模态的V变化约 {numerical['adiabatic_constant_mode_change']:.2e}。冻结实测模型参数的积分器诊断见 artifacts/diagnostics.json。
@@ -94,6 +101,10 @@ text=f'''# ThermoTwin Lab 实施与实验交付报告
 ![收敛实验](../artifacts/figures/pde_convergence.png)
 
 ## 运行与性能
+
+页面统一为工作台：实测控制、三维温度、四节点读数、温度和转速曲线共享状态，解释与未来分支同页显示；课程和评估原位展开，顶部仅滚动定位。
+
+独立启动实验从静止求解电气、机械和温度状态，允许电压爬升、惯量与黏性负载变化。默认1秒转速 {startup['rpm_at_1s']:.2f}rpm，10秒 {startup['rpm_at_10s']:.2f}rpm；Radau与DOP853最大转速差 {startup['radau_dop853_max_error']['rpm']:.2e}rpm，能量平衡残差 {startup['energy_balance_error_j']:.2e}J。它是合成教学等效电机，未标定为实测PMSM。详细推导与验证入口见 algorithm_validation.md。
 
 启动：`.\\scripts\\start_demo.ps1`。导入、数学验证、训练、评估、导出命令见 README。数据、模型和前端资源本地保存，演示不依赖网络或现场训练。
 

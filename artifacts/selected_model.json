@@ -1,0 +1,6 @@
+{
+  "model": "structured",
+  "seed": 33,
+  "selection": "validation macro MAE only",
+  "model_hash": "2eff64fe08a68dc1feffe4ba85a215b38007f3682dc14d31b2953cc85c8ce33b"
+}

@@ -15,3 +15,7 @@
 本项目实现改动：固定参考尺度、主模型系数只依赖输入、对称热耦合组装、仿射并行前缀、无裁剪受控消融、可追溯情景分支及课程实验。
 
 本项目实验发现必须以 artifacts/evaluation.json 和最终报告为准。论文阅读、开源复用和结构残差为零本身均不构成实测创新发现。
+
+## 启动转速的独立教学扩展
+
+[University of Michigan CTMS: DC Motor Speed — System Modeling](https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling) 给出了电枢等效电路、反电动势与转动惯量的经典状态方程。本项目独立实现这些方程，加入温度电阻反馈、黏性负载与能量诊断；所有参数为教学设定，没有把该等效直流模型称为实测PMSM的完整电磁模型。

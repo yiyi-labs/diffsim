@@ -1,0 +1,32 @@
+{
+  "source_kind": "SYNTHETIC",
+  "linear_closed_form_max_error_i_omega": [
+    2.0945734036104113e-09,
+    1.619443423805933e-08
+  ],
+  "radau_dop853_max_error": {
+    "rpm": 5.540060854514195e-07,
+    "current_a": 4.603154080129457e-07,
+    "temperature_c": 4.492758165497435e-09,
+    "angle_rad": 4.672733666666318e-08
+  },
+  "energy_balance_error_j": 8.851418442645809e-08,
+  "rk4_convergence": [
+    {
+      "dt_s": 0.02,
+      "final_temperature_error_c": 0.000754795142128728
+    },
+    {
+      "dt_s": 0.01,
+      "final_temperature_error_c": 3.5547738590935296e-05
+    },
+    {
+      "dt_s": 0.005,
+      "final_temperature_error_c": 1.9485949991349116e-06
+    }
+  ],
+  "initial_rpm": 0.0,
+  "rpm_at_1s": 244.7574220679909,
+  "rpm_at_10s": 1553.4658845261895,
+  "rpm_at_30s": 1604.1682201621068
+}

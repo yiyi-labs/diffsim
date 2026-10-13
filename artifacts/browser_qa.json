@@ -1,0 +1,46 @@
+{
+  "screens": [
+    {
+      "fps": "60.0",
+      "height": 1080,
+      "overflow": false,
+      "width": 1920
+    },
+    {
+      "fps": "60.0",
+      "height": 768,
+      "overflow": false,
+      "width": 1366
+    },
+    {
+      "fps": "60.0",
+      "height": 800,
+      "overflow": false,
+      "width": 570
+    }
+  ],
+  "checks": {
+    "shared_node": true,
+    "hidden_observation": "永磁体\nPM\n72.9℃\n实测 —\n残差 —",
+    "branch": "计算起点 866 s · 冷却液变化 -5.0 ℃\n永磁体 · 终点变化 -1.67 ℃\n\n冷却敏感度 0.332 ℃/℃\n\n推演时域内未越过演示阈值\n\n输入保持下的冷却液温度干预，非实机因果验证。无对应实测干预真值。",
+    "startup_at_3s": "ROTOR SPEED\n937rpm\n\n236.8 rpm/s · 3.00 s",
+    "retained_replay_index": "1732",
+    "startup_paused_angle_unchanged": true,
+    "startup_completed": "ROTOR SPEED\n1604rpm\n\n-0.4 rpm/s · 30.00 s",
+    "reset_to_rest": "ROTOR SPEED\n0rpm\n\n0.0 rpm/s · 0.00 s",
+    "result_rows": 10,
+    "default_evaluation": "structured / seed 33"
+  },
+  "playback_1x": {
+    "wall_seconds": 52.154,
+    "simulation_seconds": 52,
+    "sample_interval_s": 0.5
+  },
+  "checked_at": "2026-10-13T03:34:19.384Z",
+  "console_errors": [],
+  "final_layout": {
+    "height": 768,
+    "overflow": false,
+    "width": 1366
+  }
+}

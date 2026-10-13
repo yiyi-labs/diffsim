@@ -35,6 +35,8 @@ def test_observer_mask_psd():
 
 def test_course_endpoints():
     client=TestClient(app)
-    for path in ['ode','pde','electrothermal','stability']:
+    for path in ['ode','pde','electrothermal','stability','startup']:
         r=client.get('/api/experiments/'+path);assert r.status_code==200
     assert client.get('/api/experiments/pde?n=100000').status_code==422
+    assert client.get('/api/experiments/startup?inertia=0').status_code==422
+    assert client.get('/api/experiments/startup?voltage=nan').status_code==422

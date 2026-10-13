@@ -3,13 +3,13 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 
 const labels=['永磁体','定子轭','定子齿','定子绕组'];
-export function Scene({temperatures,selected,onSelect,explode,slice,links,rpm,internal}:{temperatures:number[],selected:number,onSelect:(n:number)=>void,explode:boolean,slice:boolean,links:boolean,rpm:number,internal?:number[][]}){
- const host=useRef<HTMLDivElement>(null); const current=useRef({temperatures,selected,onSelect,explode,slice,links,rpm,internal});
- current.current={temperatures,selected,onSelect,explode,slice,links,rpm,internal};
+export function Scene({temperatures,selected,onSelect,explode,slice,links,rpm,active=false,angle,internal}:{temperatures:number[],selected:number,onSelect:(n:number)=>void,explode:boolean,slice:boolean,links:boolean,rpm:number,active?:boolean,angle?:number,internal?:number[][]}){
+ const host=useRef<HTMLDivElement>(null); const current=useRef({temperatures,selected,onSelect,explode,slice,links,rpm,active,angle,internal});
+ current.current={temperatures,selected,onSelect,explode,slice,links,rpm,active,angle,internal};
  useEffect(()=>{
-  const el=host.current!; const scene=new THREE.Scene(); scene.background=new THREE.Color('#101e2b');
+  const el=host.current!; const scene=new THREE.Scene();
   const camera=new THREE.PerspectiveCamera(38,el.clientWidth/el.clientHeight,.1,100);camera.position.set(5.5,4.5,6.5);
-  const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(el.clientWidth,el.clientHeight);el.appendChild(renderer.domElement);
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(el.clientWidth,el.clientHeight);el.appendChild(renderer.domElement);
   const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.minDistance=4;orbit.maxDistance=14;
   scene.add(new THREE.AmbientLight(0xb7d1e8,2));const key=new THREE.DirectionalLight(0xffffff,4);key.position.set(4,6,5);scene.add(key);
   const rim=new THREE.DirectionalLight(0x52d2ce,3);rim.position.set(-4,1,-4);scene.add(rim);
@@ -35,11 +35,14 @@ export function Scene({temperatures,selected,onSelect,explode,slice,links,rpm,in
   let frame=0;let last=performance.now();let count=0;let mark=last; const color=new THREE.Color();
   const animate=(now:number)=>{frame=requestAnimationFrame(animate);const p=current.current;const delta=Math.min((now-last)/1000,.05);last=now;
    parts.forEach((part,i)=>{const target=p.explode?(i-1.5)*1.55:0;part.position.x+=(target-part.position.x)*.12;});
-   parts[0].rotation.x+=Math.sign(p.rpm)*Math.min(Math.abs(p.rpm)/6000,1)*delta*.8;
+   // Linear signed mapping without RPM clipping; synthetic startup uses integrated angle.
+   if(p.angle!==undefined)parts[0].rotation.x=p.angle;
+   else if(p.active)parts[0].rotation.x+=p.rpm*(2*Math.PI/60)/200*delta;
+   el.dataset.rotorAngle=parts[0].rotation.x.toFixed(6);el.dataset.rpm=String(p.rpm);el.dataset.active=String(p.active);
    meshes.forEach(m=>{const node=m.userData.node;if(node>=0){const mat=m.material as THREE.MeshStandardMaterial;const temperature=p.temperatures[node]??20;const f=Math.max(0,Math.min(1,(temperature-20)/120));color.setHSL(.49*(1-f),.7,.53);mat.color.copy(color);mat.emissive.copy(color).multiplyScalar(p.selected===node?.24:.035);m.visible=!(p.slice&&m.position.z>.2);}});
    casing.visible=!p.slice;
    const locations=[new THREE.Vector3(parts[0].position.x,.6,0),new THREE.Vector3(parts[1].position.x,1.55,0),new THREE.Vector3(parts[2].position.x,.9,.6),new THREE.Vector3(parts[3].position.x,1.1,-.8)];
-   markers.forEach((s,i)=>s.position.copy(locations[i]).add(new THREE.Vector3(0,.45,0)));
+   markers.forEach((s,i)=>{s.position.copy(locations[i]).add(new THREE.Vector3(0,.45,0));s.visible=p.explode||p.selected===i;});
    arrowGroup.visible=p.links;
    arrows.forEach((a,j)=>{const [i,k]=pairList[j];const flow=p.internal?.[i]?.[k]??0;const start=flow>=0?locations[k]:locations[i],end=flow>=0?locations[i]:locations[k];const vector=end.clone().sub(start);const length=vector.length();a.position.copy(start);a.setDirection(vector.normalize());a.setLength(Math.max(length,.01),.08+Math.min(Math.abs(flow)*8,.25),.04+Math.min(Math.abs(flow)*3,.1));a.visible=Math.abs(flow)>1e-6;});
    orbit.update();renderer.render(scene,camera);count++;if(now-mark>1500){(window as any).__thermoFps=count*1000/(now-mark);el.dataset.fps=((window as any).__thermoFps).toFixed(1);mark=now;count=0;}

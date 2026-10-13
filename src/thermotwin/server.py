@@ -13,6 +13,7 @@ from .models import rollout,explain
 from .training import load_checkpoint
 from .physics import solver_lab,heat_pde,electrothermal,stability_lab
 from .monitoring import observe
+from .startup import motor_startup
 
 torch.set_num_threads(4)
 app=FastAPI(title='ThermoTwin Lab',version='0.1.0')
@@ -107,7 +108,8 @@ def create_session(body:SessionRequest):
 def timeline(sid:str):
     s=get_session(sid); indices=np.unique(np.r_[np.arange(0,len(s['u']),max(1,len(s['u'])//1600)),len(s['u'])-1])
     obs=[[float(v) if show else None for v,show in zip(row,s['visible'])] for row in s['truth'][indices]]
-    return {'time_s':(indices*DT).tolist(),'prediction':s['prediction'][indices].tolist(),'observations':obs,'display_downsampled':True}
+    return {'time_s':(indices*DT).tolist(),'prediction':s['prediction'][indices].tolist(),'observations':obs,
+            'motor_speed_rpm':s['u'][indices,4].tolist(),'display_downsampled':True}
 
 @app.post('/api/sessions/{sid}/control')
 def control(sid:str,body:ControlRequest):
@@ -172,6 +174,11 @@ def pde(n:int=65,dt:float=.05,alpha:float=.05):
 def circuit(voltage:float=12.):
     if not 1<=voltage<=30: raise HTTPException(422,'电压须在 1 到 30 V')
     return {'feedback':electrothermal(voltage=voltage),'fixed':electrothermal(voltage=voltage,feedback=False)}
+
+@app.get('/api/experiments/startup')
+def startup(voltage:float=24.,ramp_s:float=1.,inertia:float=.02,load:float=0.):
+    try: return motor_startup(voltage,ramp_s,inertia,load)
+    except ValueError as e: raise HTTPException(422,str(e))
 
 @app.get('/api/results')
 def results():

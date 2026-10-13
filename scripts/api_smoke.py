@@ -15,7 +15,7 @@ for k in range(20):
 timeline=get(f'/sessions/{sid}/timeline');assert all(row[0] is None for row in timeline['observations'])
 t=time.perf_counter();branch=post(f'/sessions/{sid}/branches',{'index':1000,'mode':'coolant','horizon_s':600,'coolant_delta':-5});bt=time.perf_counter()-t
 assert branch['truth'] is None and len(branch['prediction'])>10
-for kind in ['ode','pde','electrothermal','stability']:get('/experiments/'+kind)
+for kind in ['ode','pde','electrothermal','stability','startup']:get('/experiments/'+kind)
 result={'profile_load_seconds':load,'control_median_ms':statistics.median(times)*1000,'control_max_ms':max(times)*1000,'branch_600s_ms':bt*1000,
         'sample_state':state,'branch_final_delta_c':branch['delta_final_c'],'health':'passed','all_teaching_endpoints':'passed','hidden_observation_contract':'passed'}
 (root/'artifacts/api_smoke.json').write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding='utf-8');print(json.dumps({k:v for k,v in result.items() if k!='sample_state'},indent=2))

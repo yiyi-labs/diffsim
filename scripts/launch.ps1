@@ -1,6 +1,7 @@
 ﻿# One-click launcher for the ThermoTwin report (called by start.bat).
 param([int]$Port = 18765, [switch]$NoBrowser)
-$ErrorActionPreference = 'Stop'
+# native tools write progress to stderr; failures are detected via $LASTEXITCODE
+$ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $root
@@ -37,14 +38,14 @@ if ($busy) { Stop-WithMessage "端口 $Port 已被其他程序占用，可改用
 if (-not (Test-Path -LiteralPath $py)) {
     Write-Host '  [1/3] 首次运行：创建 Python 虚拟环境 .venv（需要 Python 3.10）'
     $base = $null
-    if (Get-Command py -ErrorAction SilentlyContinue) { & py -3.10 -c "import sys" 2>$null; if ($LASTEXITCODE -eq 0) { $base = @('py', '-3.10') } }
+    if (Get-Command py -ErrorAction SilentlyContinue) { & py -3.10 -c "import sys" 2>&1 | Out-Null; if ($LASTEXITCODE -eq 0) { $base = @('py', '-3.10') } }
     if (-not $base -and (Get-Command python -ErrorAction SilentlyContinue)) { $base = @('python') }
     if (-not $base) { Stop-WithMessage '未找到 Python，请先安装 Python 3.10：https://www.python.org/downloads/' }
     $exe = $base[0]; $rest = @($base | Select-Object -Skip 1)
     & $exe @rest -m venv --system-site-packages .venv
     if ($LASTEXITCODE -ne 0) { Stop-WithMessage '创建虚拟环境失败' }
 }
-& $py -c "import fastapi, uvicorn, torch, scipy, numpy" 2>$null
+& $py -c "import fastapi, uvicorn, torch, scipy, numpy" 2>&1 | Out-Null
 if ($LASTEXITCODE -ne 0) {
     Write-Host '  [1/3] 安装 Python 依赖（requirements-lock.txt，首次约需几分钟）'
     & $py -m pip install --disable-pip-version-check -r requirements-lock.txt

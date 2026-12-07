@@ -1,26 +1,36 @@
 """Local-only API. Truth, allowed observations, and predictions are separate."""
-from pathlib import Path
 from typing import Literal
-import json, uuid, time
+import json, uuid
 import numpy as np
 import torch
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import Response
+import csv, io
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, FiniteFloat
 from . import ROOT, STATES, INPUTS, DT
-from .data import metadata,load_profile,sha256,support_distance
-from .models import rollout,explain
-from .training import load_checkpoint
+from .data import metadata,support_distance
+from .models import rollout
 from .physics import solver_lab,heat_pde,electrothermal,stability_lab
 from .monitoring import observe
 from .startup import motor_startup
+from .observability import sensor_study
+from .study import study_evidence
+from .integration import model_calculation
 
 torch.set_num_threads(4)
 app=FastAPI(title='ThermoTwin Lab',version='0.1.0')
-sessions={}
+from .sessions import sessions, get_session, state, timeline, create_session, require_thermal
+from .imports import import_csv, MAX_BYTES, observed_metrics
+from .registry import catalog, release, published_results
+from .modal import thermal_modes, pde_bridge
 
 class SessionRequest(BaseModel):
-    profile_id:int
+    profile_id:int|None=None
+    dataset_id:str|None=None
+    profile_key:str|None=None
+    model_id:str|None=None
+    initial_temperature:list[FiniteFloat|None]|None=Field(default=None,min_length=4,max_length=4)
     seed:Literal[11,22,33]|None=None
     visible:list[bool]=Field(default_factory=lambda:[True]*4,min_length=4,max_length=4)
 class ControlRequest(BaseModel):
@@ -33,45 +43,20 @@ class BranchRequest(BaseModel):
     horizon_s:float=Field(default=600,ge=.5,le=3600)
     threshold:float=Field(default=100,ge=20,le=200)
 
-def choose_seed():
-    selected=ROOT/'artifacts/selected_model.json'
-    if selected.exists(): return json.loads(selected.read_text())['seed']
-    candidates=[]
-    for seed in [11,22,33]:
-        path=ROOT/f'artifacts/checkpoints/structured_{seed}.pt'
-        if path.exists():
-            _,s=load_checkpoint('structured',seed); candidates.append((s['validation_macro_mae'],seed))
-    if not candidates: raise HTTPException(503,'尚无已训练模型，请先运行训练入口。')
-    return min(candidates)[1]
+class ObservabilityRequest(BaseModel):
+    index:int=Field(ge=0)
+    sensors:list[Literal[1,2,3]]=Field(default_factory=lambda:[1,2,3],max_length=3)
+    horizon_s:float=Field(default=600,ge=60,le=1800,allow_inf_nan=False)
 
-def get_session(sid):
-    if sid not in sessions: raise HTTPException(404,'会话不存在，请重新加载工况。')
-    return sessions[sid]
-
-def state(sid,k):
-    s=get_session(sid)
-    if not 0<=k<len(s['u']): raise HTTPException(422,'时间索引超出记录范围。')
-    visible=s['visible']; real=[float(v) if show else None for v,show in zip(s['truth'][k],visible)]
-    pred=s['prediction'][k]
-    calibration=ROOT/'artifacts/monitoring_calibration.json'
-    thresholds=json.loads(calibration.read_text())['seeds'].get(str(s['seed'])) if calibration.exists() else None
-    residual_alerts=[None]*4
-    if thresholds is not None:
-        window=np.abs(s['truth'][max(0,k-60):k+1]-s['prediction'][max(0,k-60):k+1])
-        residual_alerts=[bool(k>=60 and np.all(window[:,j]>thresholds[j])) if visible[j] else None for j in range(4)]
-    return {'session_id':sid,'scenario_id':'replay','profile_id':s['pid'],'sim_time_s':k*DT,'index':k,
-            'model_id':f'structured_{s["seed"]}','model_hash':s['hash'],'source_kind':'MODEL',
-            'inputs':dict(zip(INPUTS,s['u'][k].tolist())),'observation_mask':visible,
-            'temperatures':pred.tolist(),'observations':real,
-            'residuals':[float(a-b) if a is not None else None for a,b in zip(real,pred)],
-            'persistent_residual_alerts':residual_alerts,'residual_threshold_c':thresholds,'residual_rule':'30 s consecutive exceedance of validation P95 absolute residual; visible observations only',
-            'contributions':explain(s['model'],s['u'][k],pred),
-            'uncertainty_kind':'ensemble_disagreement' if len(s['ensemble'])>1 else 'unavailable',
-            'model_std':np.std(s['ensemble'][:,k],axis=0).tolist() if len(s['ensemble'])>1 else None,
-            'support_distance':float(s['support'][k]),'support_status':'in_training_range' if s['support'][k]<=s['support_limit'] else 'unvalidated_extrapolation'}
+class CalculationRequest(BaseModel):
+    index:int=Field(ge=0)
+    h_s:Literal[0.5,5,50,500]=0.5
 
 @app.get('/api/health')
 def health(): return {'status':'ok','service':'thermotwin','real_data':(ROOT/'data/manifests/data_manifest.json').exists(),'offline':True}
+
+@app.get('/api/study')
+def study(): return study_evidence()
 
 @app.get('/api/profiles')
 def profiles():
@@ -80,36 +65,16 @@ def profiles():
             'source':m['source'],'sha256':m['sha256'],'license':'CC BY-SA 4.0','state_order':STATES}
 
 @app.get('/api/models')
-def models():
-    rows=[]
-    for p in (ROOT/'artifacts/checkpoints').glob('*.pt'):
-        if p.stem.endswith('_latest'):continue
-        s=torch.load(p,map_location='cpu',weights_only=False)
-        rows.append({'id':p.stem,'model':s['model'],'seed':s['seed'],'validation_mae':s['validation_macro_mae'],'epoch':s['epoch']})
-    return rows
+def models(): return catalog()
+
+@app.get('/api/release')
+def current_release(): return release()
 
 @app.post('/api/sessions')
-def create_session(body:SessionRequest):
-    if not (ROOT/f'data/processed/profile_{body.profile_id}.npz').exists(): raise HTTPException(404,'未知工况')
-    if len(sessions)>=6: sessions.pop(next(iter(sessions)))
-    seed=body.seed or choose_seed(); model,checkpoint=load_checkpoint('structured',seed)
-    u,truth=load_profile(body.profile_id); started=time.perf_counter(); pred=rollout(model,u,truth[0]); ensemble=[pred]
-    for other in [11,22,33]:
-        if other!=seed and (ROOT/f'artifacts/checkpoints/structured_{other}.pt').exists():
-            member,_=load_checkpoint('structured',other); ensemble.append(rollout(member,u,truth[0]))
-    sid=uuid.uuid4().hex
-    sessions[sid]={'pid':body.profile_id,'u':u,'truth':truth,'prediction':pred,'model':model,'seed':seed,'ensemble':np.array(ensemble),
-                   'visible':body.visible,'hash':sha256(ROOT/f'artifacts/checkpoints/structured_{seed}.pt'),
-                   'support':support_distance(u),'support_limit':metadata('normalization')['support_distance_p99']}
-    return {'session_id':sid,'samples':len(u),'dt_s':DT,'inference_seconds':time.perf_counter()-started,
-            'initial_state_permission':'all four measured temperatures at t0 only','state':state(sid,0),'timeline':timeline(sid)}
+def session_endpoint(body:SessionRequest): return create_session(body)
 
 @app.get('/api/sessions/{sid}/timeline')
-def timeline(sid:str):
-    s=get_session(sid); indices=np.unique(np.r_[np.arange(0,len(s['u']),max(1,len(s['u'])//1600)),len(s['u'])-1])
-    obs=[[float(v) if show else None for v,show in zip(row,s['visible'])] for row in s['truth'][indices]]
-    return {'time_s':(indices*DT).tolist(),'prediction':s['prediction'][indices].tolist(),'observations':obs,
-            'motor_speed_rpm':s['u'][indices,4].tolist(),'display_downsampled':True}
+def timeline_endpoint(sid:str): return timeline(sid)
 
 @app.post('/api/sessions/{sid}/control')
 def control(sid:str,body:ControlRequest):
@@ -119,7 +84,7 @@ def control(sid:str,body:ControlRequest):
 
 @app.post('/api/sessions/{sid}/branches')
 def branches(sid:str,body:BranchRequest):
-    s=get_session(sid); k=body.index
+    s=get_session(sid); require_thermal(s); k=body.index
     if not 0<=k<len(s['u']): raise HTTPException(422,'时间索引超出范围')
     count=int(body.horizon_s/DT)+1; initial=s['prediction'][k]
     if body.mode=='recorded': future=s['u'][k:k+count].copy()
@@ -141,19 +106,42 @@ def branches(sid:str,body:BranchRequest):
             'support_status':'unvalidated_extrapolation' if np.max(dist)>s['support_limit'] else 'in_training_range',
             'assumption':{'recorded':'已知输入条件下的离线预测','hold':'当前外部输入保持假设','coolant':'输入保持下的冷却液温度干预，非实机因果验证'}[body.mode]}
 
+@app.post('/api/sessions/{sid}/calculation')
+def calculation(sid:str,body:CalculationRequest):
+    s=get_session(sid); require_thermal(s)
+    if body.index>=len(s['u']): raise HTTPException(422,'时间索引超出记录范围。')
+    result=model_calculation(s['model'],s['u'][body.index],s['prediction'][body.index],body.h_s)
+    result.update({'index':body.index,'origin_time_s':body.index*DT,'profile_id':s['pid'],
+                   'model_hash':s['hash'],'measured_truth_used':False})
+    return result
+
 @app.post('/api/sessions/{sid}/observer')
 def observer(sid:str):
-    s=get_session(sid); mask=np.zeros_like(s['truth'],dtype=bool); mask[::20,1:]=True
+    s=get_session(sid); require_thermal(s)
+    mask=np.zeros_like(s['truth'],dtype=bool); mask[::20,1:]=True
+    mask &= np.isfinite(s['truth'])
+    if not mask[1:].any(): raise HTTPException(422,'此工况缺少可用的后续定子观测。')
     observations=np.where(mask,s['truth'],np.nan)
-    diag=ROOT/'artifacts/diagnostics.json'; calibration=json.loads(diag.read_text()).get('observer_calibration') if diag.exists() else None
+    diag=ROOT/'artifacts/diagnostics.json'; calibration=json.loads(diag.read_text()).get('observer_calibration') if diag.exists() and s['entry'].get('experiment_id') is None else None
     qden=calibration['selected']['q_density'] if calibration else .001
-    pred,var,innovation=observe(s['model'],s['u'],observations,mask,s['truth'][0],q_density=qden)
+    pred,var,innovation=observe(s['model'],s['u'],observations,mask,s['initial'],q_density=qden)
     ix=np.unique(np.r_[np.arange(0,len(pred),max(1,len(pred)//1200)),len(pred)-1])
     return {'time_s':(ix*DT).tolist(),'estimate':pred[ix].tolist(),'variance':var[ix].tolist(),
             'innovation':[[float(v) if np.isfinite(v) else None for v in row] for row in innovation[ix]],
-            'mask':'pm never updated; stator nodes observed every 10 s; true four-node initial state',
+            'mask':'pm never updated; available stator nodes observed every 10 s; same supplied initial state',
             'noise_assumption':f'Q continuous density {qden} C²/s, R 1 C²; '+('process density selected on validation, measurement variance assumed' if calibration else 'predefined demonstration settings')+'; not calibrated confidence',
-            'open_loop_mae':np.abs(s['prediction']-s['truth']).mean(0).tolist(),'observer_mae':np.abs(pred-s['truth']).mean(0).tolist()}
+            'open_loop_mae':observed_metrics(s['prediction'],s['truth'])['mae'],'observer_mae':observed_metrics(pred,s['truth'])['mae']}
+
+@app.post('/api/sessions/{sid}/observability')
+def observability(sid:str,body:ObservabilityRequest):
+    s=get_session(sid); require_thermal(s)
+    if body.index>=len(s['u']): raise HTTPException(422,'时间索引超出记录范围。')
+    with torch.no_grad():
+        A,_=s['model'].matrices(torch.tensor(s['u'][body.index:body.index+1],dtype=next(s['model'].parameters()).dtype))
+    result=sensor_study(A[0].double().numpy(),body.sensors,body.horizon_s)
+    result.update({'profile_id':s['pid'],'origin_time_s':body.index*DT,'model_id':s['entry']['model_id'],
+                   'model_hash':s['hash'],'source_kind':'MODEL','measured_truth_used':False})
+    return result
 
 @app.get('/api/experiments/ode')
 def ode(dt:float=5.,C:float=20.,g:float=1.,P:float=30.,initial:float=25.):
@@ -182,8 +170,13 @@ def startup(voltage:float=24.,ramp_s:float=1.,inertia:float=.02,load:float=0.):
 
 @app.get('/api/results')
 def results():
-    path=ROOT/'artifacts/evaluation.json'
-    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'runs':[],'summary':[],'status':'训练评估尚未冻结，暂无测试指标'}
+    return published_results()
+
+@app.get('/api/pipeline')
+def pipeline():
+    path=ROOT/'artifacts/inverse/pipeline.json'
+    if not path.exists(): raise HTTPException(404,'反问题流水线尚未运行：python scripts/inverse_pipeline.py')
+    return Response(path.read_bytes(),media_type='application/json')
 
 @app.get('/api/diagnostics')
 def diagnostics():
@@ -192,6 +185,49 @@ def diagnostics():
 
 @app.get('/api/research')
 def research():return {'title':'结构保持神经微分方程与可信干预','text':(ROOT/'docs/research_upgrade.md').read_text(encoding='utf-8')}
+
+@app.post('/api/datasets')
+async def upload_dataset(request:Request):
+    chunks=[]; size=0
+    async for chunk in request.stream():
+        size+=len(chunk)
+        if size>MAX_BYTES: raise HTTPException(413,'文件超过 50 MB，请拆分后上传。')
+        chunks.append(chunk)
+    try: return import_csv(b''.join(chunks))
+    except (ValueError,csv.Error) as e: raise HTTPException(422,str(e))
+
+@app.get('/api/datasets/template')
+def template():
+    columns=['profile_id','time_s']+INPUTS+STATES
+    rows=[['demo',k*.5,20,25,30,40,1000,0,30]+([30,30,30,30] if k==0 else ['']*4) for k in range(21)]
+    output=io.StringIO(); writer=csv.writer(output); writer.writerow(columns); writer.writerows(rows)
+    return Response('\ufeff'+output.getvalue(),media_type='text/csv',headers={'Content-Disposition':'attachment; filename="thermotwin-template.csv"'})
+
+@app.get('/api/sessions/{sid}/export')
+def export_session(sid:str):
+    s=get_session(sid); out=io.StringIO(); writer=csv.writer(out)
+    writer.writerow(['profile_id','time_s','source_time_s','model_id','model_hash']+[f'{n}_{suffix}' for n in STATES for suffix in ['prediction','observation','error']])
+    for k,(pred,truth) in enumerate(zip(s['prediction'],s['truth'])):
+        values=[]
+        for a,b in zip(pred,truth): values.extend([float(a),float(b) if np.isfinite(b) else '',float(a-b) if np.isfinite(b) else ''])
+        writer.writerow([s['pid'],k*DT,s['time_origin_s']+k*DT,s['entry']['model_id'],s['hash']]+values)
+    return Response('\ufeff'+out.getvalue(),media_type='text/csv',headers={'Content-Disposition':f'attachment; filename="prediction-{sid}.csv"'})
+
+@app.post('/api/sessions/{sid}/modes')
+def modes(sid:str,body:ObservabilityRequest):
+    s=get_session(sid); require_thermal(s)
+    if body.index>=len(s['u']): raise HTTPException(422,'时间索引超出记录范围。')
+    with torch.no_grad():
+        u=torch.tensor(s['u'][body.index],dtype=next(s['model'].parameters()).dtype)
+        A,_=s['model'].matrices(u); C,*_=s['model'].coefficients(u)
+    result=thermal_modes(A.double().numpy(),C.double().numpy(),body.horizon_s,body.sensors)
+    return {**result,'index':body.index,'origin_time_s':body.index*DT,'profile_id':s['pid'],
+            'model_id':s['entry']['model_id'],'model_hash':s['hash'],'measured_truth_used':False}
+
+@app.get('/api/experiments/bridge')
+def bridge(alpha:float=.05):
+    if not .005<=alpha<=.2: raise HTTPException(422,'参数超出教学范围。')
+    return pde_bridge(alpha)
 
 dist=ROOT/'frontend/dist'
 if dist.exists(): app.mount('/',StaticFiles(directory=str(dist),html=True),name='frontend')

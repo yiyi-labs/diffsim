@@ -1,0 +1,518 @@
+{
+  "passed": true,
+  "release": {
+    "model": "structured",
+    "seed": 33,
+    "experiment_id": null,
+    "model_id": "structured_33",
+    "model_hash": "2eff64fe08a68dc1feffe4ba85a215b38007f3682dc14d31b2953cc85c8ce33b",
+    "adopted": false,
+    "selection": "validation selected; single frozen test gate",
+    "data_sha256": "78f3d150f0f2ad9c5dc7ff24dd12c00d386ad530f48c1589ad24fcd88867d3ad"
+  },
+  "cases": 60,
+  "worst_dop853_error_c": 2.7318784567853527e-08,
+  "pde_grids": [
+    {
+      "nodes": 4,
+      "dx": 0.2,
+      "max_error_c": 0.5919907119501708
+    },
+    {
+      "nodes": 8,
+      "dx": 0.1111111111111111,
+      "max_error_c": 0.18907523878957733
+    },
+    {
+      "nodes": 16,
+      "dx": 0.058823529411764705,
+      "max_error_c": 0.05489316411241063
+    }
+  ],
+  "spatial_orders": [
+    1.941768993688521,
+    1.9446195654511738
+  ],
+  "rows": [
+    {
+      "seed": 11,
+      "profile": 36,
+      "index": 0,
+      "dop853_error_c": 8.89913409629628e-09,
+      "reconstruction_error": 3.797167181379679e-11,
+      "orthogonality_error": 2.220446049250313e-16
+    },
+    {
+      "seed": 11,
+      "profile": 36,
+      "index": 11304,
+      "dop853_error_c": 1.1450002723734087e-08,
+      "reconstruction_error": 4.008559283119606e-11,
+      "orthogonality_error": 6.65683466738615e-16
+    },
+    {
+      "seed": 11,
+      "profile": 20,
+      "index": 0,
+      "dop853_error_c": 1.3262732245777897e-08,
+      "reconstruction_error": 4.960982059182273e-11,
+      "orthogonality_error": 3.3306690738754696e-16
+    },
+    {
+      "seed": 11,
+      "profile": 20,
+      "index": 21985,
+      "dop853_error_c": 2.7501620980530106e-09,
+      "reconstruction_error": 1.8007056783175823e-11,
+      "orthogonality_error": 5.551115123125783e-16
+    },
+    {
+      "seed": 11,
+      "profile": 75,
+      "index": 0,
+      "dop853_error_c": 1.2960208684020813e-08,
+      "reconstruction_error": 5.8055545613944215e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 11,
+      "profile": 75,
+      "index": 6736,
+      "dop853_error_c": 1.274343441881598e-08,
+      "reconstruction_error": 4.983169779593233e-11,
+      "orthogonality_error": 6.661338147750939e-16
+    },
+    {
+      "seed": 11,
+      "profile": 26,
+      "index": 0,
+      "dop853_error_c": 2.3794207049121496e-08,
+      "reconstruction_error": 1.0607423316447151e-10,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 11,
+      "profile": 26,
+      "index": 8333,
+      "dop853_error_c": 2.1053558674211104e-08,
+      "reconstruction_error": 9.544615792167477e-11,
+      "orthogonality_error": 2.843886724124647e-16
+    },
+    {
+      "seed": 11,
+      "profile": 24,
+      "index": 0,
+      "dop853_error_c": 2.215647887382488e-08,
+      "reconstruction_error": 6.066571940979704e-11,
+      "orthogonality_error": 3.481853280953257e-16
+    },
+    {
+      "seed": 11,
+      "profile": 24,
+      "index": 7507,
+      "dop853_error_c": 1.0604978895045747e-08,
+      "reconstruction_error": 3.7173887666025474e-11,
+      "orthogonality_error": 1.9738950381567492e-16
+    },
+    {
+      "seed": 11,
+      "profile": 45,
+      "index": 0,
+      "dop853_error_c": 1.0426471241942181e-08,
+      "reconstruction_error": 4.361411232167711e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 11,
+      "profile": 45,
+      "index": 8571,
+      "dop853_error_c": 2.1935345984047672e-08,
+      "reconstruction_error": 8.862878269830232e-11,
+      "orthogonality_error": 1.760422875220939e-16
+    },
+    {
+      "seed": 11,
+      "profile": 54,
+      "index": 0,
+      "dop853_error_c": 1.942466987259195e-08,
+      "reconstruction_error": 9.462895311090902e-11,
+      "orthogonality_error": 2.9717849290771093e-16
+    },
+    {
+      "seed": 11,
+      "profile": 54,
+      "index": 5403,
+      "dop853_error_c": 1.3059437531381946e-08,
+      "reconstruction_error": 4.8785999979400474e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 11,
+      "profile": 73,
+      "index": 0,
+      "dop853_error_c": 1.6707238370550215e-08,
+      "reconstruction_error": 7.304174843084099e-11,
+      "orthogonality_error": 7.771561172376096e-16
+    },
+    {
+      "seed": 11,
+      "profile": 73,
+      "index": 8393,
+      "dop853_error_c": 1.5352036530913438e-08,
+      "reconstruction_error": 9.049902927743547e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 11,
+      "profile": 58,
+      "index": 0,
+      "dop853_error_c": 1.616034284168677e-08,
+      "reconstruction_error": 9.181955022696808e-11,
+      "orthogonality_error": 6.661338147750939e-16
+    },
+    {
+      "seed": 11,
+      "profile": 58,
+      "index": 16691,
+      "dop853_error_c": 1.0424894503202609e-08,
+      "reconstruction_error": 4.0888113207737664e-11,
+      "orthogonality_error": 6.2931718300969255e-16
+    },
+    {
+      "seed": 11,
+      "profile": 55,
+      "index": 0,
+      "dop853_error_c": 4.568238898272625e-09,
+      "reconstruction_error": 2.021762271486871e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 11,
+      "profile": 55,
+      "index": 5403,
+      "dop853_error_c": 1.8508411692153004e-08,
+      "reconstruction_error": 8.024445431048521e-11,
+      "orthogonality_error": 3.648641699702327e-16
+    },
+    {
+      "seed": 22,
+      "profile": 36,
+      "index": 0,
+      "dop853_error_c": 1.683102412997073e-08,
+      "reconstruction_error": 4.496408280429964e-11,
+      "orthogonality_error": 2.6731480327281017e-16
+    },
+    {
+      "seed": 22,
+      "profile": 36,
+      "index": 11304,
+      "dop853_error_c": 1.351773848412563e-08,
+      "reconstruction_error": 4.991001579038312e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 22,
+      "profile": 20,
+      "index": 0,
+      "dop853_error_c": 1.4944014470330558e-08,
+      "reconstruction_error": 5.668920975004932e-11,
+      "orthogonality_error": 8.881784197001252e-16
+    },
+    {
+      "seed": 22,
+      "profile": 20,
+      "index": 21985,
+      "dop853_error_c": 1.3605094828506026e-08,
+      "reconstruction_error": 7.415649518061063e-11,
+      "orthogonality_error": 3.3306690738754696e-16
+    },
+    {
+      "seed": 22,
+      "profile": 75,
+      "index": 0,
+      "dop853_error_c": 4.030012989986176e-09,
+      "reconstruction_error": 1.1481778635497042e-11,
+      "orthogonality_error": 2.3127667452940255e-16
+    },
+    {
+      "seed": 22,
+      "profile": 75,
+      "index": 6736,
+      "dop853_error_c": 2.3682167338279214e-08,
+      "reconstruction_error": 1.0302548484469876e-10,
+      "orthogonality_error": 4.334865604200021e-16
+    },
+    {
+      "seed": 22,
+      "profile": 26,
+      "index": 0,
+      "dop853_error_c": 2.5773781331395185e-08,
+      "reconstruction_error": 7.292306732423204e-11,
+      "orthogonality_error": 2.220446049250313e-16
+    },
+    {
+      "seed": 22,
+      "profile": 26,
+      "index": 8333,
+      "dop853_error_c": 1.840294805433018e-08,
+      "reconstruction_error": 7.233722822130861e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 22,
+      "profile": 24,
+      "index": 0,
+      "dop853_error_c": 7.1185581873578485e-09,
+      "reconstruction_error": 2.0956122254167653e-11,
+      "orthogonality_error": 2.220446049250313e-16
+    },
+    {
+      "seed": 22,
+      "profile": 24,
+      "index": 7507,
+      "dop853_error_c": 1.1765583618483788e-08,
+      "reconstruction_error": 4.872745176104365e-11,
+      "orthogonality_error": 2.990902546769535e-16
+    },
+    {
+      "seed": 22,
+      "profile": 45,
+      "index": 0,
+      "dop853_error_c": 7.924789491298156e-09,
+      "reconstruction_error": 3.461192443765526e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 22,
+      "profile": 45,
+      "index": 8571,
+      "dop853_error_c": 1.301609486858979e-08,
+      "reconstruction_error": 6.22519145607181e-11,
+      "orthogonality_error": 3.3306690738754696e-16
+    },
+    {
+      "seed": 22,
+      "profile": 54,
+      "index": 0,
+      "dop853_error_c": 1.1184256187846131e-08,
+      "reconstruction_error": 3.612165384511701e-11,
+      "orthogonality_error": 3.443329924537386e-16
+    },
+    {
+      "seed": 22,
+      "profile": 54,
+      "index": 5403,
+      "dop853_error_c": 2.4512445406799088e-08,
+      "reconstruction_error": 9.862044687836136e-11,
+      "orthogonality_error": 2.328379786086728e-16
+    },
+    {
+      "seed": 22,
+      "profile": 73,
+      "index": 0,
+      "dop853_error_c": 1.1715842518356112e-08,
+      "reconstruction_error": 5.753512900483204e-11,
+      "orthogonality_error": 3.7511212133485782e-16
+    },
+    {
+      "seed": 22,
+      "profile": 73,
+      "index": 8393,
+      "dop853_error_c": 1.943423111328002e-08,
+      "reconstruction_error": 9.594996758927055e-11,
+      "orthogonality_error": 4.6886105669442875e-16
+    },
+    {
+      "seed": 22,
+      "profile": 58,
+      "index": 0,
+      "dop853_error_c": 1.3588486336146843e-08,
+      "reconstruction_error": 5.6803943927069556e-11,
+      "orthogonality_error": 6.003247182331213e-16
+    },
+    {
+      "seed": 22,
+      "profile": 58,
+      "index": 16691,
+      "dop853_error_c": 2.2803783750191542e-08,
+      "reconstruction_error": 1.0656834789624092e-10,
+      "orthogonality_error": 3.3306690738754696e-16
+    },
+    {
+      "seed": 22,
+      "profile": 55,
+      "index": 0,
+      "dop853_error_c": 1.5011995646574405e-08,
+      "reconstruction_error": 7.27035935794984e-11,
+      "orthogonality_error": 1.1102230246251565e-15
+    },
+    {
+      "seed": 22,
+      "profile": 55,
+      "index": 5403,
+      "dop853_error_c": 7.436585791609218e-09,
+      "reconstruction_error": 3.746892336328744e-11,
+      "orthogonality_error": 3.569872431953362e-16
+    },
+    {
+      "seed": 33,
+      "profile": 36,
+      "index": 0,
+      "dop853_error_c": 1.5530366770377668e-08,
+      "reconstruction_error": 5.371985321855899e-11,
+      "orthogonality_error": 5.551115123125783e-16
+    },
+    {
+      "seed": 33,
+      "profile": 36,
+      "index": 11304,
+      "dop853_error_c": 1.200954910171581e-08,
+      "reconstruction_error": 5.031891483348039e-11,
+      "orthogonality_error": 5.551115123125783e-16
+    },
+    {
+      "seed": 33,
+      "profile": 20,
+      "index": 0,
+      "dop853_error_c": 1.0235089664689667e-08,
+      "reconstruction_error": 3.4926737283585974e-11,
+      "orthogonality_error": 2.8197798705532484e-16
+    },
+    {
+      "seed": 33,
+      "profile": 20,
+      "index": 21985,
+      "dop853_error_c": 1.501015001181827e-08,
+      "reconstruction_error": 9.166763181855941e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 33,
+      "profile": 75,
+      "index": 0,
+      "dop853_error_c": 5.619352316799109e-09,
+      "reconstruction_error": 1.9773731697175778e-11,
+      "orthogonality_error": 5.551115123125783e-16
+    },
+    {
+      "seed": 33,
+      "profile": 75,
+      "index": 6736,
+      "dop853_error_c": 2.382443975434967e-08,
+      "reconstruction_error": 9.05344930968166e-11,
+      "orthogonality_error": 3.3306690738754696e-16
+    },
+    {
+      "seed": 33,
+      "profile": 26,
+      "index": 0,
+      "dop853_error_c": 1.2733841092682496e-08,
+      "reconstruction_error": 5.532992120027558e-11,
+      "orthogonality_error": 4.769809730047658e-16
+    },
+    {
+      "seed": 33,
+      "profile": 26,
+      "index": 8333,
+      "dop853_error_c": 1.0158227037315726e-08,
+      "reconstruction_error": 4.231978266086567e-11,
+      "orthogonality_error": 6.661338147750939e-16
+    },
+    {
+      "seed": 33,
+      "profile": 24,
+      "index": 0,
+      "dop853_error_c": 1.907233770914729e-08,
+      "reconstruction_error": 9.593938577606709e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 33,
+      "profile": 24,
+      "index": 7507,
+      "dop853_error_c": 1.0366532299244113e-08,
+      "reconstruction_error": 5.650458486522458e-11,
+      "orthogonality_error": 2.220446049250313e-16
+    },
+    {
+      "seed": 33,
+      "profile": 45,
+      "index": 0,
+      "dop853_error_c": 1.0259676330726109e-08,
+      "reconstruction_error": 4.401627239775108e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 33,
+      "profile": 45,
+      "index": 8571,
+      "dop853_error_c": 2.7318784567853527e-08,
+      "reconstruction_error": 8.779406975717441e-11,
+      "orthogonality_error": 3.3306690738754696e-16
+    },
+    {
+      "seed": 33,
+      "profile": 54,
+      "index": 0,
+      "dop853_error_c": 1.3970252510375758e-08,
+      "reconstruction_error": 8.511598804245013e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 33,
+      "profile": 54,
+      "index": 5403,
+      "dop853_error_c": 1.9088002289890937e-08,
+      "reconstruction_error": 1.1183468213993297e-10,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 33,
+      "profile": 73,
+      "index": 0,
+      "dop853_error_c": 1.0957404317224473e-08,
+      "reconstruction_error": 6.701971703299003e-11,
+      "orthogonality_error": 6.661338147750939e-16
+    },
+    {
+      "seed": 33,
+      "profile": 73,
+      "index": 8393,
+      "dop853_error_c": 6.244712302816424e-09,
+      "reconstruction_error": 3.168575471446111e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 33,
+      "profile": 58,
+      "index": 0,
+      "dop853_error_c": 1.503460866913997e-08,
+      "reconstruction_error": 7.904189802676598e-11,
+      "orthogonality_error": 4.493150240467082e-16
+    },
+    {
+      "seed": 33,
+      "profile": 58,
+      "index": 16691,
+      "dop853_error_c": 9.556913926900279e-09,
+      "reconstruction_error": 5.490269436997375e-11,
+      "orthogonality_error": 5.551115123125783e-16
+    },
+    {
+      "seed": 33,
+      "profile": 55,
+      "index": 0,
+      "dop853_error_c": 5.160019966865548e-09,
+      "reconstruction_error": 2.3407983450879355e-11,
+      "orthogonality_error": 4.440892098500626e-16
+    },
+    {
+      "seed": 33,
+      "profile": 55,
+      "index": 5403,
+      "dop853_error_c": 1.9244780435911935e-08,
+      "reconstruction_error": 1.4310267901218587e-10,
+      "orthogonality_error": 4.1529697383829663e-16
+    }
+  ]
+}

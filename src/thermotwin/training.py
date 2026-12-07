@@ -32,10 +32,12 @@ def train(name,seed,cfg,resume=False):
     torch.set_num_threads(cfg['threads']); torch.manual_seed(seed); np.random.seed(seed); random.seed(seed)
     rng=np.random.default_rng(seed); split=metadata('splits')
     profiles=[load_profile(k) for k in split['train']]
-    model=create_model(name)
+    model=create_model(name,cfg) if 'width' in cfg else create_model(name)
     optimizer=torch.optim.AdamW(model.parameters(),lr=cfg['learning_rate'])
     scale=torch.tensor(metadata('normalization')['target_std'])
-    directory=ROOT/'artifacts/checkpoints'; directory.mkdir(parents=True,exist_ok=True)
+    run_id=cfg.get('experiment_id')
+    base=ROOT/'artifacts/experiments'/run_id if run_id else ROOT/'artifacts'
+    directory=base/'checkpoints'; directory.mkdir(parents=True,exist_ok=True)
     path=directory/f'{name}_{seed}.pt'; latest=directory/f'{name}_{seed}_latest.pt'
     best=float('inf'); start_epoch=0; stale=0; history=[]; elapsed_before=0.; start=time.perf_counter()
     if resume:
@@ -58,7 +60,8 @@ def train(name,seed,cfg,resume=False):
         W=cfg['window'] if epoch<cfg['epochs']*2//3 else cfg['window']*2
         for _ in range(cfg['steps_per_epoch']):
             u,y=batch(profiles,rng,cfg['batch_size'],W)
-            optimizer.zero_grad(); pred=model(u,y[:,0]); loss=((pred-y[:,1:])/scale).square().mean()
+            optimizer.zero_grad(); pred=model(u,y[:,0]); error=(pred-y[:,1:])/scale
+            loss=torch.nn.functional.huber_loss(error,torch.zeros_like(error),delta=.1) if cfg.get('loss')=='huber' else error.square().mean()
             if not torch.isfinite(loss): raise RuntimeError(f'Nonfinite training loss: {name}/{seed}/{epoch}')
             loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(),cfg['gradient_clip']); optimizer.step()
             losses.append(float(loss.detach()))
@@ -78,15 +81,16 @@ def train(name,seed,cfg,resume=False):
         history.append(record)
         atomic_checkpoint({'state_dict':model.state_dict(),'optimizer':optimizer.state_dict(),'epoch':epoch,'best':best,'history':history,'rng_state':rng.bit_generator.state,'torch_rng':torch.get_rng_state(),
                            'config':cfg,'model':name,'seed':seed,'stale':stale,'elapsed_s':elapsed_before+time.perf_counter()-start},latest)
-        dump(ROOT/f'artifacts/training/{name}_{seed}.json',history)
+        dump(base/f'training/{name}_{seed}.json',history)
         print(json.dumps({'model':name,'seed':seed,**record}),flush=True)
         if stale>=cfg['patience']: break
     return path
 
-def load_checkpoint(name,seed=11):
-    path=ROOT/f'artifacts/checkpoints/{name}_{seed}.pt'
+def load_checkpoint(name,seed=11,experiment_id=None):
+    base=ROOT/'artifacts/experiments'/experiment_id if experiment_id else ROOT/'artifacts'
+    path=base/f'checkpoints/{name}_{seed}.pt'
     s=torch.load(path,map_location='cpu',weights_only=False)
-    model=create_model(name); model.load_state_dict(s['state_dict']); model.eval()
+    model=create_model(s['model'],s.get('config')); model.load_state_dict(s['state_dict']); model.eval()
     return model,s
 
 if __name__=='__main__':

@@ -1,54 +1,43 @@
-# 升级后的实施与复现指南
+# 正式实施与复现指南
 
-本指南对应已经实施的 ThermoTwin Lab。原始参考指南保留在 original_implementation_guide.md，研究动机、数学假设、实际结果分别见 research_upgrade.md、math_model.md、final_report.md。
+## 启动与模型发布
 
-## 实施主线与课程约束
+在项目目录执行 `scripts/start_demo.cmd`，打开 http://127.0.0.1:18765/ 。可传入其他端口；原 8765 当前属于本机系统保留范围。此入口无需修改 PowerShell 执行策略，启动不训练、不下载。
 
-以“热传导守恒 → 集总四节点方程 → 条件正参数辨识 → 结构保持积分 → 实测验证 → 统一交互工作台”为主线。新增算法必须能解释它改善什么、如何做对照；没有证据时不宣称提高精度。课程基础覆盖一阶线性方程、初值问题、方程组、热传导定解问题、分离变量、极值与能量稳定性。
+使用项目 `.venv/Scripts/python.exe` 运行以下脚本：
 
-主线使用同一电机的实测数据。空间热传导、双向RL反馈与电机启动使用独立教学参数，界面标注SYNTHETIC。它们补足可验证的机理实验，不当作实测多物理场标定结果。
+- scripts/upgrade_models.py：12 配置搜索，seed 11 初筛，前二补齐 22、33；中断后重新运行从各实验 latest 恢复，完成配置不重复训练。
+- scripts/verify_integration.py：当前正式配置三种子 × 10 测试工况 × 3 起点 × 4 步长，共 360 例积分核验。
+- scripts/verify_upgrade.py：热模态独立 DOP853 核对、PDE 空间误差与收敛阶。
+- scripts/api_smoke.py --port 18765：服务启动后的接口核验。
+- scripts/freeze_report.py：读取当前正式发布结果生成报告和比较图。
+- scripts/project.py export：导出报告、数据清单、训练实验记录和验证证据，不含原始大数据与模型权重。
 
-## 运行已交付系统
+新实验按 experiment_id 保存在 artifacts/experiments，旧检查点不覆盖。完整配置及数据哈希在 protocol.json。验证集宏 MAE 至少改善 3%，PM/P95/最差工况不恶化，才冻结唯一候选进入测试；测试还要求推理耗时不超过基线两倍。未通过则保留旧模型，禁止用测试结果继续调参。
 
-在项目根目录运行 `.\scripts\start_demo.ps1`。系统只绑定本机127.0.0.1:8765，直接使用本地数据、已训练checkpoint和构建后的页面。`-NoBrowser`用于在当前终端运行并通过Ctrl+C停止。环境重建执行 `scripts/setup.ps1`，依赖锁为 requirements-lock.txt 与 frontend/package-lock.json。
+当前模型由 artifacts/release.json 指定；代表种子只按验证集选择。registry.published_results 是网页与报告的共同结果入口。legacy selected_model.json 保留为原始实验记录。新模型若采用，固定热导消融必须匹配新宽度、训练窗口和损失。
 
-统一工作台上，实测控制、三维电机、四节点温度、温度/转速曲线共享profile和时间。点击部件联动方程贡献；建立未来分支后直接叠加到温度轨迹。课程验证和评估证据原位展开，导航只定位，不重复渲染另一套驾驶舱。
+## 数据与文件契约
 
-## 数据处理
+内置数据按完整工况 49/10/10 划分，标准化只拟合训练集。七运行输入驱动模型，后续温度不进入开环输入；分块不重置真实初温或 GRU 隐藏状态。
 
-官方下载与固定原作者源码：`python scripts/fetch_sources.py`。导入：`python scripts/project.py import`；其中python应使用项目 `.venv\Scripts\python.exe`。
+网页上传 UTF-8 CSV：七输入必需，profile_id 可选，四温度观测列可选；单位为 ℃、V、A、rpm、s。time_s 若存在须按工况以 0.5 s 递增，否则构造名义时间。每工况至少两行。输入不能缺失或非有限，温度观测可以缺失。四初温优先用首行，缺项由用户显式补齐。
 
-原始CSV只读保存；记录官方版本、许可、SHA256、采样间隔、每个profile长度和字段。当前数据无缺失；导入器遇到缺失或非有限值明确拒绝，不能悄悄填补目标。完整profile按固定种子分成49/10/10组。输入派生特征、均值、标准差、目标尺度和联合工况距离只用训练集拟合。
+单文件上限 50 MB、25 万行、100 工况。原始 CSV、SHA256、工况数组保存于独立的 .cache/imports，不调用 data.prepare，不改训练划分或归一化。
 
-## 模型与训练
+导入误差只统计 t0 后有效观测并报告覆盖率。无后续温度不生成精度排名。对比模型使用固定验证集选出的代表检查点，同输入、同初值。导出包括源时间、相对时间、预测、观测、误差及模型版本。导入结果不混入正式测试成绩。
 
-主模型：10维统一特征输入，两层32维条件网络，输出14个非负有效热导与4个非负热源；3个正相对热容可学习，绕组参考热容固定为1。节点内部连接对称。使用5×5增广矩阵指数，仿射前缀计算窗口状态。部署使用相同推进算子，不裁剪预测温度，不在长滚动中重置真值。
+## 接口与代码职责
 
-对照包括初温保持、经典LPTN、GRU、原作者TNN的受控改编、同初始化Euler、仅移除热导条件化的严格消融。源版本、允许的适配与边界见 experiment_protocol.md。统一训练预算不意味着各基线已充分调参。
+- GET /api/release、/api/models、/api/results：正式发布、可比较模型与当前成绩。
+- POST /api/datasets：CSV 原始字节；返回数据标识、工况键、初温及观测可用性。GET /api/datasets/template 下载模板。
+- POST /api/sessions：内置 profile_id，或 dataset_id + profile_key；可选 initial_temperature 与 model_id。旧 seed 参数可指定原基线种子，不与 model_id 同时使用。
+- 会话下 control、calculation、modes、observability、branches、observer 与 timeline、export 共用同一模型、数据和起点。GRU/TNN 只用于预测对比，不开放不适用的热网络分析。
 
-训练入口：`python scripts/project.py train --model all`；单次运行可加 `--model structured --seed 11`。配置位于 configs/training.yaml。三种子为11/22/33，模型选择仅依据完整验证profile的宏MAE。原子checkpoint保存最佳模型与最近训练状态；`--resume`从优化器、随机状态和早停历史继续，缺少checkpoint或新格式配置不一致时明确报错。
+后端 imports 管推理数据，registry 管正式发布，sessions 管运行状态；models 是训练与推理共用算子；integration/modal/physics/observability/monitoring 各管相应数学计算；server 管请求校验与路由。experiments 管预先规定的搜索及采用门槛。
 
-已有正式结果不必重训。少数据协议独立由 `python scripts/reduced_data.py` 执行，重新拟合训练子集统计。重训之后再冻结测试，不根据测试集更改超参数。
+前端 main 只挂载 App；useSession 统一管理回放及请求取消。工作台、分析、课程、数据与比较按组件职责拆分。应用样式只保留 style.css；Formula 显式引入 KaTeX 样式。
 
-## 验证和报告顺序
+## 验收
 
-1. `python scripts/project.py math`：解析解、奇异矩阵、PDE时空收敛和能量界。
-2. `python scripts/verify_startup.py`：启动模型线性闭式解、独立积分器、零电压极限与能量平衡。
-3. `python scripts/project.py evaluate`：完整测试profile连续滚动，保存逐样本预测及逐节点误差。
-4. `python scripts/diagnostics.py`：扰动、参数重复性、积分对照与部分观测实验。
-5. `python scripts/calibrate_monitoring.py`：仅从验证集设定残差监测阈值。
-6. `python -m pytest -q --basetemp=.cache/pytest-verification --junitxml=artifacts/test-results.xml`：数学、数据隔离、API、恢复训练合同。
-7. 服务运行时执行 `python scripts/api_smoke.py`；页面交互和多尺寸检查另记 browser_qa.json。
-8. `python scripts/freeze_report.py`从实际文件生成报告与图表，再用 `python scripts/project.py export`导出证据包。
-
-## 启动动力学的解释边界
-
-实测转速是主热模型外部输入，不由机械方程预测。独立启动实验则求解电流、转速、温度和角位移，允许修改电压爬升、惯量、黏性负载。三维角位移按1/200缩放；输入和温度数值不缩放。真实回放的1×按实际经过时间累计，不将0.5秒样本误当成0.2秒推进。
-
-对应代码为 startup.py 与 Startup.tsx，详细推导、参考来源和数值残差见 algorithm_validation.md。只有独立启动实验可以解释给定教学参数下的从静止加速；不得把实测文件起点强行改成0 rpm来制造启动曲线。
-
-## 已完成与后续研究
-
-实际检查结果：19项测试通过，1920、1366和570像素宽度无横向溢出，所检查场景约60 FPS。主模型三种子宏MAE为1.520±0.023℃，严格固定热导消融为2.292±0.073℃；原始步长下指数和Euler精度几乎相同。不得将这些数值提升为跨电机泛化或工业安全保证。
-
-后续可研究跨电机验证、绝对热参数标定、独立故障标签与校准预测区间。当前不声称交付真实设备在线闭环、完整PMSM电磁场、空间热点预测或实机干预因果验证。
+先执行完整 pytest 并输出 artifacts/test-results.xml，再执行数学核验与 API 核验；浏览器验证导入、工况切换、三个分析视图、课程实验、启动与响应式布局。网页与报告从相同发布记录读取指标，调参历史和失败实验保存在报告中，不放入默认展示。

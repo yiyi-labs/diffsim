@@ -1,0 +1,557 @@
+{
+  "configs": [
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 16,
+      "experiment_id": "w16_t512_mse"
+    },
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 16,
+      "experiment_id": "w16_t512_huber"
+    },
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 16,
+      "experiment_id": "w16_t1024_mse"
+    },
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 16,
+      "experiment_id": "w16_t1024_huber"
+    },
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 32,
+      "experiment_id": "w32_t512_mse"
+    },
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 32,
+      "experiment_id": "w32_t512_huber"
+    },
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 32,
+      "experiment_id": "w32_t1024_mse"
+    },
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 32,
+      "experiment_id": "w32_t1024_huber"
+    },
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 64,
+      "experiment_id": "w64_t512_mse"
+    },
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 64,
+      "experiment_id": "w64_t512_huber"
+    },
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 64,
+      "experiment_id": "w64_t1024_mse"
+    },
+    {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 64,
+      "experiment_id": "w64_t1024_huber"
+    }
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "selection": "validation only; 1% tie favours size then training cost",
+  "gate": "3% macro MAE; PM/P95/worst profile nonworsening; test inference <=2x",
+  "data_sha256": "78f3d150f0f2ad9c5dc7ff24dd12c00d386ad530f48c1589ad24fcd88867d3ad",
+  "splits": {
+    "train": [
+      78,
+      56,
+      65,
+      64,
+      11,
+      44,
+      79,
+      57,
+      63,
+      43,
+      30,
+      5,
+      51,
+      41,
+      72,
+      8,
+      9,
+      62,
+      13,
+      59,
+      2,
+      17,
+      10,
+      81,
+      68,
+      32,
+      42,
+      16,
+      49,
+      14,
+      80,
+      48,
+      29,
+      15,
+      61,
+      66,
+      27,
+      69,
+      74,
+      60,
+      53,
+      23,
+      6,
+      12,
+      50,
+      67,
+      71,
+      52,
+      70
+    ],
+    "validation": [
+      36,
+      20,
+      75,
+      26,
+      24,
+      45,
+      54,
+      73,
+      58,
+      55
+    ],
+    "test": [
+      21,
+      19,
+      18,
+      7,
+      47,
+      3,
+      76,
+      4,
+      31,
+      46
+    ]
+  }
+}

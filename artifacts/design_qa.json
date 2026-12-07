@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "height": 1080,
+      "overflow": false,
+      "scrollWidth": 1903,
+      "width": 1920
+    },
+    {
+      "height": 768,
+      "overflow": false,
+      "scrollWidth": 1349,
+      "width": 1366
+    },
+    {
+      "height": 800,
+      "overflow": false,
+      "scrollWidth": 553,
+      "width": 570
+    },
+    {
+      "height": 800,
+      "overflow": false,
+      "scrollWidth": 374,
+      "width": 390
+    },
+    {
+      "height": 800,
+      "overflow": false,
+      "scrollWidth": 882,
+      "width": 899
+    }
+  ],
+  "interactions": {
+    "dataExplanation": true,
+    "sharedProfileAndTime": true,
+    "nodeSelection": true,
+    "hiddenPmObservation": true,
+    "coolantBranchFinalPmC": -1.56,
+    "threeSensorInitialPmStdC": 2.05,
+    "noSensorInitialPmStdC": 5,
+    "dirtySettingsNotice": true,
+    "startupResetRpm": "ROTOR SPEED\n0rpm\n\n0.0 rpm/s · 0.00 s",
+    "startupEndRpm": 1604,
+    "startupPlaybackAdvanced": true,
+    "mainIndexRetained": "6062"
+  },
+  "consoleErrors": [],
+  "createdAt": "2026-10-13T04:29:38.694Z",
+  "screenshots": [
+    "design-1920.png",
+    "design-1366.png",
+    "design-570.png",
+    "design-390.png"
+  ],
+  "defaultViewport": {
+    "height": 993,
+    "overflow": false,
+    "scrollTop": 0,
+    "scrollWidth": 882,
+    "width": 899
+  }
+}

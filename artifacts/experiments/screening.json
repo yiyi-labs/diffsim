@@ -1,0 +1,590 @@
+[
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 16,
+      "experiment_id": "w16_t512_mse"
+    },
+    "experiment_id": "w16_t512_mse",
+    "mae": 1.7536276698112487,
+    "pm_mae": 2.656098222732544,
+    "p95": 4.804568740725517,
+    "worst_profile_mae": 3.6368653178215027,
+    "cpu_rollout_s": 0.5386204999999791,
+    "parameters": 757,
+    "training_seconds": 154.53417949999994
+  },
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 16,
+      "experiment_id": "w16_t512_huber"
+    },
+    "experiment_id": "w16_t512_huber",
+    "mae": 1.6387470439076424,
+    "pm_mae": 2.380358171463013,
+    "p95": 4.585693147778511,
+    "worst_profile_mae": 3.275093913078308,
+    "cpu_rollout_s": 0.5232081999997718,
+    "parameters": 757,
+    "training_seconds": 156.2583411999999
+  },
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 16,
+      "experiment_id": "w16_t1024_mse"
+    },
+    "experiment_id": "w16_t1024_mse",
+    "mae": 1.8083677008748054,
+    "pm_mae": 2.61074538230896,
+    "p95": 5.095198035240173,
+    "worst_profile_mae": 3.8773117661476135,
+    "cpu_rollout_s": 0.5198107000001073,
+    "parameters": 757,
+    "training_seconds": 319.93589940000015
+  },
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 16,
+      "experiment_id": "w16_t1024_huber"
+    },
+    "experiment_id": "w16_t1024_huber",
+    "mae": 1.6830446183681487,
+    "pm_mae": 2.369905972480774,
+    "p95": 4.883254382014274,
+    "worst_profile_mae": 3.598920077085495,
+    "cpu_rollout_s": 0.5471507000006568,
+    "parameters": 757,
+    "training_seconds": 267.2113061
+  },
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 32,
+      "experiment_id": "w32_t512_mse"
+    },
+    "experiment_id": null,
+    "mae": 1.4566244944930076,
+    "pm_mae": 2.2880115032196047,
+    "p95": 3.658612656593323,
+    "worst_profile_mae": 2.6121928691864014,
+    "cpu_rollout_s": 0.5192551999994066,
+    "parameters": 2005,
+    "training_seconds": 102.2893096000189
+  },
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 32,
+      "experiment_id": "w32_t512_huber"
+    },
+    "experiment_id": "w32_t512_huber",
+    "mae": 1.4008967891335486,
+    "pm_mae": 2.0056474626064302,
+    "p95": 3.636494675278664,
+    "worst_profile_mae": 2.332572728395462,
+    "cpu_rollout_s": 0.5862973000002967,
+    "parameters": 2005,
+    "training_seconds": 152.89230570000018
+  },
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 32,
+      "experiment_id": "w32_t1024_mse"
+    },
+    "experiment_id": "w32_t1024_mse",
+    "mae": 1.563770742714405,
+    "pm_mae": 2.3069799661636354,
+    "p95": 4.144656518101692,
+    "worst_profile_mae": 2.780645102262497,
+    "cpu_rollout_s": 0.5867477000010695,
+    "parameters": 2005,
+    "training_seconds": 272.60077889999957
+  },
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 32,
+      "experiment_id": "w32_t1024_huber"
+    },
+    "experiment_id": "w32_t1024_huber",
+    "mae": 1.4479992792010306,
+    "pm_mae": 2.0396763563156126,
+    "p95": 3.9006609350442885,
+    "worst_profile_mae": 2.395302712917328,
+    "cpu_rollout_s": 0.5091614000007212,
+    "parameters": 2005,
+    "training_seconds": 274.9350798999999
+  },
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 64,
+      "experiment_id": "w64_t512_mse"
+    },
+    "experiment_id": "w64_t512_mse",
+    "mae": 1.3624274477362632,
+    "pm_mae": 1.8471753418445587,
+    "p95": 3.4194179236888886,
+    "worst_profile_mae": 1.991658329963684,
+    "cpu_rollout_s": 0.576423099999829,
+    "parameters": 6037,
+    "training_seconds": 155.08490870000014
+  },
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 512,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 64,
+      "experiment_id": "w64_t512_huber"
+    },
+    "experiment_id": "w64_t512_huber",
+    "mae": 1.4540129095315935,
+    "pm_mae": 2.035419738292694,
+    "p95": 3.6028339356184005,
+    "worst_profile_mae": 2.2394022047519684,
+    "cpu_rollout_s": 0.5462446000001364,
+    "parameters": 6037,
+    "training_seconds": 83.39552839999988
+  },
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "mse",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 64,
+      "experiment_id": "w64_t1024_mse"
+    },
+    "experiment_id": "w64_t1024_mse",
+    "mae": 1.4430694445967673,
+    "pm_mae": 1.997244656085968,
+    "p95": 3.973918107151985,
+    "worst_profile_mae": 2.8042904436588287,
+    "cpu_rollout_s": 0.5741499000000658,
+    "parameters": 6037,
+    "training_seconds": 129.72044129999995
+  },
+  {
+    "config": {
+      "split_seed": 30,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "models": [
+        "structured",
+        "lptn",
+        "fixed_conductance",
+        "structured_euler",
+        "gru",
+        "tnn"
+      ],
+      "window": 1024,
+      "batch_size": 16,
+      "learning_rate": 0.001,
+      "epochs": 100,
+      "steps_per_epoch": 24,
+      "patience": 12,
+      "validation_every": 5,
+      "gradient_clip": 1.0,
+      "threads": 4,
+      "dt": 0.5,
+      "initial_state": "true_four_node_temperature_at_profile_start_only",
+      "loss": "huber",
+      "noise_input_std_fraction": 0.02,
+      "initial_offset_c": 5.0,
+      "observed_nodes": [
+        1,
+        2,
+        3
+      ],
+      "sensor_period_s": 10.0,
+      "threshold_c": 100.0,
+      "width": 64,
+      "experiment_id": "w64_t1024_huber"
+    },
+    "experiment_id": "w64_t1024_huber",
+    "mae": 1.5088700860738755,
+    "pm_mae": 2.0296262860298158,
+    "p95": 4.002459228038788,
+    "worst_profile_mae": 2.602677583694458,
+    "cpu_rollout_s": 0.5591111999997338,
+    "parameters": 6037,
+    "training_seconds": 154.0162809999997
+  }
+]

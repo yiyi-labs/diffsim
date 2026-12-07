@@ -2,6 +2,10 @@
 import sys,os,json
 from pathlib import Path
 root=Path(__file__).resolve().parents[1];sys.path.insert(0,str(root/'src'))
+if (root/'artifacts/experiments/search_report.json').exists() and json.loads((root/'artifacts/experiments/search_report.json').read_text()).get('complete'):
+    from finalize_upgrade import main
+    main()
+    raise SystemExit(0)
 os.environ['MPLCONFIGDIR']=str(root/'.cache/matplotlib')
 import numpy as np
 import matplotlib
@@ -118,6 +122,35 @@ text=f'''# ThermoTwin Lab 实施与实验交付报告
 
 真实部署仍需要传感器接入、边界换热和绝对热容量标定、跨电机外部验证及独立故障标签。当前四节点不可提供真实空间热点；合成电路和PDE实验不替代实测多物理场验证。未来可在另留完整校准profile后研究预测区间，并进一步检验参数可辨识性与跨工况解释稳定性。
 '''
+text=text.replace('启动：`.\\scripts\\start_demo.ps1`。','启动：`.\\scripts\\start_demo.cmd`，或使用 README 中的直接 Python 命令。')
+observability=json.loads((root/'artifacts/observability_validation.json').read_text(encoding='utf-8'))
+text+=f'''
+
+## 总体设计升级与可观测性深化
+
+早期研究主线的完整数据与推导现收纳在原位展开区，当前主界面以公式和计算为中心。完整工况测试指标、消融对照和算法核验直接读取冻结产物；旧测试和模型不重选、不重训。设计依据见 design_upgrade.md，新版多尺寸交互检查见 artifacts/design_qa.json。
+
+新增测点分析使用同一已训练模型在当前输入下的冻结状态矩阵。假定四节点初值独立标准差5℃、每10秒观测选定定子、独立1℃测量噪声、模型准确且无过程噪声，计算有限采样信息矩阵及初始PM后验协方差。它是课程中状态转移与初值问题的延伸，不是经实测校准的预测区间。
+
+可复现示例为 profile {observability['profile_id']} / {observability['origin_time_s']:.0f}s：三个定子测点将初始PM理论标准差从5降为 {observability['final_pm_initial_std_c']:.4f}℃；数值秩 {observability['numerical_rank']}/4。矩阵指数扰动响应与独立DOP853最大差 {observability['independent_dop853_max_error_c']:.2e}℃。无热耦合反例的PM标准差仍为 {observability['uncoupled_pm_std_c']:.1f}℃。这些数值检验实现，不代表实际预测精度。
+
+新增四项测试覆盖信息矩阵、高斯条件化交叉验证、无耦合反例、观测信息单调性、独立积分和真实目标/未来输入隔离。推导、假设和复现入口见 observability.md。
+'''
+integration_path=root/'artifacts/integration_validation.json'
+if integration_path.exists():
+    integration=json.loads(integration_path.read_text(encoding='utf-8'))
+    text+=f"""
+
+## 公式计算台与动画更新
+
+当前 ThermoTwin Studio 以电机动画、热平衡右端项、单步积分与连续轨迹为中心；背景、启动教学、干预和观测信息原位展开。矩阵指数、Euler、RK4 使用同一冻结 A、b；默认0.5s演算与回放状态同步返回。单步为FP64，连续回放为FP32，尾数差明确标注。
+
+重新实现分段剖切、端部绕组、拆解缓动和有向热流粒子。启动转角由ODE积分，实测回放按带符号rpm映射；视觉角度缩小1/200。热流粒子速度仅为示意。
+
+3个训练种子、10个独立测试工况、3个时刻、4种步长，共{integration['cases']}例。增广矩阵指数与独立DOP853最大温差{integration['worst']['dop853_difference_c']:.4e}℃；PyTorch与SciPy指数推进最大差{integration['worst']['torch_scipy_difference_c']:.4e}℃；半群一致性差{integration['worst']['semigroup_difference_c']:.4e}℃。大步长Euler/RK4误差完整保留，不能据此声称提高实际预测精度。
+
+实际截图和交互记录见 artifacts/studio_qa.json、artifacts/screenshots/studio-*.png；复现单步核验使用 scripts/verify_integration.py。设计与讲解顺序见 design_upgrade.md 和 demo_script.md。
+"""
 (root/'docs/final_report.md').write_text(text,encoding='utf-8')
 card=f'''# 展示模型卡
 

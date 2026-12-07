@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-13",
+  "version": "ThermoTwin Studio / formula-first",
+  "checks": {
+    "euler500": "03\n更新状态 · Tₖ + hf(Tₖ)\n92.4368\nT(t) / ℃\n⟶\n+ 500 s\n93.4666\nT(t + h) / ℃\n独立 DOP853 核对 3.1e-1 ℃\n回放前进一步 · 0.5 s →",
+    "rk4500": "03\n更新状态 · 四阶加权增量\n92.4368\nT(t) / ℃\n⟶\n+ 500 s\n93.2528\nT(t + h) / ℃\n独立 DOP853 核对 9.6e-2 ℃\n回放前进一步 · 0.5 s →",
+    "exp500": "03\n更新状态 · FTₖ + q\n92.4368\nT(t) / ℃\n⟶\n+ 500 s\n93.1567\nT(t + h) / ℃\n独立 DOP853 核对 4.3e-13 ℃\n回放前进一步 · 0.5 s →",
+    "nextBefore": "92.43780465180568",
+    "afterStep": "92.4379\nT(t) / ℃\n⟶\n+ 0.5 s\n92.4389\nT(t + h) / ℃",
+    "animationStart": {
+      "active": "true",
+      "flowCount": "6",
+      "fps": "59.3",
+      "rotorAngle": "1.060277",
+      "rpm": "4499.95263671875"
+    },
+    "animationEnd": {
+      "active": "true",
+      "flowCount": "6",
+      "fps": "60.0",
+      "rotorAngle": "48.772774",
+      "rpm": "4499.95703125"
+    },
+    "startupPlaying": {
+      "active": "true",
+      "flowCount": "0",
+      "fps": "60.0",
+      "rotorAngle": "0.003958",
+      "rpm": "51.43611747814492"
+    },
+    "startupEnd": {
+      "active": "false",
+      "flowCount": "0",
+      "rotorAngle": "22.448273",
+      "rpm": "1604.1682201621068"
+    },
+    "startupReset": {
+      "active": "false",
+      "flowCount": "0",
+      "fps": "60.0",
+      "rotorAngle": "0.000000",
+      "rpm": "0"
+    },
+    "synchronizedCalculation": {
+      "blank": false,
+      "index": "6111",
+      "time": "t = 3055.5 s",
+      "values": "106.3577T(t) / ℃⟶+ 0.5 s106.3581T(t + h) / ℃"
+    },
+    "desktop": {
+      "formulaOverflow": [
+        0,
+        0
+      ],
+      "heights": [
+        689,
+        689
+      ],
+      "scrollWidth": 1349,
+      "viewport": [
+        1366,
+        900
+      ]
+    },
+    "tablet": {
+      "formulaOverflow": [
+        0,
+        0
+      ],
+      "scrollWidth": 882,
+      "viewport": [
+        899,
+        800
+      ]
+    },
+    "mobile": {
+      "formulaOverflow": [
+        0,
+        0
+      ],
+      "scrollWidth": 374,
+      "viewport": [
+        390,
+        800
+      ]
+    },
+    "matrixTable": "A / s⁻¹\t永磁体\t定子轭\t定子齿\t绕组\tb / ℃·s⁻¹\n永磁体\t-1.951e-3\t1.381e-4\t7.182e-4\t6.570e-5\t0.109722\n定子轭\t1.799e-4\t-1.421e-2\t2.889e-3\t2.883e-3\t0.223607\n定子齿\t1.092e-3\t3.370e-3\t-1.345e-2\t4.575e-3\t0.316709\n绕组\t7.829e-5\t2.637e-3\t3.588e-3\t-8.936e-3\t0.509925",
+    "cooling": "计算起点 3031 s · 冷却液变化 -5.0 ℃\n定子绕组 · 终点变化 -3.78 ℃\n\n冷却敏感度 0.761 ℃/℃\n\n预计 0 秒后达到阈值\n\n输入保持下的冷却液温度干预，非实机因果验证。无对应实测干预真值。",
+    "observability": "PM 初始温度 · 理论后验标准差（越小越确定）\n5.00 → 2.05 ℃\n观测信息矩阵数值秩\n4 / 4\n满秩不等于高精度\n模型条件分析",
+    "dataSource": "7 个驱动量进入方程，4 个温度用于监督\n输入 u(t)\nambient · coolant\n环境与冷却液温度 / ℃\nu_d · u_q · i_d · i_q\nd/q 轴电压、电流 / V、A\nmotor_speed\n转速 / rpm\n目标 T(t)\npm · stator_yoke · stator_tooth · stator_winding\n永磁体、定子轭、定子齿、绕组温度 / ℃\n\nprofile_id 只用于划分独立工况；torque 未参与训练。采样间隔按数据说明取 0.5 s，文件不含真实时间戳。\n\n从一行记录，到一整段预测\n按 profile 分组\n相邻时刻留在同一组，避免随机拆行带来的信息泄漏。\n仅训练集计算标准化与参数\n49 组辨识有效热源、热导和相对热容；加入电流平方等派生特征。\n验证集选模型，测试集检验\n10 组选 checkpoint；另 10 组从真实 T(0) 出发，完整滚动，途中不重置真实温度。\n训练 49\n955,242 行\n验证 10\n200,657 行\n测试 10\n174,917 行\nElectric Motor Temperature · 官方数据 ↗\nWilhelm Kirchgässner · CC BY-SA 4.0\nSHA256 78f3d150f0f2ad9c5dc7…",
+    "expandedOverflow": {
+      "scrollWidth": 1406,
+      "width": 1422
+    },
+    "consoleErrors": [],
+    "final": {
+      "calculation": "106.3529T(t) / ℃⟶+ 0.5 s106.3537T(t + h) / ℃",
+      "formulaOverflow": [
+        0,
+        0
+      ],
+      "scrollWidth": 1406,
+      "viewport": [
+        1422,
+        800
+      ]
+    }
+  }
+}

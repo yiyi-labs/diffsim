@@ -28,7 +28,7 @@ class FeatureModel(nn.Module):
         return (x-self.mean)/self.std
 
 class ThermalModel(FeatureModel):
-    def __init__(self,kind='structured',norm=None):
+    def __init__(self,kind='structured',norm=None,width=32):
         super().__init__(norm); self.kind=kind
         self.integrator='euler' if kind=='structured_euler' else 'exponential'
         self.log_capacity=nn.Parameter(torch.zeros(3))
@@ -36,7 +36,7 @@ class ThermalModel(FeatureModel):
             self.edge_raw=nn.Parameter(torch.full((14,),-1.))
             self.loss_raw=nn.Parameter(torch.full((4,3),-1.))
         else:
-            self.net=nn.Sequential(nn.Linear(10,32),nn.Tanh(),nn.Linear(32,32),nn.Tanh(),nn.Linear(32,18))
+            self.net=nn.Sequential(nn.Linear(10,width),nn.Tanh(),nn.Linear(width,width),nn.Tanh(),nn.Linear(width,18))
             nn.init.normal_(self.net[-1].weight,std=.02); nn.init.constant_(self.net[-1].bias,-1.)
         E=torch.zeros(6,4)
         for k,(i,j) in enumerate(EDGES): E[k,i]=1; E[k,j]=-1
@@ -73,10 +73,10 @@ class ThermalModel(FeatureModel):
 
 class FixedConductanceModel(ThermalModel):
     """Strict ablation: same heat-source MLP, input-independent conductance."""
-    def __init__(self,norm=None):
-        super().__init__('structured',norm)
+    def __init__(self,norm=None,width=32):
+        super().__init__('structured',norm,width)
         last=self.net[-1]
-        replacement=nn.Linear(32,4)
+        replacement=nn.Linear(width,4)
         with torch.no_grad():
             replacement.weight.copy_(last.weight[-4:]);replacement.bias.copy_(last.bias[-4:])
         self.net[-1]=replacement
@@ -122,8 +122,14 @@ class TNNModel(FeatureModel):
             out.append(state*200)
         return torch.stack(out,dim=1)
 
-def create_model(name):
-    return GRUModel() if name=='gru' else TNNModel() if name=='tnn' else FixedConductanceModel() if name=='fixed_conductance' else ThermalModel(name)
+def create_model(name,config=None):
+    width=(config or {}).get('width',32)
+    if name in ('structured','structured_euler','structured_reduced','lptn'):
+        return ThermalModel(name,width=width)
+    if name=='gru': return GRUModel()
+    if name=='tnn': return TNNModel()
+    if name=='fixed_conductance': return FixedConductanceModel(width=width)
+    raise ValueError(f'Unknown model class: {name}')
 
 @torch.no_grad()
 def rollout(model,u,initial,chunk=2048):

@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "checked_at": "2026-10-15T15:40:00.800Z",
+  "viewports": [
+    {
+      "bodyOverflow": false,
+      "formulaOverflow": 0,
+      "height": 900,
+      "width": 1366
+    },
+    {
+      "bodyOverflow": false,
+      "formulaOverflow": 0,
+      "height": 800,
+      "width": 900
+    },
+    {
+      "bodyOverflow": false,
+      "formulaOverflow": 0,
+      "height": 800,
+      "width": 390
+    }
+  ],
+  "console_errors": [],
+  "checks": {
+    "import_observed_csv": "120 rows, four models compared, coverage 100%",
+    "import_no_observations": "run disabled until four initial values supplied; observations stay null; advances 0.5 s",
+    "session_switch": "analysis view survives clearing and loading another profile",
+    "modal_animation": "signed mode 4 values shown; playback reaches 600 s and stops",
+    "observability": "zero sensors retains PM prior std 5 C",
+    "integration": "500 s Euler error about 0.41 C; exponential about 1.6e-12 C; reset to 0.5 s",
+    "pde": "4/8/16 nodes; maximum spatial errors 0.592/0.189/0.055 C",
+    "startup": "from rest, 25 rpm at 0.32 s; reset returns 0 rpm"
+  },
+  "resolved_regressions": [
+    "missing KaTeX stylesheet after consolidating CSS",
+    "null analysis result during dataset switch",
+    "long RK4 definition on narrow screens"
+  ],
+  "screenshots": [
+    "upgrade-overview.jpg",
+    "upgrade-modes.jpg",
+    "upgrade-mobile.jpg"
+  ]
+}

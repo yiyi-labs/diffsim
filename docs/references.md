@@ -19,3 +19,12 @@
 ## 启动转速的独立教学扩展
 
 [University of Michigan CTMS: DC Motor Speed — System Modeling](https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling) 给出了电枢等效电路、反电动势与转动惯量的经典状态方程。本项目独立实现这些方程，加入温度电阻反馈、黏性负载与能量诊断；所有参数为教学设定，没有把该等效直流模型称为实测PMSM的完整电磁模型。
+
+## 本轮总体设计与可观测性参考
+
+- Åström & Murray，Feedback Systems，状态估计与观测：[教材章节](https://www.cds.caltech.edu/~murray/books/AM05/pdf/lst-estimation_30Oct2020.pdf)、[章节页面](https://www.cds.caltech.edu/~murray/FBS/Output_Feedback.html)。用于状态转移、可观测性与观测信息的理论背景。有限采样高斯后验由本项目明确假设推导并独立交叉验证。
+- Linear，[How we redesigned the Linear UI](https://linear.app/now/how-we-redesigned-the-linear-ui)。参考清晰的界面层级和统一导航。
+- Observable，[Framework getting started](https://observablehq.com/framework/getting-started)。参考图表与说明并置的研究看板呈现。
+- The Pudding，[Making Internet Things, Part 2: Design](https://pudding.cool/process/how-to-make-dope-shit-part-2/)。参考围绕问题构建可视化叙事。
+
+页面未复制上述网站模板、品牌或素材；本地代码延续项目原技术栈。访问日期2026-10-13。

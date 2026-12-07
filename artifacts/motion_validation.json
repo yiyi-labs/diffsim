@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-16",
+  "timezone": "Asia/Shanghai",
+  "scope": "Frontend playback stability and simulation presentation; trained model and numerical methods unchanged",
+  "regression": {
+    "passed": 5,
+    "failed": 0,
+    "playback_updates": 1000,
+    "checks": [
+      "Persistent chart with independent playback cursor; redundant canvas resize suppressed",
+      "Actual ECharts incremental merge retains legend choice and removes stale series",
+      "Frozen thermal analysis does not refetch or disappear during playback",
+      "Aborted old-session analysis cannot overwrite a new session",
+      "Continuous playback always uses the matching 0.5 s calculation snapshot"
+    ]
+  },
+  "backend": {
+    "passed": 34,
+    "failed": 0,
+    "junit": "artifacts/test-results.xml",
+    "temporary_directory": "Unique project-local directory; system pytest temp directory was not accessible"
+  },
+  "types": "passed",
+  "production_build": "passed",
+  "visual_inspection": {
+    "status": "blocked",
+    "reason": "Browser tool URL access policy rejected acquisition of the localhost page. No alternate browser surface or indirect screenshot was used.",
+    "new_screenshot": null,
+    "prior_screenshots_are_not_evidence_for_this_change": true
+  },
+  "simulation": {
+    "pde": "Analytic and 4/8/16-node computed trajectories, fixed temperature axis, 0.5x playback; v=T-20 C",
+    "modes": "Existing verified signed perturbation trajectories; explicitly displayed frozen-input origin",
+    "startup": "Existing coupled ODE angle, speed and temperature; chart cursor separated from data",
+    "numbers": "No numeric interpolation of temperature readings or solver outputs"
+  },
+  "motion": {
+    "global": "Entrance, controls, gradients, details, comparison and import affordances",
+    "scene": "Continuous material color transition, reduced specular highlights, resize guard",
+    "reduced_motion": "CSS motion disabled by preference; chart animations disabled and covered by unit test"
+  }
+}

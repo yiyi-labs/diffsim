@@ -1,7 +1,8 @@
-import json,time,statistics
+import json,time,statistics,argparse
 from pathlib import Path
 import requests
-root=Path(__file__).resolve().parents[1];s=requests.Session();s.trust_env=False;base='http://127.0.0.1:8765/api'
+p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=18765);args=p.parse_args()
+root=Path(__file__).resolve().parents[1];s=requests.Session();s.trust_env=False;base=f'http://127.0.0.1:{args.port}/api'
 def get(path):
     r=s.get(base+path,timeout=30);r.raise_for_status();return r.json()
 def post(path,data):
@@ -12,6 +13,8 @@ times=[]
 for k in range(20):
     t=time.perf_counter();state=post(f'/sessions/{sid}/control',{'index':k*100,'visible':[False,True,True,True]});times.append(time.perf_counter()-t)
     assert state['observations'][0] is None and state['residuals'][0] is None
+    assert state['calculation']['index']==state['index']
+    assert state['calculation']['max_reference_error_c']<1e-7
 timeline=get(f'/sessions/{sid}/timeline');assert all(row[0] is None for row in timeline['observations'])
 t=time.perf_counter();branch=post(f'/sessions/{sid}/branches',{'index':1000,'mode':'coolant','horizon_s':600,'coolant_delta':-5});bt=time.perf_counter()-t
 assert branch['truth'] is None and len(branch['prediction'])>10

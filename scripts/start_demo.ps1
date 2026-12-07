@@ -1,4 +1,4 @@
-param([switch]$NoBrowser, [int]$Port = 8765)
+param([switch]$NoBrowser, [int]$Port = 18765)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $pythonPath = Join-Path $projectRoot '.venv\Scripts\python.exe'

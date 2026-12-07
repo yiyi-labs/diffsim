@@ -3,11 +3,12 @@ __pycache__/
 *.pyc
 .pytest_cache/
 node_modules/
+*.tsbuildinfo
 data/raw/
-data/processed/
-artifacts/checkpoints/
+artifacts/checkpoints/*_latest.pt
+artifacts/experiments/*/checkpoints/
 artifacts/predictions/
 artifacts/logs/
-frontend/dist/
 .cache/
 *.zip
+dbg_*.bat

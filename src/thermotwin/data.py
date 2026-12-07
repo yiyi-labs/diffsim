@@ -21,6 +21,27 @@ def features(u):
     return np.concatenate([u, np.sum(u[...,5:7]**2,axis=-1,keepdims=True),
         np.sum(u[...,2:4]**2,axis=-1,keepdims=True),np.abs(u[...,4:5])],axis=-1)
 
+KAGGLE_HANDLE = 'wkirgsn/electric-motor-temperature'
+
+
+def locate_source(path=None):
+    """Resolve measures_v2.csv reproducibly, in this order:
+    1. an explicit path; 2. data/raw/measures_v2.csv (pinned by SHA256 in the
+    manifest); 3. kagglehub.dataset_download(KAGGLE_HANDLE), which uses the
+    user's own Kaggle credentials/cache if kagglehub is installed.
+    Nothing is downloaded when a local copy exists."""
+    for candidate in [path, ROOT / 'data/raw/measures_v2.csv']:
+        if candidate and Path(candidate).exists(): return Path(candidate)
+    try:
+        import kagglehub
+    except ImportError as e:
+        raise FileNotFoundError('measures_v2.csv not found; pip install kagglehub or run scripts/fetch_sources.py') from e
+    folder = Path(kagglehub.dataset_download(KAGGLE_HANDLE))
+    hits = list(folder.rglob('measures_v2.csv'))
+    if len(hits) != 1: raise FileNotFoundError(f'Unexpected Kaggle layout in {folder}')
+    return hits[0]
+
+
 def prepare(path):
     path=Path(path); frame=pd.read_csv(path)
     required=INPUTS+STATES+['profile_id']

@@ -1,0 +1,10 @@
+{
+  "model": "structured",
+  "seed": 33,
+  "experiment_id": null,
+  "model_id": "structured_33",
+  "model_hash": "2eff64fe08a68dc1feffe4ba85a215b38007f3682dc14d31b2953cc85c8ce33b",
+  "adopted": false,
+  "selection": "validation selected; single frozen test gate",
+  "data_sha256": "78f3d150f0f2ad9c5dc7ff24dd12c00d386ad530f48c1589ad24fcd88867d3ad"
+}

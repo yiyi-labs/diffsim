@@ -1,5 +1,7 @@
 # 系统级重构：诊断、设计与实现
 
+> **2026-12 更新**：报告数据已改由 `core/` 与 `notebooks/01–04` 生成（运行 `scripts/run_notebooks.py`），三个模型统一在 5 s 精确 ZOH 网格上训练、按验证集选模、测试集只在 04 号 Notebook 中加载。本文描述的上一版流水线（`inverse.py`、`inverse_pipeline.py`、`test_inverse.py`）已归档到 `archive/legacy_pipeline/`，下文保留为历史记录。
+
 本文件对应本轮重构的三项交付：深度诊断、重构设计方案、可运行代码清单。所有定量结论由
 `scripts/inverse_pipeline.py` 生成并冻结在 `artifacts/inverse/pipeline.json`，页面与本文引用同一份文件。
 

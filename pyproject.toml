@@ -13,5 +13,5 @@ dependencies = ["numpy", "scipy", "pandas", "torch", "PyYAML", "fastapi", "uvico
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]

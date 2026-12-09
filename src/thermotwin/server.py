@@ -175,7 +175,7 @@ def results():
 @app.get('/api/pipeline')
 def pipeline():
     path=ROOT/'artifacts/inverse/pipeline.json'
-    if not path.exists(): raise HTTPException(404,'反问题流水线尚未运行：python scripts/inverse_pipeline.py')
+    if not path.exists(): raise HTTPException(404,'报告数据尚未生成：python scripts/run_notebooks.py')
     return Response(path.read_bytes(),media_type='application/json')
 
 @app.get('/api/diagnostics')

@@ -64,7 +64,7 @@ else {
 }
 
 # 3. results + server
-if (-not (Test-Path -LiteralPath 'artifacts\inverse\pipeline.json')) { Stop-WithMessage '缺少实验结果 artifacts\inverse\pipeline.json（运行 scripts\project.py pipeline 生成）' }
+if (-not (Test-Path -LiteralPath 'artifacts\inverse\pipeline.json')) { Stop-WithMessage '缺少实验结果 artifacts\inverse\pipeline.json（运行 scripts\run_notebooks.py 生成）' }
 Write-Host "  [3/3] 启动服务：$url" -ForegroundColor Green
 Write-Host '        浏览器会自动打开；关闭本窗口或按 Ctrl+C 停止服务。'
 Write-Host ''

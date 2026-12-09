@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[1];sys.path.insert(0,str(root/'src'))
 from thermotwin.data import prepare, locate_source
 p=argparse.ArgumentParser();p.add_argument('action',choices=['import','math','train','evaluate','pipeline','export']);p.add_argument('--csv',default=None);p.add_argument('--model',default='all');p.add_argument('--seed',type=int);p.add_argument('--resume',action='store_true');a=p.parse_args()
 if a.action=='import':print(prepare(locate_source(a.csv)))
-elif a.action=='pipeline':subprocess.run([sys.executable,str(root/'scripts/inverse_pipeline.py')],check=True)
+elif a.action=='pipeline':subprocess.run([sys.executable,str(root/'scripts/run_notebooks.py')],check=True)
 elif a.action=='math':subprocess.run([sys.executable,str(root/'scripts/numerical_report.py')],check=True)
 elif a.action=='train':
     import yaml

@@ -6,12 +6,13 @@
 
 | 结果 | 数值 |
 | --- | --- |
-| 最终模型（结构保持 Neural ODE）测试 RMSE | **1.78 ℃**（10 段未见工况，全程开环，单段最长 5.2 h） |
-| 95% 时刻误差上限 | 3.66 ℃ |
+| 最终模型（物理约束 SINDy，49 项显式方程，按验证集选定）测试 RMSE | **1.32 ℃**（10 段未见工况，全程开环，单段最长 5.2 h） |
+| 95% 时刻误差上限 | 2.63 ℃ |
+| 结构保持 Neural ODE | 1.21 ℃ |
+| 改良物理热网络（30 个参数，带置信区间） | 1.78 ℃ |
 | 稳定性证书 | 三个 ODE 模型在全部 69 段工况上均通过（Lyapunov 能量范数 / ∞-范数对数范数） |
-| 物理约束 SINDy（39 项显式方程） | 2.34 ℃ |
-| 物理热网络（13 个可辨识参数，带置信区间） | 4.09 ℃ |
-| 热失控临界电流（3000 rpm） | 459 A |
+| 无磁铁传感器冷启动 | 30 分钟后永磁体 RMSE 1.78 ℃（已知真实初值时 1.75 ℃） |
+| 热失控临界电流（3000 rpm） | 保守界 520 A（IEC 温度系数）；数据有效系数下 1203 A |
 
 ## 一键启动
 
@@ -25,13 +26,31 @@
 ## 方法闭环
 
 ```
-Kaggle 观测 ──► Savitzky–Golay 去噪 / 5 s 降采样 ──► TRF 非线性最小二乘反演（聚类稳健置信区间）
-          ──► 精确零阶保持指数积分正演 ──► 拟合优度 + 稳定性证书 ──► 敏感性 / 临界电流 / 安全包络
+Kaggle 观测 ──► Savitzky–Golay 去噪 / 5 s 降采样 ──► 三种右端项（物理反演 · 约束 SINDy · Neural ODE）
+          ──► 精确零阶保持指数积分正演 ──► 验证集选模 + 稳定性证书 ──► 敏感性 / 临界电流 / 安全包络
 ```
 
 * 模型：`C·dT/dt = −(L(ω)+G_b)·T + p(u)`，L 为加权图拉普拉斯，`V = ½eᵀCe` 给出对任意工况成立的 Lyapunov 稳定性。
-* 三种右端项共享同一方程骨架：物理参数反演、物理约束 SINDy（非负热导与损耗）、结构保持 Neural ODE（神经网络只学正系数）。
-* 重新计算全部结果：`.\.venv\Scripts\python.exe scripts/project.py import`（kagglehub 下载并以 SHA256 锁定）后运行 `.\.venv\Scripts\python.exe scripts/project.py pipeline`，输出 `artifacts/inverse/pipeline.json`。
+* 三种右端项共享同一方程骨架、同一 5 s 精确 ZOH 求解器、同一数据划分和等权 MSE：改良物理热网络（转速相关对流、交流铜损、弱磁损耗、铜阻温度反馈）、物理约束 SINDy（非负热导与损耗）、结构保持 Neural ODE（神经网络只学正系数）。
+
+## 四个 Notebook（逐步学习与复现）
+
+| Notebook | 内容 | 产物 |
+| --- | --- | --- |
+| `notebooks/01_physics_lptn.ipynb` | 改良四节点热网络：γ 与 α 的验证集选择、Adam + L-BFGS 反演、夹心协方差置信区间 | `artifacts/lptn.pt` |
+| `notebooks/02_constrained_sindy.ipynb` | SG 导数、BVLS 约束 STLSQ、λ 扫描、∞-范数稳定性证书 | `artifacts/sindy.pt` |
+| `notebooks/03_neural_ode.ipynb` | 结构保持 Neural ODE：时间窗训练 + 整段开环微调，3 个种子按验证集选择 | `artifacts/node.pt` |
+| `notebooks/04_eval_and_export.ipynb` | 唯一加载测试集的地方：协议 A/B、69 段稳定性证书、临界电流、安全包络、数值审计 | `artifacts/inverse/pipeline.json`（网站数据） |
+
+每个 Notebook 都用 `%%writefile` 把模型源码写入 `core/`，改模型就改 Notebook 里的那个单元格。
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-notebooks.txt
+.\.venv\Scripts\python.exe scripts/run_notebooks.py          # 依次运行 01–04 并刷新网站数据
+.\.venv\Scripts\python.exe scripts/run_notebooks.py 01 03    # 只运行指定的 Notebook
+```
+
+后台运行时 `.ipynb` 每隔几秒写回一次，在 Jupyter 中用 File → Reload Notebook from Disk 即可看到实时进度。每组配置 / 每个种子训练完都会存检查点到 `artifacts/checkpoints/notebooks/`，中断后重跑会自动跳过已完成的部分；把 Notebook 开头的 `RETRAIN` 改为 `True` 可全部重新训练。
 
 设计说明见 [重构报告](docs/refactor_report.md)。
 
@@ -81,6 +100,9 @@ configs/               训练与扰动协议
 data/manifests/        来源、许可、哈希、profile划分、训练统计
 data/raw/             原始官方数据，Git忽略
 data/processed/       profile缓存，可由导入重建
+core/                  报告模型：数据、5 s ZOH 求解器、物理热网络、约束 SINDy、Neural ODE、导出
+notebooks/             01–04 四个 Notebook，报告数据的唯一来源
+archive/               已归档的上一版反问题流水线
 src/thermotwin/        数据、模型、物理、训练、评估、观测、API
 frontend/src/         React、Three.js、电机几何、图表
 third_party/thermal_nn/ 固定版本原作者源码与MIT许可

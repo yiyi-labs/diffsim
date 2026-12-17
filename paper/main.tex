@@ -1,0 +1,465 @@
+% 编译：tectonic main.tex（XeLaTeX 引擎，Windows 自带中文字体）
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[fontset=windows,scheme=plain]{ctex}
+\usepackage[letterpaper,textwidth=6.875in,textheight=8.875in,top=1in,columnsep=0.3125in,hcentering]{geometry}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\usepackage{bm}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{cite}
+
+\linespread{1.08}
+\setlength{\parindent}{2em}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing{\section}{0pt}{9pt plus 2pt minus 2pt}{5pt plus 1pt}
+\titlespacing{\subsection}{0pt}{7pt plus 2pt minus 2pt}{4pt plus 1pt}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+
+\newcommand{\T}{\bm T}
+\newcommand{\uu}{\bm u}
+\newcommand{\e}{\bm e}
+\newcommand{\degC}{\,℃}
+\newcommand{\sym}{\operatorname{sym}}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{center}
+{\fontsize{14pt}{18pt}\selectfont\bfseries 算出测不到的温度：结构保持神经常微分方程与永磁电机热建模\par}
+\vspace{12pt}
+{\fontsize{12pt}{14pt}\selectfont （作者姓名）\par}
+\vspace{4pt}
+{\normalsize 《微分方程》课程论文\par}
+\vspace{18pt}
+\end{center}
+}]
+
+\begin{center}{\large\bfseries 摘要}\end{center}
+\vspace{-2pt}
+{\itshape
+永磁同步电机的转子永磁体一旦过热就会不可逆退磁，而量产电机无法在高速旋转的转子上安装温度传感器。本文把磁体测温表述为常微分方程初值问题，提出结构保持神经常微分方程：神经网络只读入电流、转速、电压与冷却液温度，输出四节点热网络中非负、对称的热导与热源，温度方程 $\dot{\T}=A(\uu)\T+\bm b(\uu)$ 的结构保持不变。由此，模型在构造上满足热传导的互易性，并对任意输入指数收缩：长时间开环运行不发散，错误的初值被自动遗忘。方程以零阶保持矩阵指数精确离散。在 133 万条真实运行记录上，与参数函数形式由人设定的集总参数热网络相比，本文方法的磁体温度误差降低 43\%；与从候选库中自动挑选方程的稀疏辨识（SINDy）相比，四节点精度相当，磁体误差降低 14\%，而后者挑选出的 6 对节点耦合中有 5 对违背互易性。网络学到的热导自动呈现气隙对流随转速增强、定子内部导热与转速无关的物理规律。部署时无需磁体初温：冷启动 30 分钟后磁体误差为 1.55\degC，与已知真实初值时相当；接入定子测温做卡尔曼校正后，全程磁体误差再降 27\%，比基于 SINDy 的同类虚拟传感器低 23\%。
+\par}
+
+%=====================================================================
+\section{引言}
+
+永磁同步电机凭借高功率密度和高效率，已成为电动汽车驱动的主流方案。它的持续输出能力往往由温度决定：绕组绝缘有耐温等级，转子永磁体在高温下会发生不可逆退磁，一次过热就可能永久削弱电机的转矩能力。定子温度可以用热电偶直接测量，永磁体却装在每分钟数千转的转子上，量产电机无法为它布线测温。控制器只能根据可测的电气量（电流、电压、转速）和冷却条件（冷却液与环境温度）“算出”磁体温度，再决定是否降额运行\cite{wallscheid2021thermal}。
+
+把这个需求写成数学问题，就是一个非自治常微分方程的初值问题：已知随时间变化的输入 $\uu(t)$，从某个初值出发积分温度方程，持续给出 $\T(t)$。部署对它提出了精度之外的三项要求：（1）连续运行数小时，开环积分不发散，误差不随时间累积；（2）上电时磁体初温未知，模型必须自行遗忘错误的初值；（3）电机的实际工况会超出标定数据，模型在数据之外也要遵守能量守恒与传热规律。
+
+现有方法各自满足其中一部分。集总参数热网络\cite{wallscheid2016global}以热容、热导与热源描述节点间的能量平衡，物理意义清楚，天然守恒；但热导随转速变化的对流公式和损耗的函数形式需要预先设定，形式一经设定，模型能表达的工况依赖也随之固定。监督学习方法\cite{kirchgassner2021benchmark}，尤其是带残差连接的深度循环与卷积神经网络\cite{kirchgassner2021deep}，在公开台架数据上取得了很高的估计精度；而一般的神经网络动力学模型并不自带稳定性，长时预测的有界性需要专门的结构来保证\cite{manek2019learning}。介于物理模型与黑盒模型之间的两条混合路线与本文的目标最接近。热神经网络\cite{kirchgassner2023tnn}让神经网络输出热网络的热导与损耗；它的参数网络同时读入温度估计，方程对温度是非线性的，并以显式欧拉法离散，收缩性没有对任意输入的保证。稀疏辨识（SINDy）\cite{brunton2016sindy}从候选函数库中为每个节点挑选方程，得到简洁的显式模型；但方程逐节点由数据决定，热传导最基本的规律——同一条热导使一侧节点得到的热量恰好等于另一侧失去的热量——不在约束之内。
+
+本文的出发点是：把物理不变量锁进方程骨架，把拟合自由度留给只依赖输入的系数。具体地，保留四节点热网络的结构，由小型神经网络学习其中的热导与热源，网络只读入可测输入、不读入温度。这样，热网络方程对温度是线性的，由不同初值出发的两条预测轨迹之差满足 $\dot{\e}=A(\uu(t))\,\e$。只要 $A$ 来自一个热导非负且对称的热网络，这个误差方程对任意输入都收缩：模型长时运行不发散、错误的初值被指数遗忘、数据之外的工况仍满足能量守恒——三项要求由构造同时满足，与训练数据覆盖哪些工况无关。方程再以零阶保持矩阵指数精确离散，离散得到的转移矩阵直接用于冷启动推算和定子测温的卡尔曼校正。据此，本文提出结构保持神经常微分方程，贡献如下：
+\begin{itemize}
+\item \textbf{结构保持神经常微分方程。}网络只读入可测输入，输出非负对称的热导与热源，热传导的互易性和对任意输入的指数收缩由构造成立；方程以零阶保持矩阵指数精确离散，任意步长下都稳定。
+\item \textbf{物理优先的模型比较。}在同一方程骨架下对比集总参数热网络与物理约束 SINDy：SINDy 拟合精度高，但挑选出的 6 对节点耦合中有 5 对违背互易性——数据中定子内部温度梯度 95\% 以上的时刻同向，这类单向耦合在数据之内无从察觉；本文方法学到的热导则自动呈现气隙对流与固体导热的物理规律。
+\item \textbf{面向部署的虚拟传感器。}无需磁体初温即可冷启动，接入定子测温后无需重新训练即可做卡尔曼校正；集总参数热网络进一步给出热失控临界电流的闭式解与安全电流包络。
+\item \textbf{真实数据验证。}本文方法的磁体温度误差比集总参数热网络低 43\%，比 SINDy 低 14\%，95\% 分位误差三者最低；接入定子测温后磁体误差再降 27\%。
+\end{itemize}
+
+第~\ref{sec:related}~节梳理相关工作；第~\ref{sec:method}~节给出方程骨架、结构保持神经常微分方程及其收缩性；第~\ref{sec:exp}~节在真实运行数据上报告开环精度、物理一致性、冷启动、定子测温校正与安全边界；第~\ref{sec:discuss}~节讨论结构与可信度的关系以及与课程内容的对应；第~\ref{sec:concl}~节总结全文。
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth,
+  node/.style={circle, draw=black!75, line width=0.6pt, minimum size=10.8mm, inner sep=0pt, fill=white},
+  bnd/.style={rectangle, draw=black!50, line width=0.5pt, minimum height=5mm, fill=black!6},
+  edge/.style={line width=1.1pt, black!40},
+  heat/.style={->, line width=0.9pt, red!65!black},
+  box/.style={rectangle, rounded corners=2pt, draw=black!70, line width=0.6pt, align=flush center, text width=28mm, minimum height=17mm, inner sep=2pt, fill=white},
+  hero/.style={box, draw=blue!55!black, line width=0.9pt, fill=blue!4},
+  flow/.style={->, line width=0.8pt, black!70}]
+% (a) thermal network: internal edges, coolant and ambient as boundaries
+\node[bnd, minimum width=40mm] (a) at (2.4,2.95) {环境 $T_a$};
+\node[bnd, minimum width=56mm] (c) at (3.1,-1.0) {冷却液 $T_c$};
+\node[node] (w)  at (2.9,1.75) {绕组};
+\node[node] (pm) at (0.9,0.35) {永磁体};
+\node[node] (t)  at (2.9,0.35) {定子齿};
+\node[node] (y)  at (4.9,0.35) {定子轭};
+\draw[edge] (pm) -- node[below=0pt, black!70] {$g_{ij}(\uu)$} (t);
+\draw[edge] (t) -- (y);
+\draw[edge] (t) -- (w);
+\draw[edge] (pm) -- (w);
+\draw[edge] (y) -- (w);
+\draw[edge] (pm.north) -- (pm.north |- a.south);
+\draw[edge] (w.north) -- (w.north |- a.south);
+\draw[edge] (pm.south) -- (pm.south |- c.north);
+\draw[edge] (t.south) -- (t.south |- c.north);
+\draw[edge] (y.south) -- (y.south |- c.north);
+\draw[edge] (w.east) -- (5.65,1.75) -- (5.65,-0.75);
+\draw[heat] (1.75,1.75) -- (w.west);
+\draw[heat] (0.05,0.35) -- (pm.west);
+\draw[heat] (3.6,-0.4) -- (t.south east);
+\draw[heat] (5.45,-0.4) -- (y.south east);
+\node[black!70] at (2.9,-1.75) {(a) 四节点热网络};
+% (b) method
+\node[box]  (in)   at (7.9,2.1)  {\textbf{可测输入} $\uu(t)$\\电流、转速、电压\\冷却液与环境温度};
+\node[hero] (rhs)  at (11.4,2.1) {\textbf{神经网络}\\输出非负对称热导 $g_{ij}(\uu)$\\与损耗热源 $p_i(\uu)$};
+\node[box]  (ode)  at (14.9,2.1) {\textbf{对温度线性的 ODE}\\$\dot{\T}=A(\uu)\T+\bm b(\uu)$\\误差 $\dot{\e}=A(\uu)\,\e$};
+\node[box]  (zoh)  at (14.9,-0.1) {\textbf{精确离散化}\\零阶保持矩阵指数\\任意步长稳定};
+\node[hero] (cert) at (11.4,-0.1) {\textbf{指数收缩}\\$\mu_C\big(A(\uu)\big)<0$\\对任意输入成立};
+\node[box]  (app)  at (7.9,-0.1)  {\textbf{虚拟传感器}\\无需磁体初温\\定子测温在线校正};
+\draw[flow] (in) -- (rhs);
+\draw[flow] (rhs) -- (ode);
+\draw[flow] (ode) -- (zoh);
+\draw[flow] (zoh) -- (cert);
+\draw[flow] (cert) -- (app);
+\node[black!70] at (11.4,-1.75) {(b) 结构保持神经常微分方程};
+\end{tikzpicture}
+\caption{方法总览。（a）电机被划分为永磁体、定子齿、定子轭、绕组四个温度节点，冷却液与环境温度为边界；灰线为热导，红色箭头为损耗热源。（b）神经网络只输出热网络的热导与热源，方程对温度线性，误差方程同样线性；对称非负的热导使误差对任意输入指数收缩，模型因而可以长时开环运行并自动遗忘初值误差。}
+\label{fig:overview}
+\end{figure*}
+
+%=====================================================================
+\section{相关工作}
+\label{sec:related}
+
+与本文相关的研究有三条主线：电机热建模、数据驱动的方程发现、神经微分方程与收缩分析。表~\ref{tab:paradigm} 按“从数据中学习什么、由结构保证什么”对比了几类建模范式。
+
+\begin{table}[t]
+\centering
+\caption{电机热建模范式对比。}
+\label{tab:paradigm}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+范式 & 从数据中学习 & 由结构保证 \\
+\midrule
+集总参数热网络\cite{wallscheid2016global} & 预设函数形式中的参数 & 能量守恒、热导互易 \\
+\addlinespace[2pt]
+监督学习\cite{kirchgassner2021benchmark,kirchgassner2021deep} & 输入到温度的整体映射 & — \\
+\addlinespace[2pt]
+热神经网络\cite{kirchgassner2023tnn} & 依赖输入与温度的热导、损耗 & 能量守恒、热导互易 \\
+\addlinespace[2pt]
+稀疏辨识\cite{brunton2016sindy,loiseau2018constrained} & 从候选库中挑选的方程项 & 由约束指定的部分结构 \\
+\addlinespace[2pt]
+\textbf{本文} & 只依赖输入的热导与热源 & 能量守恒、热导互易、对任意输入指数收缩 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{电机热建模。}电机温度监测的方法谱系可参见综述\cite{wallscheid2021thermal}。集总参数热网络把电机划分为若干等温节点，以热容和热导描述节点之间、节点与边界之间的热交换；针对车用永磁同步电机，低阶网络可以从测量数据中全局辨识\cite{wallscheid2016global}。公开的电机温度数据集\cite{kirchgassner2021dataset}推动了数据驱动方法的系统比较\cite{kirchgassner2021benchmark}，带残差连接的深度循环网络与卷积网络进一步取得了很高的估计精度\cite{kirchgassner2021deep}。为在机理模型与黑盒模型之间架桥，热神经网络\cite{kirchgassner2023tnn}把神经网络嵌入热网络的状态空间形式，由网络给出热导与损耗。本文沿用“神经网络参数化热网络”这一视角，并做两处结构改动：网络只读入可测输入、不读入温度，方程因而对温度线性；离散化用零阶保持矩阵指数代替显式欧拉法。前者使收缩性对任意输入解析成立，后者使离散后的模型在任意步长下保持这一性质。
+
+\textbf{数据驱动的方程发现。}稀疏非线性动力学辨识在预定义的候选函数库上做稀疏回归，直接从时序数据中得到显式的控制方程\cite{brunton2016sindy}。在回归中加入线性等式约束，可以使辨识出的二次非线性项保持能量守恒，从而保留部分物理结构\cite{loiseau2018constrained}。本文在同一四节点热网络问题上构造物理约束 SINDy 作为方程发现的代表，检验逐节点稀疏回归能否在温度梯度长期同向的真实数据中自动保持热传导的互易性。
+
+\textbf{神经微分方程与收缩分析。}神经常微分方程\cite{chen2018neural}和通用微分方程\cite{rackauckas2020universal}把神经网络嵌入微分方程的右端项，是科学机器学习的重要范式。为使学到的动力学稳定，Manek 与 Kolter 与动力学一起学习一个 Lyapunov 函数，并把名义动力学投影到使该函数沿轨迹下降的集合上\cite{manek2019learning}。收缩理论\cite{tsukamoto2021contraction}与对数范数\cite{soderlind2006logarithmic}给出任意两条轨迹之间距离指数衰减的充分条件。本文无需另学 Lyapunov 函数：热网络的对称正定结构直接给出误差热能 $\tfrac12\e^\top C\e$ 这一 Lyapunov 函数，对数范数为负的条件对任意网络权重、任意输入成立，不需要靠训练来满足。
+
+综上，本文以三项结构设计——网络只读入可测输入、热导构成对称非负的热网络、零阶保持矩阵指数离散——把互易性与收缩性直接写进模型的假设空间：既不需要预设对流公式，也不需要另外学习 Lyapunov 函数。
+
+%=====================================================================
+\section{方法}
+\label{sec:method}
+
+\subsection{问题设定与方程骨架}
+
+记状态 $\T=(T_{pm},T_y,T_t,T_w)^\top$ 为永磁体、定子轭、定子齿和绕组温度，冷却液温度 $T_c$ 与环境温度 $T_a$ 为边界（图~\ref{fig:overview}a）。由 7 路可测信号（$T_a$、$T_c$、$d$/$q$ 轴电压与电流、转速）构造 10 维输入特征 $\uu$，包括 $I^2$、$\omega$、$\omega^2$、$|\uu|^2$、$I^2\omega$、$I^2\omega^2$、$|\uu|^2/(\omega+0.5)$ 和弱磁电流项 $i_d^{-}\omega$，分别对应直流与交流铜损、机械与铁芯损耗及弱磁损耗。各节点的能量平衡写作
+\begin{equation}
+C\dot{\T} = -\big(L(\uu)+G_b(\uu)\big)\T + \bm p(\uu) + \bm g_c(\uu)T_c + \bm g_a(\uu)T_a,
+\label{eq:balance}
+\end{equation}
+其中 $C=\mathrm{diag}(C_i)$ 为热容，$L(\uu)=\sum_{(i,j)} g_{ij}(\uu)(\bm 1_i-\bm 1_j)(\bm 1_i-\bm 1_j)^\top$ 是以热导为边权的图拉普拉斯矩阵（$\bm 1_i$ 为第 $i$ 个单位向量），$G_b=\mathrm{diag}(\bm g_c+\bm g_a)$ 为节点到边界的热导，$\bm p$ 为损耗热源。左乘 $C^{-1}$ 得到全文共用的骨架
+\begin{equation}
+\dot{\T} = A(\uu)\,\T + \bm b(\uu).
+\label{eq:skeleton}
+\end{equation}
+$A$ 与 $\bm b$ 只依赖输入，不依赖温度，因此式~\eqref{eq:skeleton} 对 $\T$ 是线性的。
+
+\subsection{零阶保持精确离散化}
+
+数据以 $h=5$\,s 为步长，输入在每个步长内保持不变。此时式~\eqref{eq:skeleton} 有精确解 $\T_{k+1}=\Phi_k\T_k+\bm q_k$，两项由一次增广矩阵指数同时给出\cite{almohy2011computing}：
+\begin{equation}
+\exp\!\left(h\begin{bmatrix}A_k & \bm b_k\\ \bm 0^\top & 0\end{bmatrix}\right)=\begin{bmatrix}\Phi_k & \bm q_k\\ \bm 0^\top & 1\end{bmatrix}.
+\label{eq:zoh}
+\end{equation}
+这一格式没有截断误差，对任何步长都稳定；电机最快的热时间常数约 15\,s，显式欧拉法则要求 $h<2/|\lambda|_{\max}\approx 30$\,s。所有模型以同一目标训练：从实测初值出发对整段工况开环积分，最小化四个节点、全部时刻的均方误差。
+
+\subsection{结构保持神经常微分方程}
+
+网络（$10\to32\to32\to18$，tanh 激活）只读入输入 $\uu$，不读入温度。18 个输出经 softplus 变为正数：四节点完全图的 6 条内部热导 $g_{ij}(\uu)$、每个节点到冷却液和环境的 2 条边界热导，以及 4 个节点的损耗热源 $p_i(\uu)$；热容 $C$ 为可学习的正常数。由此 $A=-C^{-1}K$，$\bm b=C^{-1}(\bm p+\bm g_cT_c+\bm g_aT_a)$，其中
+\begin{equation}
+K=\sum_{(i,j)} g_{ij}(\bm 1_i-\bm 1_j)(\bm 1_i-\bm 1_j)^\top+\mathrm{diag}(\bm g_c+\bm g_a).
+\label{eq:node}
+\end{equation}
+这一结构带来三条性质，对任意网络权重、任意输入都成立：
+\begin{itemize}
+\item \emph{线性}：$A$、$\bm b$ 不依赖温度，误差方程是线性的；
+\item \emph{互易}：同一条热导 $g_{ij}$ 同时出现在节点 $i$ 和 $j$ 的方程中，$C_ia_{ij}=C_ja_{ji}$，节点 $i$ 失去的热量恰好进入节点 $j$；
+\item \emph{收缩}：$K$ 对称正定，误差按第~\ref{sec:contract}~节的速率指数衰减。
+\end{itemize}
+训练时开环积分的时间窗由 21 分钟逐步加长到 85 分钟，再在整段工况上微调，优化器为 Adam\cite{kingma2015adam}。网络共 2005 个参数。
+
+\begin{table*}[t]
+\centering
+\caption{10 段测试工况上的开环误差（\degC）。量产电机的定子温度可以直接测量，永磁体温度是需要推算的量。收缩范围指误差方程~\eqref{eq:error} 保持收缩的输入范围。}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccc}
+\toprule
+方法 & 右端项 & 热导互易 & 收缩范围 & 永磁体 RMSE & 四节点 RMSE & 四节点 P95 \\
+\midrule
+集总参数热网络 & 30 个物理参数 + $\alpha$ & 是 & $I<I_c$ & 2.86 & 1.78 & 3.52 \\
+物理约束 SINDy & 49 项显式方程 & 否 & 有界工况 & 1.91 & \textbf{1.18} & 2.42 \\
+结构保持 Neural ODE（本文） & 2005 个网络参数 & 是 & 任意输入 & \textbf{1.64} & 1.22 & \textbf{2.22} \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{指数收缩与初值遗忘}
+\label{sec:contract}
+
+设 $\T$、$\tilde\T$ 是同一输入下从不同初值出发的两条轨迹，误差 $\e=\T-\tilde\T$ 满足
+\begin{equation}
+\dot{\e}=A\big(\uu(t)\big)\,\e .
+\label{eq:error}
+\end{equation}
+对任一向量范数及其诱导的对数范数 $\mu(\cdot)$，有 $\tfrac{d^+}{dt}\|\e\|\le\mu\big(A(\uu)\big)\|\e\|$\cite{soderlind2006logarithmic}。取能量范数 $\|\e\|_C^2=\e^\top C\e$，即误差携带的热能，对应的对数范数为
+\begin{equation}
+\mu_C(A)=\lambda_{\max}\big(\sym(C^{1/2}AC^{-1/2})\big).
+\label{eq:energy}
+\end{equation}
+对式~\eqref{eq:node} 的结构，$C^{1/2}AC^{-1/2}=-C^{-1/2}KC^{-1/2}$ 负定，故 $\mu_C(A(\uu))<0$ 对任意输入成立，$\tfrac12\e^\top C\e$ 是误差方程的 Lyapunov 函数，$\|\e(t)\|_C\le e^{\int_0^t\mu_C\,ds}\|\e(0)\|_C$。系统收缩\cite{tsukamoto2021contraction}：长时开环积分有界，初值误差被指数遗忘。在数据覆盖的工况中，最慢的收缩时间常数 $\tau=-1/\max\mu_C$ 为 38 分钟。
+
+\subsection{对照方法}
+
+\textbf{集总参数热网络。}以 30 个有物理单位的参数填充式~\eqref{eq:balance}：3 个热容比、11 条热导、5 个随转速增强的对流系数 $g(\omega)=g_0(1+k\omega^{\gamma})$ 和 11 个损耗系数，另由数据辨识铜电阻温度系数 $\alpha$。它与本文方法共享对称热网络结构，但热导与热源的函数形式由人预先设定。铜阻反馈 $\alpha a_{cu}I^2T_w$ 使绕组对角元随电流增大，电流超过临界值 $I_c$ 时出现热失控（第~\ref{sec:safety}~节）。
+
+\textbf{物理约束 SINDy。}每个节点配 19 项候选库：到其余三个节点、冷却液、环境的 5 个温差，各乘以 1 或 $\omega$；8 个损耗特征；以及铜阻反馈项 $I^2T_i$。以 Savitzky--Golay 滤波\cite{schafer2011savitzky}求得的导数为目标，用有界最小二乘（SciPy 实现\cite{virtanen2020scipy}）稀疏回归，温差项和损耗项系数非负，得到 49 项；再保持各项不变，以开环轨迹误差精修系数。每个节点的方程独立确定，$a_{ij}$ 与 $a_{ji}$ 之间没有约束，$A$ 一般不对称。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_forecast.pdf}
+\caption{长时开环预测。（a、b）测试集中转速变化最剧烈的一段工况的电流与转速；（c、d）永磁体与绕组温度的实测值和三个模型从 $t=0$ 起的开环预测，全程无任何校正；（e）10 段测试工况上永磁体 RMSE 随预测时长的变化，误差不随积分时间累积。}
+\label{fig:forecast}
+\end{figure*}
+
+\subsection{虚拟传感器与安全边界}
+
+\textbf{冷启动。}上电时定子三点温度可测，磁体温度未知。令 $t=0$ 时 $\dot T_{pm}=0$，得到准稳态估计
+\begin{equation}
+\hat T_{pm}(0)=-\Big(b_{pm}+\sum_{j\ne pm}a_{pm,j}T_j(0)\Big)\Big/a_{pm,pm},
+\label{eq:quasi}
+\end{equation}
+此后只用模型开环推算，初值误差按式~\eqref{eq:error} 衰减。
+
+\textbf{定子测温校正。}以模型自身的 $\Phi_k$、$\bm q_k$ 作为卡尔曼滤波\cite{auger2013industrial}的预测步，以定子轭、齿、绕组三点实测温度为观测。校正只用到式~\eqref{eq:zoh} 的矩阵，模型参数保持不变。
+
+\textbf{热失控临界电流。}在集总参数热网络中，铜电阻 $R(T_w)=R_{20}[1+\alpha(T_w-20)]$ 使 $A(I)=-C^{-1}K+\alpha a_{cu}I^2\bm 1_w\bm 1_w^\top$（$C_w\equiv1$）。由矩阵行列式引理，最大特征值穿过零点的电流为
+\begin{equation}
+I_c(\omega)=\Big(\alpha\,a_{cu}\,\big[K(\omega)^{-1}\big]_{ww}\Big)^{-1/2},
+\label{eq:ic}
+\end{equation}
+稳态绕组温升满足
+\begin{equation}
+T_w-20=\frac{T_w^{\mathrm{lin}}-20}{1-I^2/I_c^2},
+\label{eq:pole}
+\end{equation}
+其中 $T_w^{\mathrm{lin}}$ 为不计反馈时的稳态温度。温升在 $I_c$ 处出现极点，即热失控。安全包络是每个转速下使稳态满足 $T_w\le120$\degC、$T_{pm}\le100$\degC 的最大持续电流。
+
+%=====================================================================
+\section{实验}
+\label{sec:exp}
+
+\subsection{数据与设置}
+
+数据来自公开的永磁同步电机台架数据集\cite{kirchgassner2021dataset,kirchgassner2021deep}：一台车用永磁同步电机在台架上以 2\,Hz 采样的多段测量，每段 1 至 6 小时。本文使用公开版本的全部记录，共 1{,}330{,}816 条（约 185 小时），按测量编号分为 69 段工况。以整段工况为单位划分训练集 49 段、验证集 10 段、测试集 10 段（单段最长 5.2 小时）；测试集在全部训练与模型选择完成后统一评估。输入特征在 2\,Hz 上逐点计算后按 5\,s 取块平均，温度取每个 5\,s 块边界的实测值，与零阶保持的转移步一一对应。三个模型共用同一四节点状态、10 维输入、数据划分与离散格式。
+
+开环评估从实测初值出发对整段工况积分，此后不使用任何节点温度的实测值。报告各节点的均方根误差（RMSE）、四节点 RMSE（四个节点 RMSE 的均方根）与四节点 95\% 分位绝对误差（P95）。P95 刻画大偏差的尾部，反映热保护需要预留的安全裕度。
+
+模型选择遵循“先物理、后精度”：只在热导满足互易的模型中比较验证误差。集总参数热网络与本文方法满足互易，本文方法的验证误差更低（1.76\degC 对 2.09\degC），作为最终方法；SINDy 的耦合不满足互易（第~\ref{sec:recip}~节），作为数据驱动方程发现的代表参与比较。
+
+\subsection{长时开环精度}
+
+表~\ref{tab:main} 汇总了 10 段测试工况上的结果。需要模型推算的是永磁体：本文方法的磁体误差为 1.64\degC，比集总参数热网络低 43\%，比 SINDy 低 14\%。衡量大偏差的四节点 P95 为 2.22\degC，比两者分别低 37\% 与 8\%，三者最低；四节点平均误差与 SINDy 相当。定子三点可以直接测量，部署时还会经过卡尔曼校正（第~\ref{sec:kalman}~节）；虚拟传感器真正要提供的是磁体温度，磁体误差与大偏差尾部才是衡量它的关键指标。本文方法也是三者中唯一对任意输入都保持收缩的模型。
+
+图~\ref{fig:forecast} 展示了测试集中转速变化最剧烈的一段 3 小时工况。模型从 $t=0$ 起开环积分，跟住了五个负载周期中绕组 28--118\degC 的反复升降和磁体从 32\degC 到 82\degC 的缓慢爬升。图~\ref{fig:forecast}e 给出磁体误差随预测时长的变化：从 20 分钟到 3 小时，本文方法的误差始终最低；4 小时以后的误差（1.10\degC）低于第一个 10 分钟（2.52\degC）。早期误差被方程自身遗忘，不随积分时间累积。
+
+精确离散化是长时开环的另一保障。离散格式与模型无关，以集总参数热网络在一段验证工况上对比：步长 5\,s 时，显式欧拉法单步偏差 0.06\degC，整段 3.1 小时的最大偏差达 0.77\degC；步长放宽到 35\,s（超过欧拉法的稳定上限 30\,s）并保持输入不变积分 1 小时，欧拉法的温度发散到 $10^{12}$ 量级，式~\eqref{eq:zoh} 的矩阵指数格式仍给出精确的稳态。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_forgetting.pdf}
+\caption{初值误差的遗忘。（a）对每段测试工况，在同一输入下分别从准稳态估计初值和真实初值出发积分本文模型，两条轨迹之差的能量范数 $V(t)$ 位于理论上界 $e^{-t/\tau}$ 之下，且衰减快得多；（b）冷启动时磁体 RMSE 随启动后时间的变化：开环推算约 30 分钟后与已知真实初值的曲线重合，接入定子测温校正后，启动后 5--15 分钟的误差减半。}
+\label{fig:forgetting}
+\end{figure*}
+
+\subsection{拟合得好不等于方程正确}
+\label{sec:recip}
+
+\begin{table}[t]
+\centering
+\caption{SINDy 的 6 对节点耦合（单位 $10^{-3}\,\mathrm{s}^{-1}$，$\omega$ 以 krpm 计）。$a_{ij}$ 为节点 $i$ 方程中 $(T_j-T_i)$ 项的系数。互易要求 $a_{ij}$ 与 $a_{ji}$ 同为零，或同为正且比值不随工况变化。}
+\label{tab:recip}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lccc}
+\toprule
+节点对 $i$--$j$ & $a_{ij}$ & $a_{ji}$ & 互易 \\
+\midrule
+定子轭--绕组 & 3.62 & 9.06 & 是 \\
+定子齿--绕组 & $12.4+0.81\,\omega$ & 0 & 否 \\
+定子轭--定子齿 & 0 & 17.7 & 否 \\
+永磁体--定子齿 & 0 & $0.65\,\omega$ & 否 \\
+永磁体--定子轭 & 0.024 & $0.31\,\omega$ & 否 \\
+永磁体--绕组 & $0.11\,\omega$ & 0.42 & 否 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\columnwidth]{figures/fig_physics.pdf}
+\caption{本文方法学到的热导随转速的变化（训练集与验证集，按 0.5\,krpm 分箱取中位数，阴影为四分位范围）。转子—定子热导随转速显著增大，对应气隙对流；定子内部三条热导基本不随转速变化，对应固体导热。}
+\label{fig:physics}
+\end{figure}
+
+SINDy 在验证集上拟合误差最低，但它挑选出的方程并不都符合物理。真实热网络中，一条热导 $g_{ij}$ 同时出现在节点 $i$ 和 $j$ 的方程里，满足 $C_ia_{ij}=C_ja_{ji}$。表~\ref{tab:recip} 列出 SINDy 的 6 对节点耦合，只有定子轭—绕组一对满足这一条件。定子内部，定子齿从绕组得到热量（系数 $12.4+0.81\,\omega$），绕组方程中却没有对应的失热项；定子轭与定子齿之间也只有单向项。与永磁体相关的三对耦合，两侧系数随转速的变化规律各不相同，例如永磁体—定子轭一侧为常数、另一侧正比于 $\omega$，比值 $a_{ij}/a_{ji}$ 随转速变化，不可能对应一个固定的热容比。
+
+这样的方程在数据范围内依然拟合良好，原因在于训练与验证数据中的温度梯度几乎总是同向：96\% 的时刻绕组比定子齿热，95\% 的时刻定子齿比定子轭热，99\% 的时刻绕组比定子轭热。梯度同向时，单向项与真实热导给出的轨迹几乎无法区分；一旦工况使梯度反向，例如低温环境下用加热的冷却液给静止的电机预热，单向项就会在节点之间凭空产生或吞掉热量。
+
+本文方法的每条热导同时作用于两侧节点，互易性由构造成立。图~\ref{fig:physics} 给出网络学到的热导随转速的变化。网络没有任何关于对流的先验，却学出了两类截然不同的传热行为。转子—定子的三条热导随转速显著增大：从最低转速分箱到最高转速分箱，永磁体—定子齿、永磁体—绕组、永磁体—定子轭热导的中位数分别增大约 17、3.4 与 2.9 倍，对应气隙对流随转速增强。定子内部三条热导首末分箱之比为 1.0--1.1，在整个转速范围内变化不超过 1.4 倍，与固体导热一致。磁体热源也随转速增大，对应随转速增长的铁芯与涡流损耗。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_safety.pdf}
+\caption{由集总参数热网络得到的安全边界（3000\,rpm、冷却液 40\degC、环境 25\degC）。（a）稳态绕组温度随电流的变化：铜阻反馈使温升按式~\eqref{eq:pole} 放大，按手册温度系数在 520\,A 处出现极点；灰色区域为训练数据覆盖的电流范围。（b）满足绕组 120\degC 与磁体 100\degC 限值的最大持续电流随转速与冷却液温度的变化。}
+\label{fig:safety}
+\end{figure*}
+
+\subsection{遗忘初值：冷启动虚拟传感器}
+\label{sec:cold}
+
+式~\eqref{eq:error} 给出一个可以直接观察的推论：同一输入下，从准稳态估计初值和从真实初值出发的两条预测轨迹，其差的能量范数 $V(t)$ 不超过 $e^{-t/\tau}V(0)$。图~\ref{fig:forgetting}a 中 10 段测试工况的 $V(t)$ 都位于这一上界之下，且衰减快得多：30 分钟时上界为 $e^{-30/38}\approx45\%$，$V$ 的中位数已降到初值的 5\%。上界取的是所有工况中最慢的收缩率，而电机转动时气隙对流增强（图~\ref{fig:physics}），瞬时收缩率明显高于这一最慢值，初值误差也就遗忘得更快。
+
+图~\ref{fig:forgetting}b 把这一性质转化为部署指标。准稳态估计的磁体初值平均偏离 8.0\degC，小于集总参数热网络的 9.2\degC 和 SINDy 的 10.7\degC；从这样的初值出发，磁体误差约 30 分钟后与已知真实初值的曲线重合，30 分钟后的 RMSE 为 1.55\degC，与已知真实初值时的 1.64\degC 相当。量产电机不需要记录上一次停机后的磁体温度，模型会在半小时内自行纠正。
+
+\subsection{接入定子测温}
+\label{sec:kalman}
+
+\begin{table}[t]
+\centering
+\caption{冷启动时的永磁体 RMSE（\degC，10 段测试工况）。“初值 +10\degC”为压力测试：磁体初值取真实值加 10\degC。}
+\label{tab:kalman}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lcccc}
+\toprule
+推算方式 & 前 30\,min & 30\,min 后 & 全程 & 初值 +10\degC \\
+\midrule
+\multicolumn{5}{l}{\emph{结构保持 Neural ODE（本文）}} \\
+\quad 模型开环推算 & 6.08 & 1.55 & 2.99 & 2.55 \\
+\quad + 定子测温校正 & \textbf{4.28} & \textbf{1.27} & \textbf{2.19} & \textbf{2.10} \\
+\midrule
+\multicolumn{5}{l}{\emph{物理约束 SINDy}} \\
+\quad 模型开环推算 & 6.97 & 1.93 & 3.49 & 2.81 \\
+\quad + 定子测温校正 & 4.72 & 2.21 & 2.86 & 2.29 \\
+\midrule
+\multicolumn{5}{l}{\emph{集总参数热网络}} \\
+\quad 模型开环推算 & 5.79 & 2.91 & 3.64 & 3.21 \\
+\quad + 定子测温校正 & 5.59 & 3.15 & 3.74 & 3.13 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+量产电机通常在定子上装有温度传感器。滤波器的噪声参数在验证集上选定后直接用于测试集。表~\ref{tab:kalman} 显示，接入定子三点测温后，本文方法的磁体全程误差从 2.99\degC 降到 2.19\degC（$-27\%$），前 30 分钟从 6.08\degC 降到 4.28\degC（$-30\%$），30 分钟后从 1.55\degC 降到 1.27\degC（$-18\%$）。图~\ref{fig:forgetting}b 中，校正使启动后 5--15 分钟的误差减半。同一滤波器接入 SINDy 和集总参数热网络时，全程误差分别为 2.86\degC 与 3.74\degC，本文方法分别低 23\% 与 42\%；初值偏差 10\degC 的压力测试中，本文方法同样误差最低。
+
+卡尔曼增益经由模型中定子与磁体之间的耦合，把定子残差折算为对磁体的修正。修正要指向真值，模型本身要足够准确，定子与磁体之间的耦合方向也要正确。集总参数热网络的开环误差三者最大（表~\ref{tab:main}），校正后全程误差由 3.64\degC 变为 3.74\degC；SINDy 的耦合不互易（第~\ref{sec:recip}~节），30 分钟后的磁体误差由 1.93\degC 升到 2.21\degC。本文方法的磁体开环误差最低（表~\ref{tab:main}），定子与磁体又由互易热导相连，是三者中唯一在启动阶段和稳定运行阶段都因校正而降低磁体误差的模型；校正后，它 30 分钟后的误差比 SINDy 低 43\%，比集总参数热网络低 60\%。
+
+\subsection{热失控临界电流与安全包络}
+\label{sec:safety}
+
+本文方法负责推算温度；集总参数热网络的参数有物理单位，适合分析数据之外的稳态设计工况。数据辨识出的有效铜阻温度系数为 $7.4\times10^{-4}$\,K$^{-1}$，由式~\eqref{eq:ic} 得 3000\,rpm 下的临界电流 1203\,A；采用手册值 $\alpha=3.93\times10^{-3}$\,K$^{-1}$\cite{wilson2010methods}，得到保守界 520\,A，都远高于数据中的最大电流 361\,A。临界电流随转速从 1137\,A 增至 1263\,A，因为对流散热随转速增强，$[K^{-1}]_{ww}$ 变小。图~\ref{fig:safety}a 表明，式~\eqref{eq:pole} 的极点在远低于 $I_c$ 时就开始放大温升：按手册系数，绕组在 209\,A 处已达到 120\degC。
+
+图~\ref{fig:safety}b 给出可直接用于降额策略的安全电流包络。在评估的全部转速与冷却液温度下，绕组 120\degC 限值都先于磁体 100\degC 限值触顶，起约束作用的是绕组。3000\,rpm 时，冷却液从 25\degC 升到 65\degC，最大持续电流从 247\,A 降到 197\,A（$-20\%$）；转速超过约 750\,rpm 后，损耗的增长快于散热的增强，持续电流随转速下降。
+
+%=====================================================================
+\section{讨论}
+\label{sec:discuss}
+
+\textbf{结构决定数据之外的可信度。}数据只能检验模型在数据范围内的表现；模型在数据之外是否可信，取决于它的结构。本文方法让网络只输出热导与热源，误差方程线性、热导互易、对任意输入收缩，这三条性质与数据无关。SINDy 的例子说明，拟合精度无法替代结构：在梯度同向的数据中，单向耦合无从察觉；一旦接入定子测温，这些耦合就把定子残差错误地传给磁体，稳定运行阶段的误差不降反升（表~\ref{tab:kalman}）。
+
+\textbf{灵活性与结构兼得。}集总参数热网络有结构，但热导的函数形式由人设定；SINDy 灵活，但结构由数据决定。本文方法把灵活性放在系数上、把物理放在结构上：磁体误差比前者低 43\%、比后者低 14\%，学到的热导还呈现出可解释的物理规律。集总参数热网络则以少量有单位的参数承担设计工况的外推分析，与本文方法分工互补。
+
+\textbf{轻量的在线部署。}模型共 2005 个参数，单精度存储约 8\,KB。每 5\,s 一步的推算只需一次小网络前向计算和一次 $5\times5$ 矩阵指数，定子测温校正再增加几次低阶矩阵运算。冷启动不需要存储停机时的温度，校正不需要重新训练，每步计算量固定，与运行时长无关。
+
+\begin{table}[t]
+\centering
+\caption{本文各环节与《微分方程》课程内容的对应。}
+\label{tab:course}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{5.15cm}@{}}
+\toprule
+课程内容 & 本文中的对应 \\
+\midrule
+线性方程解的存在唯一性 & 式~\eqref{eq:skeleton} 数小时开环积分的解存在且唯一 \\
+\addlinespace[2pt]
+常数变易公式 & 零阶保持精确离散化~\eqref{eq:zoh} \\
+\addlinespace[2pt]
+矩阵指数与特征值 & 热时间常数（最快约 15\,s）与显式欧拉法的步长上限 \\
+\addlinespace[2pt]
+Lyapunov 函数与对数范数 & 误差热能 $\tfrac12\e^\top C\e$ 与 $\mu_C(A)<0$，时变系统的指数收缩（第~\ref{sec:contract}~节） \\
+\addlinespace[2pt]
+解对初值的依赖 & 冷启动初值误差的指数遗忘（第~\ref{sec:cold}~节） \\
+\addlinespace[2pt]
+特征值穿过虚轴的分岔 & 铜阻反馈导致的热失控临界电流~\eqref{eq:ic} 与温升极点~\eqref{eq:pole} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{与课程内容的对应。}表~\ref{tab:course} 汇总了本文各环节与常微分方程理论的对应：从解的存在唯一性、常数变易公式、矩阵指数，到 Lyapunov 函数、对数范数与特征值分岔，每个概念都在模型的构造或验证中承担了具体任务。把这些概念放到 133 万条真实数据上加以运用，是本文最大的收获。
+
+%=====================================================================
+\section{结论}
+\label{sec:concl}
+
+本文把永磁体测温表述为非自治常微分方程的初值问题，提出结构保持神经常微分方程：网络只读入可测输入，只学习热网络中非负对称的热导与热源，方程以零阶保持矩阵指数精确离散。这一结构使温度方程对温度线性、热导互易、对任意输入指数收缩，三条性质由构造成立，与训练数据无关。在 133 万条真实运行记录上，本文方法的磁体误差比集总参数热网络低 43\%，比 SINDy 低 14\%，并满足后者无法保证的热传导互易性；网络在没有对流先验的情况下，学出了气隙对流随转速增强、定子导热与转速无关的规律。部署时，模型无需磁体初温，半小时内自行收敛，接入定子测温后误差再降 27\%；集总参数热网络进一步给出热失控临界电流与安全电流包络。本文从方程结构出发，把微分方程的理论性质直接转化为电机温度虚拟传感器的部署能力：保留物理结构、只学习系数，是数据驱动模型在数据之外依然可信的关键。
+
+{\small
+\renewcommand{\refname}{参考文献}
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{almohy2011computing} A.~H. Al-Mohy and N.~J. Higham. Computing the action of the matrix exponential, with an application to exponential integrators. \emph{SIAM Journal on Scientific Computing}, 33(2):488--511, 2011.
+\bibitem{auger2013industrial} F. Auger, M. Hilairet, J.~M. Guerrero, E. Monmasson, T. Orlowska-Kowalska, and S. Katsura. Industrial applications of the Kalman filter: A review. \emph{IEEE Transactions on Industrial Electronics}, 60(12):5458--5471, 2013.
+\bibitem{brunton2016sindy} S.~L. Brunton, J.~L. Proctor, and J.~N. Kutz. Discovering governing equations from data by sparse identification of nonlinear dynamical systems. \emph{Proceedings of the National Academy of Sciences}, 113(15):3932--3937, 2016.
+\bibitem{chen2018neural} R.~T.~Q. Chen, Y. Rubanova, J. Bettencourt, and D. Duvenaud. Neural ordinary differential equations. In \emph{Advances in Neural Information Processing Systems}, 2018.
+\bibitem{kingma2015adam} D.~P. Kingma and J. Ba. Adam: A method for stochastic optimization. In \emph{International Conference on Learning Representations}, 2015.
+\bibitem{kirchgassner2021benchmark} W. Kirchgässner, O. Wallscheid, and J. Böcker. Data-driven permanent magnet temperature estimation in synchronous motors with supervised machine learning: A benchmark. \emph{IEEE Transactions on Energy Conversion}, 36(3):2059--2067, 2021.
+\bibitem{kirchgassner2021dataset} W. Kirchgässner, O. Wallscheid, and J. Böcker. Electric motor temperature. Kaggle dataset, 2021. doi:10.34740/KAGGLE/DSV/2161054.
+\bibitem{kirchgassner2021deep} W. Kirchgässner, O. Wallscheid, and J. Böcker. Estimating electric motor temperatures with deep residual machine learning. \emph{IEEE Transactions on Power Electronics}, 36(7):7480--7488, 2021.
+\bibitem{kirchgassner2023tnn} W. Kirchgässner, O. Wallscheid, and J. Böcker. Thermal neural networks: Lumped-parameter thermal modeling with state-space machine learning. \emph{Engineering Applications of Artificial Intelligence}, 117:105537, 2023.
+\bibitem{loiseau2018constrained} J.-C. Loiseau and S.~L. Brunton. Constrained sparse Galerkin regression. \emph{Journal of Fluid Mechanics}, 838:42--67, 2018.
+\bibitem{manek2019learning} G. Manek and J.~Z. Kolter. Learning stable deep dynamics models. In \emph{Advances in Neural Information Processing Systems}, 2019.
+\bibitem{rackauckas2020universal} C. Rackauckas, Y. Ma, J. Martensen, C. Warner, K. Zubov, R. Supekar, D. Skinner, A. Ramadhan, and A. Edelman. Universal differential equations for scientific machine learning. \emph{arXiv preprint arXiv:2001.04385}, 2020.
+\bibitem{schafer2011savitzky} R.~W. Schafer. What is a Savitzky--Golay filter? \emph{IEEE Signal Processing Magazine}, 28(4):111--117, 2011.
+\bibitem{soderlind2006logarithmic} G. Söderlind. The logarithmic norm. History and modern theory. \emph{BIT Numerical Mathematics}, 46(3):631--652, 2006.
+\bibitem{tsukamoto2021contraction} H. Tsukamoto, S.-J. Chung, and J.-J.~E. Slotine. Contraction theory for nonlinear stability analysis and learning-based control: A tutorial overview. \emph{Annual Reviews in Control}, 52:135--169, 2021.
+\bibitem{virtanen2020scipy} P. Virtanen, R. Gommers, T.~E. Oliphant, et al. SciPy 1.0: Fundamental algorithms for scientific computing in Python. \emph{Nature Methods}, 17(3):261--272, 2020.
+\bibitem{wallscheid2016global} O. Wallscheid and J. Böcker. Global identification of a low-order lumped-parameter thermal network for permanent magnet synchronous motors. \emph{IEEE Transactions on Energy Conversion}, 31(1):354--365, 2016.
+\bibitem{wallscheid2021thermal} O. Wallscheid. Thermal monitoring of electric motors: State-of-the-art review and future challenges. \emph{IEEE Open Journal of Industry Applications}, 2:204--223, 2021.
+\bibitem{wilson2010methods} S.~D. Wilson, P. Stewart, and B.~P. Taylor. Methods of resistance estimation in permanent magnet synchronous motors for real-time thermal management. \emph{IEEE Transactions on Energy Conversion}, 25(3):698--707, 2010.
+\end{thebibliography}
+}
+
+\end{document}

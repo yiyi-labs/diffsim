@@ -1,4 +1,4 @@
-"""Improved 4-node physical thermal network (written by notebooks/lptn.ipynb).
+"""Improved 4-node physical thermal network.
 
     C dT/dt = -(L(w) + G_b(w)) T + p(u) + g_c T_c + g_a T_a,      C_w = 1
 

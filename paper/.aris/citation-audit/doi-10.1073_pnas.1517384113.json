@@ -1,0 +1,120 @@
+{
+  "publisher": "National Academy of Sciences",
+  "issue": "15",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2016,
+            3,
+            28
+          ]
+        ],
+        "date-time": "2016-03-28T00:00:00Z",
+        "timestamp": 1459123200000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "http://www.pnas.org/preview_site/misc/userlicense.xhtml"
+    }
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2016,
+        4,
+        12
+      ]
+    ]
+  },
+  "DOI": "10.1073/pnas.1517384113",
+  "type": "journal-article",
+  "page": "3932-3937",
+  "title": [
+    "Discovering governing equations from data by sparse identification of nonlinear dynamical systems"
+  ],
+  "volume": "113",
+  "author": [
+    {
+      "given": "Steven L.",
+      "family": "Brunton",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Department of Mechanical Engineering, University of Washington, Seattle, WA 98195;"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Joshua L.",
+      "family": "Proctor",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Institute for Disease Modeling, Bellevue, WA 98005;"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "J. Nathan",
+      "family": "Kutz",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Applied Mathematics, University of Washington, Seattle, WA 98195"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "published-online": {
+    "date-parts": [
+      [
+        2016,
+        3,
+        28
+      ]
+    ]
+  },
+  "container-title": [
+    "Proceedings of the National Academy of Sciences"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "https://pnas.org/doi/full/10.1073/pnas.1517384113"
+    }
+  },
+  "URL": "https://doi.org/10.1073/pnas.1517384113",
+  "relation": {},
+  "ISSN": [
+    "0027-8424",
+    "1091-6490"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2016,
+        3,
+        28
+      ]
+    ]
+  }
+}

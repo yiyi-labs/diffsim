@@ -1,0 +1,868 @@
+{
+  "audit_skill": "citation-audit",
+  "verdict": "WARN",
+  "reason_code": "partial_support",
+  "summary": "18 条来源均可核实。25 处引文中 17 处充分支持，8 处部分支持，涉及 7 条文献，集中在正文第 92、128 和 237 行。",
+  "audited_input_hashes": {
+    "main.tex": "sha256:c2439d86f19b80969b98e3c3d94948477c32077b12c90382bd25a1cb9c7fe588",
+    ".aris/citation-audit/inline.bib": "sha256:a218a407c4dffb86e5e209601c55c8195a277d74b15535b38bccb1cbade61497",
+    ".aris/citation-audit/contexts.txt": "sha256:70c931192d48e14372e117a2063e5b82963d76c89320a5729ad21fa2c066afc3",
+    ".aris/citation-audit/inputs.json": "sha256:d85f7f68cf2d5d4539e9953aaf708bf9945a803973c2e270ef1e3a9370800ec2",
+    ".aris/citation-audit/measurements.json": "sha256:7f83a4062f7db96d8fbb6d059212bead81b75d04497c5e0b3cf1bc993f4b032a",
+    "../core/data.py": "sha256:c8c709ccb039877fd29dae8223fe742bf0b588f269f88c9e9b53d1efda6e6cd6",
+    "../core/sindy.py": "sha256:1b7e358539f4e0c4cbc2efa34b024ab714cc935ffe1b0bdfe234b2145ec7d0c9",
+    "../th/solver.py": "sha256:c978b55d924246ffa39040ac36b357f9481eaa6b186e8284be0af764596ebbeb",
+    "../spnode/refit.py": "sha256:f24c16e397843df68f0f3c08b47cc75a752c5bc89ff2c7623b5782e1bec09006",
+    "../data/manifests/data_manifest.json": "sha256:6963a7fb65cec4dffb5914c10d17dad4f6c1a730990456f7c5a886816c9c3715",
+    "../data/manifests/official_metadata.json": "sha256:35d7c2435e3a199c36d346ce542729ed93bc65e52e9a9fc4c9b5bafddaac85b8",
+    "../data/manifests/splits.json": "sha256:76d9a931ebaff079229eca549f84daffcae136f9011e3d66b889ef662d9befa9",
+    "../data/processed/profile_2.npz": "sha256:1cef02ee4e6f6108b9a818e5974a32a4f78c64f60a7238a9bc674b42464bef85",
+    "../data/processed/profile_32.npz": "sha256:5397c1f393834fda64b19d1b577ce224d8f9b913337cc5185459f4e741e6cd58",
+    ".aris/citation-audit/doi-10.1007_s10543-006-0069-9.json": "sha256:61bcff6d72b203137b2aa734980ba86bcfdf487961615443a79b8ffc03596ed7",
+    ".aris/citation-audit/doi-10.1016_j.arcontrol.2021.10.001.json": "sha256:cf3e7aaece14bc0cdfcbeaa3528467ef7cade0dc3980e42103c7572bc4c922ec",
+    ".aris/citation-audit/doi-10.1016_j.engappai.2022.105537.json": "sha256:b1f21149adaf7f9d82cca13396d19c1bca0898c2634ab659944144e315484b21",
+    ".aris/citation-audit/doi-10.1017_jfm.2017.823.json": "sha256:5a77ee313c3c529a37a78d076752f72eaf5e9c66b9845cf32e1eba9fd04c679f",
+    ".aris/citation-audit/doi-10.1038_s41592-019-0686-2.json": "sha256:fa43bfb74c6a66020a65cb728ce3035e839156b2842119e073339d9c641a83a3",
+    ".aris/citation-audit/doi-10.1073_pnas.1517384113.json": "sha256:575adfc66ed585d71abab398d59a89b460ee83fd45f33b0c4da6c6e898fe24be",
+    ".aris/citation-audit/doi-10.1109_MSP.2011.941097.json": "sha256:0663eedce13618f265ecd6dd614e82a5e46b56318d78cbfbba1378c6825e1fd3",
+    ".aris/citation-audit/doi-10.1109_OJIA.2021.3091870.json": "sha256:95423e3c32b04e62c300f838af85b6c8eacf88aab3e484b11478bcbc0ecfb4f5",
+    ".aris/citation-audit/doi-10.1109_TEC.2015.2473673.json": "sha256:bfe5a5dd9d7c371358d27aa247b565ed52eae5b204c455d82baa54095144a5b8",
+    ".aris/citation-audit/doi-10.1109_TEC.2021.3052546.json": "sha256:662f21a3fed7a41515332b67ed6aa8dc5766493ed343f6fc520c34bb4fd4d6d2",
+    ".aris/citation-audit/doi-10.1109_TIE.2012.2236994.json": "sha256:d9e86f04114b6de147eb8e0651311ba5fdf98305d93c4fdbb2d5bea8e90e1b1e",
+    ".aris/citation-audit/doi-10.1109_TPEL.2020.3045596.json": "sha256:d1320b8e9b493a391cc32dfbc7923c9fa56159df809925709e86bd0e38bc7a92",
+    ".aris/citation-audit/doi-10.1137_100788860.json": "sha256:c83f0a30f3a4abe5fbde11708efad322b7f70c1980dfa5ff64072ba001745008",
+    ".aris/citation-audit/datacite.json": "sha256:4b2ca001315f9af1297e6f2aee3da6c87aa2521409ae5cedaf37cab14abf90a6"
+  },
+  "trace_path": ".aris/traces/citation-audit/2026-12-25_run01/",
+  "thread_id": null,
+  "executor_model": "GPT-6",
+  "executor_family": "openai",
+  "reviewer_model": null,
+  "reviewer_family": "openai",
+  "review_independence": "same-family",
+  "acceptance_status": "provisional",
+  "reviewer_reasoning": null,
+  "reviewer_reasoning_requested": "xhigh",
+  "generated_at": "2026-12-25T06:57:57+00:00",
+  "details": {
+    "total_entries": 18,
+    "counts": {
+      "KEEP": 11,
+      "FIX": 7,
+      "REPLACE": 0,
+      "REMOVE": 0
+    },
+    "per_entry": [
+      {
+        "key": "almohy2011computing",
+        "number": 1,
+        "bib_line": 549,
+        "entry": "A.~H. Al-Mohy and N.~J. Higham. Computing the action of the matrix exponential, with an application to exponential integrators. \\emph{SIAM Journal on Scientific Computing}, 33(2):488--511, 2011.",
+        "title_short": "增广矩阵指数",
+        "existence": "YES",
+        "doi": "10.1137/100788860",
+        "metadata": "已核对期刊原文首页及曼彻斯特大学书目。作者依次为 Awad H. Al-Mohy 和 Nicholas J. Higham，题名为 Computing the Action of the Matrix Exponential, with an Application to Exponential Integrators，发表于 SIAM Journal on Scientific Computing，2011 年第 33 卷第 2 期，第 488–511 页。第 549 行所列信息一致，未列的 DOI 为 10.1137/100788860。",
+        "sources": [
+          "https://doi.org/10.1137/100788860",
+          "https://research.manchester.ac.uk/en/publications/computing-the-action-of-the-matrix-exponential-with-an-applicatio/",
+          "https://eprints.maths.manchester.ac.uk/1591/1/alhi11.pdf#page=2",
+          "https://eprints.maths.manchester.ac.uk/1591/1/alhi11.pdf#page=5"
+        ],
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "唯一引文直接支持块内系数恒定时的数学恒等式。5 秒步长由稿件自行选定，文中未将其归因于该来源。",
+        "uses": [
+          {
+            "line": 156,
+            "topic": "零阶保持下用一次增广矩阵指数同时求状态转移矩阵和非齐次项",
+            "verdict": "SUPPORTS",
+            "location": "第 2 节，第 490–491 页，定理 2.1、式 (2.6)–(2.7)，尤其是第 491 页式 (2.9) 之前注明源自 Saad 命题 1 的分块等式。",
+            "url": "https://eprints.maths.manchester.ac.uk/1591/1/alhi11.pdf#page=5",
+            "note": "原文明确写出增广一列的指数分块等式。将其中的 A 和 c 分别换成 hAₖ 和 hbₖ，左上块为 exp(hAₖ)，右上块为 hφ₁(hAₖ)bₖ。由第 490 页式 (2.3) 后的积分定义，右上块正是常值输入的积分项 qₖ。两块与稿件第 158 行逐项相符。",
+            "file": "main.tex",
+            "sentence": "状态转移与非齐次项可由一次增广矩阵指数同时得到\\cite{almohy2011computing}，",
+            "group": 17,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/expo",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/almohy2011computing.md"
+      },
+      {
+        "key": "auger2013industrial",
+        "number": 2,
+        "bib_line": 550,
+        "entry": "F. Auger, M. Hilairet, J.~M. Guerrero, E. Monmasson, T. Orlowska-Kowalska, and S. Katsura. Industrial applications of the Kalman filter: A review. \\emph{IEEE Transactions on Industrial Electronics}, 60(12):5458--5471, 2013.",
+        "title_short": "工业卡尔曼滤波",
+        "existence": "YES",
+        "doi": "10.1109/TIE.2012.2236994",
+        "metadata": "经作者所在高校的论文库及作者稿核实，第 550 行六位作者依次为 F. Auger、M. Hilairet、J. M. Guerrero、E. Monmasson、T. Orlowska-Kowalska、S. Katsura。题名 Industrial Applications of the Kalman Filter: A Review，刊于 IEEE Transactions on Industrial Electronics，2013 年第 60 卷第 12 期，第 5458–5471 页。原条目各字段一致。原条目未列 DOI，核得 10.1109/TIE.2012.2236994。",
+        "sources": [
+          "https://doi.org/10.1109/TIE.2012.2236994",
+          "https://keio.elsevierpure.com/en/publications/industrial-applications-of-the-kalman-filter-a-review/",
+          "https://vbn.aau.dk/en/publications/industrial-applications-of-the-kalman-filter-a-review/",
+          "https://vbn.aau.dk/ws/files/72548112/Kalman.pdf"
+        ],
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "书目信息一致，两处引用均有正文依据。文献支持电机观测背景和滤波方法，具体热状态估计方案及效果由本文论证。",
+        "uses": [
+          {
+            "line": 134,
+            "topic": "卡尔曼滤波在电机状态观测中的应用",
+            "verdict": "SUPPORTS",
+            "location": "作者稿第 III-B、III-C 节，尤其是 III-C 首段，PDF 第 5 页",
+            "url": "https://vbn.aau.dk/ws/files/72548112/Kalman.pdf#page=5",
+            "note": "综述讨论感应电机和永磁同步电机的无传感器控制，明确指出扩展卡尔曼滤波广泛用于估计同步电机转子位置与转速，支持该句对电机状态观测的概括。下句的绕组测温与电压残差方案属于本文设计。",
+            "file": "main.tex",
+            "sentence": "}电机状态观测常用卡尔曼滤波\\cite{auger2013industrial}。",
+            "group": 16,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          },
+          {
+            "line": 241,
+            "topic": "离散卡尔曼滤波的状态预测、协方差传播和测量更新",
+            "verdict": "SUPPORTS",
+            "location": "作者稿第 II 节式（4）、（6）、（8）至（11），PDF 第 3 页",
+            "url": "https://vbn.aau.dk/ws/files/72548112/Kalman.pdf#page=3",
+            "note": "式（4）、（6）的状态转移矩阵和已知输入项分别对应本文每步的 Φ_k、q_k。式（8）至（10）给出创新校正与增益。原文式（11）采用简化协方差更新，本文采用在该增益下代数等价的 Joseph 形式。具体热模型、绕组观测矩阵和缺测规则由本文给出。",
+            "file": "main.tex",
+            "sentence": "}用同一 $\\Phi_k,\\bm q_k$ 作为卡尔曼滤波\\cite{auger2013industrial}的预测步。",
+            "group": 21,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/aug",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/auger2013industrial.md"
+      },
+      {
+        "key": "brunton2016sindy",
+        "number": 3,
+        "bib_line": 551,
+        "entry": "S.~L. Brunton, J.~L. Proctor, and J.~N. Kutz. Discovering governing equations from data by sparse identification of nonlinear dynamical systems. \\emph{Proceedings of the National Academy of Sciences}, 113(15):3932--3937, 2016.",
+        "title_short": "稀疏方程辨识",
+        "existence": "YES",
+        "doi": "10.1073/pnas.1517384113",
+        "metadata": "PNAS 出版页确认作者依次为 Steven L. Brunton、Joshua L. Proctor、J. Nathan Kutz，题名为 Discovering governing equations from data by sparse identification of nonlinear dynamical systems，刊于 Proceedings of the National Academy of Sciences，2016 年第 113 卷第 15 期，第 3932–3937 页。第 551 行所列各项一致。原条目未列 DOI，核实为 10.1073/pnas.1517384113。",
+        "sources": [
+          "https://www.pnas.org/doi/10.1073/pnas.1517384113",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC4839439/",
+          "https://arxiv.org/pdf/1509.03580#page=4"
+        ],
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "原始方法论文直接支持此处对 SINDy 的概括，书目信息准确。",
+        "uses": [
+          {
+            "line": 130,
+            "topic": "SINDy 从候选函数库中稀疏回归出显式方程",
+            "verdict": "SUPPORTS",
+            "location": "PNAS 正式版摘要，作者预印本第 4–5 页式（5）、（7）至（9）及图 1。",
+            "url": "https://arxiv.org/pdf/1509.03580#page=5",
+            "note": "式（5）构造候选函数库，式（7）用稀疏回归选取各状态导数对应的非零系数，式（8）和（9）将所选项写为显式微分方程。该文直接支持前半句，后半句的等式约束另有引文。",
+            "file": "main.tex",
+            "sentence": "}SINDy 从候选函数库中稀疏回归出显式方程\\cite{brunton2016sindy}，等式约束可保留部分物理结构\\cite{loiseau2018constrained}。",
+            "group": 10,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/sindy",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/brunton2016sindy.md"
+      },
+      {
+        "key": "chen2018neural",
+        "number": 4,
+        "bib_line": 552,
+        "entry": "R.~T.~Q. Chen, Y. Rubanova, J. Bettencourt, and D. Duvenaud. Neural ordinary differential equations. In \\emph{Advances in Neural Information Processing Systems}, 2018.",
+        "title_short": "神经常微分方程",
+        "existence": "YES",
+        "doi": null,
+        "metadata": "第552行题名 Neural Ordinary Differential Equations、署名顺序、会名和年份均与原文一致。会议论文首页依次署名 Ricky T. Q. Chen、Yulia Rubanova、Jesse Bettencourt、David Duvenaud。官网书目将末位作者列作 David K. Duvenaud。论文集为 Advances in Neural Information Processing Systems 第31卷（NeurIPS 2018）。官网 JSON 标为6571–6583页，DBLP 标为6572–6583页，官网 BibTeX 页码字段留空，确切起始页 UNVERIFIED。会议版 DOI 为 UNVERIFIED，官网书目及 DBLP 均未列出。10.48550/arXiv.1806.07366 属于预印本。",
+        "sources": [
+          "https://proceedings.neurips.cc/paper_files/paper/2018/hash/69386f6bb1dfed68692a24c8686939b9-Abstract.html",
+          "https://proceedings.neurips.cc/paper_files/paper/2018/file/69386f6bb1dfed68692a24c8686939b9-Paper.pdf#page=1",
+          "https://proceedings.neurips.cc/paper_files/paper/2018/file/69386f6bb1dfed68692a24c8686939b9-Metadata.json",
+          "https://proceedings.neurips.cc/paper_files/paper/2018/file/69386f6bb1dfed68692a24c8686939b9-Bibtex.bib",
+          "https://dblp.org/rec/conf/nips/ChenRBD18.html",
+          "https://arxiv.org/abs/1806.07366"
+        ],
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "唯一引文与原文定义相符。可补卷号31。建议保留现有页码与 DOI 的省略，避免引入有冲突的起始页或误用预印本 DOI。",
+        "uses": [
+          {
+            "line": 132,
+            "topic": "神经常微分方程用神经网络参数化方程右端项",
+            "verdict": "SUPPORTS",
+            "location": "会议论文 PDF 第1页，摘要及第1节 Introduction 式（2）与式前说明",
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2018/file/69386f6bb1dfed68692a24c8686939b9-Paper.pdf#page=1",
+            "note": "式（2）将隐藏状态的导数写作 dh(t)/dt = f(h(t),t,θ)，式前明确说明该动力学由神经网络给出，直接支持句中神经常微分方程的表述。同句的通用微分方程另有引文，后文稳定性和收缩性论断亦不由此条承担。",
+            "file": "main.tex",
+            "sentence": "}神经常微分方程\\cite{chen2018neural}和通用微分方程\\cite{rackauckas2020universal}把神经网络嵌入右端项。",
+            "group": 12,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/neural",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/chen2018neural.md"
+      },
+      {
+        "key": "kingma2015adam",
+        "number": 5,
+        "bib_line": 553,
+        "entry": "D.~P. Kingma and J. Ba. Adam: A method for stochastic optimization. In \\emph{International Conference on Learning Representations}, 2015.",
+        "title_short": "Adam 优化算法",
+        "existence": "YES",
+        "doi": null,
+        "metadata": "第 553 行与论文首页、ICLR 官方获奖公告及 DBLP 会议目录一致。作者依次为 Diederik P. Kingma 和 Jimmy Lei Ba（ICLR 与 arXiv 书目作 Jimmy Ba），题名 Adam: A Method for Stochastic Optimization，发表于 2015 年第三届 International Conference on Learning Representations（ICLR）。2014 年为预印本首次提交年份。DBLP 未列会议论文集连续页码，arXiv 第 9 版 PDF 共 15 页。已核实 DBLP 所链 DOI 10.48550/arXiv.1412.6980 指向 arXiv 版本。独立会议版 DOI 及论文集页码均为 UNVERIFIED，原条目未填这两项，宜保持。",
+        "sources": [
+          "https://arxiv.org/pdf/1412.6980",
+          "https://blog.iclr.cc/2025/04/14/announcing-the-test-of-time-award-winners-from-iclr-2015/",
+          "https://dblp.org/db/conf/iclr/iclr2015.html",
+          "https://doi.org/10.48550/arXiv.1412.6980"
+        ],
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "唯一引用准确指向优化器原始论文，书目可保留。",
+        "uses": [
+          {
+            "line": 348,
+            "topic": "SP-NODE 动力学拟合所用 Adam 优化器的出处",
+            "verdict": "SUPPORTS",
+            "location": "第 1 页摘要及第 2 页第 2 节、算法 1",
+            "url": "https://arxiv.org/pdf/1412.6980#page=2",
+            "note": "原文提出 Adam，并给出基于梯度一阶矩和二阶原点矩估计、偏差校正及参数更新的算法。引文紧随 Adam，直接支持方法归属。固定记忆、三档窗口各更新 400 次及整段联合训练 100 轮属于本文实验设置，原文未给出这些安排。",
+            "file": "main.tex",
+            "sentence": "先固定记忆，用 Adam\\cite{kingma2015adam} 在 256、512、1024 步窗口各更新 400 次，再联合训练整段轨迹 100 轮。",
+            "group": 23,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/adam",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/kingma2015adam.md"
+      },
+      {
+        "key": "kirchgassner2021benchmark",
+        "number": 6,
+        "bib_line": 554,
+        "entry": "W. Kirchgässner, O. Wallscheid, and J. Böcker. Data-driven permanent magnet temperature estimation in synchronous motors with supervised machine learning: A benchmark. \\emph{IEEE Transactions on Energy Conversion}, 36(3):2059--2067, 2021.",
+        "title_short": "永磁体温度估计基准",
+        "existence": "YES",
+        "doi": "10.1109/TEC.2021.3052546",
+        "metadata": "第554行题录与 IEEE 向 Crossref 登记的信息及帕德博恩大学著录一致。作者依次为 Wilhelm Kirchgässner、Oliver Wallscheid、Joachim Böcker。题名为 Data-Driven Permanent Magnet Temperature Estimation in Synchronous Motors With Supervised Machine Learning: A Benchmark，刊于 IEEE Transactions on Energy Conversion，2021年9月，第36卷第3期，第2059–2067页。原条目未列 DOI，可补 10.1109/TEC.2021.3052546。",
+        "sources": [
+          "https://doi.org/10.1109/TEC.2021.3052546",
+          "https://api.crossref.org/works/10.1109/TEC.2021.3052546",
+          "https://ris.uni-paderborn.de/person/49265?style=chicago",
+          "https://www.researchgate.net/publication/348591191_Data-Driven_Permanent_Magnet_Temperature_Estimation_in_Synchronous_Motors_With_Supervised_Machine_Learning_A_Benchmark"
+        ],
+        "verdict": "FIX",
+        "axis_failures": [
+          "CONTEXT"
+        ],
+        "note": "将监督学习比较与数据发布日期分开。早期预印本第 III 节已明确样本为 139 小时。",
+        "uses": [
+          {
+            "line": 128,
+            "topic": "公开数据推动了电机温度估计中监督学习方法的比较",
+            "verdict": "WEAK",
+            "location": "作者预印本第 2 页脚注 1、第 4 页第 III 节及摘要",
+            "url": "https://arxiv.org/pdf/2001.06246#page=4",
+            "note": "作者指出使用同一 Kaggle 项目的 139 小时记录并比较多种监督学习方法。这个事实不能证明数据公开促成了比较，也不能把 2021 年扩充版等同于该研究样本。",
+            "file": "main.tex",
+            "sentence": "公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。",
+            "group": 8,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "WEAK"
+          }
+        ],
+        "reviewer": "/root/benchmark",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/kirchgassner2021benchmark.md"
+      },
+      {
+        "key": "kirchgassner2021dataset",
+        "number": 7,
+        "bib_line": 555,
+        "entry": "W. Kirchgässner, O. Wallscheid, and J. Böcker. Electric motor temperature. Kaggle dataset, 2021. \\href{https://doi.org/10.34740/KAGGLE/DSV/2161054}{doi:10.34740/KAGGLE/DSV/2161054}.",
+        "title_short": "台架数据集",
+        "existence": "YES",
+        "doi": "10.34740/KAGGLE/DSV/2161054",
+        "metadata": "DataCite 注册记录与第 555 行相符。依次为 Wilhelm Kirchgässner、Oliver Wallscheid、Joachim Böcker，题名 Electric Motor Temperature，Kaggle 于 2021 年发布的版本，DOI 10.34740/KAGGLE/DSV/2161054。资源类型为数据集，刊会、卷期及页码均不适用。",
+        "sources": [
+          "https://api.datacite.org/dois/10.34740/KAGGLE/DSV/2161054",
+          "https://doi.org/10.34740/KAGGLE/DSV/2161054",
+          "https://www.kaggle.com/dsv/2161054",
+          "https://www.kaggle.com/wkirgsn/electric-motor-temperature/activity",
+          "https://www.kaggle.com/api/v1/datasets/view/wkirgsn/electric-motor-temperature",
+          "https://arxiv.org/pdf/2001.06246#page=2",
+          "https://arxiv.org/pdf/2001.06246#page=4",
+          "https://ena.lpnu.ua/bitstreams/461fcd8e-bc32-4a5b-b560-a13c941507d0/download#page=24"
+        ],
+        "verdict": "FIX",
+        "axis_failures": [
+          "CONTEXT"
+        ],
+        "note": "将数据公开与“推动比较”的因果表述分开，注明版本和由本文计算的量。",
+        "uses": [
+          {
+            "line": 88,
+            "topic": "台架温度记录与两工况示例直接相关",
+            "verdict": "SUPPORTS",
+            "location": "Kaggle 数据卡 Content、measures_v2.csv 的 pm 和 stator_winding 字段。开发摘录 measurements.json 中 2、32 号工况的段内零基索引 2400、3600。",
+            "url": "https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature",
+            "note": "按 2 Hz 复算，32 号工况从 20 到 30 分钟绕组变化 −14.4042 ℃，磁体变化 +15.5246 ℃。第 30 分钟，2、32 号工况的绕组分别为 102.2150、102.2536 ℃，磁体分别为 38.3711、74.2704 ℃，均与舍入值一致。这些数字源于本文对记录的计算，数据卡说明字段及采样条件。",
+            "file": "main.tex",
+            "sentence": "台架记录\\cite{kirchgassner2021dataset}显示，32 号工况从第 20 到第 30 分钟，绕组降温 14.4\\degC，磁体却升温 15.5\\degC。",
+            "group": 1,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          },
+          {
+            "line": 128,
+            "topic": "公开数据与监督学习对照相关，但需区分公开版本和研究影响",
+            "verdict": "WEAK",
+            "location": "Kaggle 数据卡 UPDATE 26.04.2021、Temperature Estimation based on this dataset。同期基准论文预印本第 2 页脚注 1、第 4 页第 III 节首段及摘要。",
+            "url": "https://arxiv.org/pdf/2001.06246#page=4",
+            "note": "数据卡可证数据已公开。基准论文明确链接同一 Kaggle 项目并比较多种监督学习方法，但用的是约 139 小时记录。2021 年 4 月扩充版增补 17 段，合计约 185 小时。数据卡本身不足以证明公开数据推动了比较。可改为“已有研究利用该台架的早期公开数据比较了多种监督学习方法”，并保留基准论文引文。",
+            "file": "main.tex",
+            "sentence": "公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。",
+            "group": 7,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "WEAK"
+          },
+          {
+            "line": 344,
+            "topic": "公开永磁同步电机台架来源、采样和工况标识直接相关",
+            "verdict": "SUPPORTS",
+            "location": "Kaggle 第 3 版，数据卡的更新记录、Context 与 Content。另核对项目数据清单及划分。",
+            "url": "https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature",
+            "note": "数据源、2 Hz 采样与分段标识有据可查。由项目清单复核 69 段共 1,330,816 行。本文选择的 49 段和 95,498 步属于本研究的数据处理。",
+            "file": "main.tex",
+            "sentence": "数据来自公开的永磁同步电机台架数据集\\cite{kirchgassner2021dataset,kirchgassner2021deep}。",
+            "group": 22,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/dataset",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/kirchgassner2021dataset.md"
+      },
+      {
+        "key": "kirchgassner2021deep",
+        "number": 8,
+        "bib_line": 556,
+        "entry": "W. Kirchgässner, O. Wallscheid, and J. Böcker. Estimating electric motor temperatures with deep residual machine learning. \\emph{IEEE Transactions on Power Electronics}, 36(7):7480--7488, 2021.",
+        "title_short": "深度残差测温",
+        "existence": "YES",
+        "doi": "10.1109/TPEL.2020.3045596",
+        "metadata": "已核验。作者依次为 Wilhelm Kirchgässner、Oliver Wallscheid、Joachim Böcker。题名为 Estimating Electric Motor Temperatures With Deep Residual Machine Learning，刊于 IEEE Transactions on Power Electronics，2021 年 7 月，第 36 卷第 7 期，第 7480–7488 页。IEEE 于 2020 年 12 月 17 日在线发表，现有条目按卷期记为 2021 年正确。作者、题名、刊名、卷期及页码均相符，可补 DOI 10.1109/TPEL.2020.3045596。",
+        "sources": [
+          "https://doi.org/10.1109/TPEL.2020.3045596",
+          "https://ieeexplore.ieee.org/abstract/document/9296842/authors",
+          "https://github.com/upb-lea/deep-pmsm#citation",
+          "https://www.researchgate.net/publication/347485416_Estimating_Electric_Motor_Temperatures_With_Deep_Residual_Machine_Learning"
+        ],
+        "verdict": "FIX",
+        "axis_failures": [
+          "CONTEXT"
+        ],
+        "note": "在第 92 行将直接测温与生成热参数分开。第 128 行限于已做过的比较。",
+        "uses": [
+          {
+            "line": 92,
+            "topic": "神经网络学习换热和损耗随工况变化的函数关系",
+            "verdict": "WEAK",
+            "location": "第 II-C 节式 (1)、第 V-B 节、第 VI 节",
+            "url": "https://www.researchgate.net/publication/347485416_Estimating_Electric_Motor_Temperatures_With_Deep_Residual_Machine_Learning",
+            "note": "残差网络直接估计定子三处和磁体温度。式 (1) 定义跳连，模型没有显式输出热导或损耗。建议改为“神经网络可以从工况序列估计电机各部件温度”，若保留原意则改引热神经网络文献。",
+            "file": "main.tex",
+            "sentence": "神经网络可以学习这类关系\\cite{kirchgassner2021deep}，长期积分的稳定性则取决于如何把网络嵌入方程\\cite{manek2019learning}。",
+            "group": 4,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "WEAK"
+          },
+          {
+            "line": 128,
+            "topic": "利用公开台架数据比较监督学习方法",
+            "verdict": "WEAK",
+            "location": "第 I 节脚注 1、第 IV-A 节表 IV、第 V-A 节图 7",
+            "url": "https://www.researchgate.net/publication/347485416_Estimating_Electric_Motor_Temperatures_With_Deep_Residual_Machine_Learning",
+            "note": "原文比较了多种网络并列出数据链接。与同句另外两条引文按一致口径判断，原文可支持已开展比较，不能证明数据公开促成了这些比较。",
+            "file": "main.tex",
+            "sentence": "公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。",
+            "group": 8,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          },
+          {
+            "line": 344,
+            "topic": "公开永磁同步电机台架数据的来源和采样方式",
+            "verdict": "SUPPORTS",
+            "location": "第 7481 页脚注 1、第 III 节开头及表 I（第 7482 页）、图 4（第 7483 页）",
+            "url": "https://www.researchgate.net/publication/347485416_Estimating_Electric_Motor_Temperatures_With_Deep_Residual_Machine_Learning",
+            "note": "原文指向同一 Kaggle 数据集并说明 52 kW 永磁同步电机台架和 2 Hz 采样。该文实验使用 140 小时数据，只支持出处和台架说明。稿中 1,330,816 行与 69 段应据所用数据集版本核对，49 段和端点数由本研究的划分与处理记录支持。",
+            "file": "main.tex",
+            "sentence": "数据来自公开的永磁同步电机台架数据集\\cite{kirchgassner2021dataset,kirchgassner2021deep}。",
+            "group": 22,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/deep",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/kirchgassner2021deep.md"
+      },
+      {
+        "key": "kirchgassner2023tnn",
+        "number": 9,
+        "bib_line": 558,
+        "entry": "W. Kirchgässner, O. Wallscheid, and J. Böcker. Thermal neural networks: Lumped-parameter thermal modeling with state-space machine learning. \\emph{Engineering Applications of Artificial Intelligence}, 117:105537, 2023.",
+        "title_short": "热神经网络",
+        "existence": "YES",
+        "doi": "10.1016/j.engappai.2022.105537",
+        "metadata": "第 558 行与出版方记录一致。作者依次为 Wilhelm Kirchgässner、Oliver Wallscheid、Joachim Böcker，题名为 Thermal neural networks: Lumped-parameter thermal modeling with state-space machine learning，刊于 Engineering Applications of Artificial Intelligence，2023 年 1 月，第 117 卷 A 部分，文章号 105537，无需另列页码。DOI 为 10.1016/j.engappai.2022.105537。原文首页注明 2022 年 11 月 1 日在线发表，按卷期著录为 2023 年正确。",
+        "sources": [
+          "https://doi.org/10.1016/j.engappai.2022.105537",
+          "https://www.sciencedirect.com/science/article/pii/S0952197622005279",
+          "https://www.sciencedirect.com/science/article/pii/S0952197622005279/pdf#page=1",
+          "https://www.sciencedirect.com/science/article/pii/S0952197622005279/pdf#page=4"
+        ],
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "保留第 128 行引用。书目信息准确，原文直接给出热导和损耗的网络参数化方法。",
+        "uses": [
+          {
+            "line": 128,
+            "topic": "热神经网络用神经网络估计节点间热导与节点内功率损耗",
+            "verdict": "SUPPORTS",
+            "location": "正式发表版第 4 页，第 2 节图 3、式（8）及其后对 γ 和 π 的定义、式（9）",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0952197622005279/pdf#page=4",
+            "note": "原文明确用两个不同的前馈神经网络分别估计热导 γ 和功率损耗 π，并在式（8）中用两者更新节点温度。引文直接支持本句。原文网络输入包含当前温度估计，后一句将系数生成与四节点温度估计分开是本文的设计。",
+            "file": "main.tex",
+            "sentence": "热神经网络\\cite{kirchgassner2023tnn}进一步用网络给出热导与损耗。",
+            "group": 9,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/tnn",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/kirchgassner2023tnn.md"
+      },
+      {
+        "key": "loiseau2018constrained",
+        "number": 10,
+        "bib_line": 559,
+        "entry": "J.-C. Loiseau and S.~L. Brunton. Constrained sparse Galerkin regression. \\emph{Journal of Fluid Mechanics}, 838:42--67, 2018.",
+        "title_short": "约束稀疏回归",
+        "existence": "YES",
+        "doi": "10.1017/jfm.2017.823",
+        "metadata": "剑桥大学出版社记录的作者依次为 Jean-Christophe Loiseau 和 Steven L. Brunton，题名为 Constrained sparse Galerkin regression，刊于 Journal of Fluid Mechanics，2018 年第 838 卷，第 42–67 页。DOI 为 10.1017/jfm.2017.823。第 559 行所列书目信息均吻合，原条目未列 DOI。",
+        "sources": [
+          "https://doi.org/10.1017/jfm.2017.823",
+          "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/constrained-sparse-galerkin-regression/0E18A4A55FF5AC1401D236C0E4D1CAAE",
+          "https://sam.ensam.eu/bitstream/10985/17796/3/DYNFLUID_JFM_2018_LOISEAU.pdf#page=6"
+        ],
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "书目信息准确，唯一引文的论断与原文方法和实例一致。",
+        "uses": [
+          {
+            "line": 130,
+            "topic": "直接相关。SINDy 稀疏回归中的等式约束与物理结构保留。",
+            "verdict": "SUPPORTS",
+            "location": "期刊摘要，作者存档稿第 2.2 节式（8）及该节末段、第 3 节式（20）",
+            "url": "https://sam.ensam.eu/bitstream/10985/17796/3/DYNFLUID_JFM_2018_LOISEAU.pdf#page=6",
+            "note": "作者在稀疏回归中对系数施加线性等式 Cξ=d，说明如何用系数间关系表达物理约束，并以保持扰动动能的二次非线性项为例。该例直接支持“等式约束可保留部分物理结构”。下一句的电机换热互易性属于本文自行检验的问题。",
+            "file": "main.tex",
+            "sentence": "}SINDy 从候选函数库中稀疏回归出显式方程\\cite{brunton2016sindy}，等式约束可保留部分物理结构\\cite{loiseau2018constrained}。",
+            "group": 11,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/constraint",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/loiseau2018constrained.md"
+      },
+      {
+        "key": "manek2019learning",
+        "number": 11,
+        "bib_line": 560,
+        "entry": "G. Manek and J.~Z. Kolter. Learning stable deep dynamics models. In \\emph{Advances in Neural Information Processing Systems}, 2019.",
+        "title_short": "稳定深度动力学",
+        "existence": "YES",
+        "doi": null,
+        "metadata": "论文题名为 Learning Stable Deep Dynamics Models，发表于 Advances in Neural Information Processing Systems 第 32 卷（NeurIPS 2019）。会议论文 PDF 首页和作者提交的 arXiv 版均署名 Gaurav Manek、J. Zico Kolter，与第 560 行一致。官网摘要、BibTeX 和结构化作者字段将二人次序颠倒，建议保留论文首页顺序。官网 Metadata.json 的 page_first 和 page_last 为 11128 和 11136，建议据此补卷页。官网 BibTeX 页码为空，DBLP 另录为 11126–11134。会议版 DOI 为 UNVERIFIED，官网未列，Crossref 检索也未核实。10.48550/arXiv.2001.06116 对应 2020 年预印本。",
+        "sources": [
+          "https://proceedings.neurips.cc/paper_files/paper/2019/file/0a4bbceda17a6253386bc9eb45240e25-Paper.pdf#page=1",
+          "https://proceedings.nips.cc/paper_files/paper/2019/hash/0a4bbceda17a6253386bc9eb45240e25-Abstract.html",
+          "https://proceedings.neurips.cc/paper_files/paper/2019/file/0a4bbceda17a6253386bc9eb45240e25-Metadata.json",
+          "https://proceedings.neurips.cc/paper_files/paper/2019/file/0a4bbceda17a6253386bc9eb45240e25-Bibtex.bib",
+          "https://dblp.org/rec/conf/nips/KolterM19",
+          "https://arxiv.org/abs/2001.06116",
+          "https://api.crossref.org/works?query.title=Learning%20Stable%20Deep%20Dynamics%20Models&query.author=Manek&rows=5"
+        ],
+        "verdict": "FIX",
+        "axis_failures": [
+          "CONTEXT"
+        ],
+        "note": "区分连续系统的平衡点稳定性、数值积分稳定性和两条受迫轨迹间的收缩。",
+        "uses": [
+          {
+            "line": 92,
+            "topic": "网络嵌入方式与长期积分稳定性",
+            "verdict": "WEAK",
+            "location": "第 3.1 节定理 1 及式（15）–（20），第 4.2 节图 5，第 4.3 节图 7",
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/0a4bbceda17a6253386bc9eb45240e25-Paper.pdf#page=5",
+            "note": "原文证明特定连续时间自治系统向平衡点指数收敛，并展示约束对长时预测的影响。定理没有分析离散积分器和步长，也没有给出受外部工况驱动的热模型稳定性结论。建议将后半句收窄为“对网络给出的向量场施加结构约束，可保证所学自治系统的平衡点稳定”。",
+            "file": "main.tex",
+            "sentence": "神经网络可以学习这类关系\\cite{kirchgassner2021deep}，长期积分的稳定性则取决于如何把网络嵌入方程\\cite{manek2019learning}。",
+            "group": 5,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "WEAK"
+          },
+          {
+            "line": 132,
+            "topic": "学习 Lyapunov 函数并约束动力学稳定性",
+            "verdict": "SUPPORTS",
+            "location": "摘要，第 3 节式（9）–（10）及图 1，第 3.1 节式（12）和定理 1",
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/0a4bbceda17a6253386bc9eb45240e25-Paper.pdf#page=3",
+            "note": "作者联合学习向量场和正定 Lyapunov 函数，将网络输出投影到满足 ∇Vᵀf ≤ −αV 的半空间，直接支持此处陈述。该保证针对平衡点，后文两条热轨迹间的收缩界需要另行论证。",
+            "file": "main.tex",
+            "sentence": "稳定性可通过学习 Lyapunov 函数约束\\cite{manek2019learning}。",
+            "group": 14,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/manek",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/manek2019learning.md"
+      },
+      {
+        "key": "rackauckas2020universal",
+        "number": 12,
+        "bib_line": 561,
+        "entry": "C. Rackauckas, Y. Ma, J. Martensen, C. Warner, K. Zubov, R. Supekar, D. Skinner, A. Ramadhan, and A. Edelman. Universal differential equations for scientific machine learning. \\emph{arXiv preprint arXiv:2001.04385}, 2020.",
+        "title_short": "通用微分方程",
+        "existence": "YES",
+        "doi": "10.48550/arXiv.2001.04385",
+        "metadata": "第 561 行与 2020 年 8 月 7 日的 arXiv:2001.04385v3 一致。作者依次为 Christopher Rackauckas、Yingbo Ma、Julius Martensen、Collin Warner、Kirill Zubov、Rohit Supekar、Dominic Skinner、Ali Ramadhan、Alan Edelman。题名为 Universal Differential Equations for Scientific Machine Learning。预印本于 2020 年 1 月 13 日首次提交，v1 署名八人，2020 年的 v2、v3 已列齐上述九人，2021 年的 v4 保持该顺序。所引预印本无刊会卷期及正式出版页码，arXiv DOI 为 10.48550/arXiv.2001.04385。",
+        "sources": [
+          "https://doi.org/10.48550/arXiv.2001.04385",
+          "https://arxiv.org/abs/2001.04385v1",
+          "https://arxiv.org/abs/2001.04385v2",
+          "https://arxiv.org/abs/2001.04385v3",
+          "https://arxiv.org/pdf/2001.04385v3#page=3",
+          "https://arxiv.org/pdf/2001.04385v3#page=8",
+          "https://arxiv.org/pdf/2001.04385v3#page=9"
+        ],
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "保留该引用。2020 年的九人署名版本和原文实例均可核实。若需固定公式编号，可明确标注 arXiv:2001.04385v3。",
+        "uses": [
+          {
+            "line": 132,
+            "topic": "通用微分方程可将神经网络嵌入常微分方程右端项",
+            "verdict": "SUPPORTS",
+            "location": "arXiv v3 第 3 页式 (3)，第 2.1 节第 8 页式 (9) 和第 9 页图 1B。",
+            "url": "https://arxiv.org/pdf/2001.04385v3#page=8",
+            "note": "式 (3) 在已知机理模型的右端引入通用逼近器。式 (9) 保留已知的增长和死亡项，用神经网络拟合未知相互作用，图 1B 展示了网络输出与真实缺失项的对比。该实例直接支持正文所述做法。通用逼近器也可采用其他形式，正文加“可”字能明确适用范围。",
+            "file": "main.tex",
+            "sentence": "}神经常微分方程\\cite{chen2018neural}和通用微分方程\\cite{rackauckas2020universal}把神经网络嵌入右端项。",
+            "group": 13,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/universal",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/rackauckas2020universal.md"
+      },
+      {
+        "key": "schafer2011savitzky",
+        "number": 13,
+        "bib_line": 562,
+        "entry": "R.~W. Schafer. What is a Savitzky--Golay filter? \\emph{IEEE Signal Processing Magazine}, 28(4):111--117, 2011.",
+        "title_short": "Savitzky–Golay 滤波",
+        "existence": "YES",
+        "doi": "10.1109/MSP.2011.941097",
+        "metadata": "唯一作者 Ronald W. Schafer。IEEE 收录题名为 What Is a Savitzky-Golay Filter? [Lecture Notes]，刊于 IEEE Signal Processing Magazine，2011 年 7 月，第 28 卷第 4 期，第 111–117 页，DOI 10.1109/MSP.2011.941097。第 562 行的作者、主标题、卷期、年份及页码均相符，省略了栏目名和 DOI。",
+        "sources": [
+          "https://doi.org/10.1109/MSP.2011.941097",
+          "https://xplorestaging.ieee.org/document/5888646",
+          "https://www-inst.eecs.berkeley.edu/~ee123/fa12/docs/SGFilter.pdf",
+          "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.savgol_filter.html"
+        ],
+        "verdict": "FIX",
+        "axis_failures": [
+          "CONTEXT",
+          "METADATA"
+        ],
+        "note": "将引文紧接局部多项式拟合，单列一阶求导步骤。参考文献可补栏目名 [Lecture Notes]。",
+        "uses": [
+          {
+            "line": 237,
+            "topic": "用 Savitzky–Golay 局部多项式估计温度一阶时间导数，作为 SINDy 回归目标。",
+            "verdict": "WEAK",
+            "location": "第 111–112 页 Least-Squares Smoothing of Signals，式（1）至（5）及式（6）后的矩阵解。",
+            "url": "https://www-inst.eecs.berkeley.edu/~ee123/fa12/docs/SGFilter.pdf#page=1",
+            "note": "原文给出局部多项式的最小二乘拟合，式（3）取中心平滑值 a₀。式（5）对拟合误差关于系数求偏导，未给出信号时间导数的估计步骤。局部拟合有直接依据，求导仅有间接依据。将导数用于回归是本文的实验选择。",
+            "file": "main.tex",
+            "sentence": "以 Savitzky--Golay 滤波\\cite{schafer2011savitzky}求得的导数为目标，做有界最小二乘稀疏回归\\cite{virtanen2020scipy}。",
+            "group": 19,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "WEAK",
+            "extra_urls": [
+              "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.savgol_filter.html"
+            ]
+          }
+        ],
+        "reviewer": "/root/sg",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/schafer2011savitzky.md"
+      },
+      {
+        "key": "soderlind2006logarithmic",
+        "number": 14,
+        "bib_line": 563,
+        "entry": "G. Söderlind. The logarithmic norm. History and modern theory. \\emph{BIT Numerical Mathematics}, 46(3):631--652, 2006.",
+        "title_short": "对数范数",
+        "existence": "YES",
+        "doi": "10.1007/s10543-006-0069-9",
+        "metadata": "作者定稿、隆德大学书目与 Crossref 登记一致。唯一作者为 Gustaf Söderlind，题名为 The logarithmic norm. History and modern theory，发表于 BIT Numerical Mathematics，2006 年第 46 卷第 3 期，第 631–652 页。第 563 行所列信息准确，未列的 DOI 为 10.1007/s10543-006-0069-9。",
+        "sources": [
+          "https://doi.org/10.1007/s10543-006-0069-9",
+          "https://api.crossref.org/works/10.1007/s10543-006-0069-9",
+          "https://lup.lub.lu.se/search/publication/67c82d12-1002-46bd-8084-d81f7409792d",
+          "https://www.researchgate.net/profile/Gustaf-Soederlind/publication/225764127_The_logarithmic_norm_History_and_modern_theory/links/543c2f210cf24a6ddb9833cb/The-logarithmic-norm-History-and-modern-theory.pdf#page=3",
+          "https://www.researchgate.net/profile/Gustaf-Soederlind/publication/225764127_The_logarithmic_norm_History_and_modern_theory/links/543c2f210cf24a6ddb9833cb/The-logarithmic-norm-History-and-modern-theory.pdf#page=5"
+        ],
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "原文直接支持这一处引用。相同输入和记忆使误差方程齐次，后续热网络的具体收缩率由稿件另行推导。",
+        "uses": [
+          {
+            "line": 222,
+            "topic": "时变齐次线性误差方程中任意向量范数的右上 Dini 导数界",
+            "verdict": "SUPPORTS",
+            "location": "作者定稿第 1 节式 (1.1)、(1.5)–(1.8e)，尤其是第 3 页式 (1.6)；第 2 节第 5 页命题 2.3 后的时变矩阵说明。",
+            "url": "https://www.researchgate.net/profile/Gustaf-Soederlind/publication/225764127_The_logarithmic_norm_History_and_modern_theory/links/543c2f210cf24a6ddb9833cb/The-logarithmic-norm-History-and-modern-theory.pdf#page=3",
+            "note": "第 1 节用任意向量范数及其从属矩阵范数定义 μ。式 (1.6) 给出含扰动线性系统的范数上界，式 (1.7) 明确导数为右上 Dini 导数。作者说明该界也适用于时变矩阵。对稿件第 219 行取 x=e、r=0、A=A(u(t)) 即得所引不等式。",
+            "file": "main.tex",
+            "sentence": "对任一向量范数及其诱导的对数范数 $\\mu(\\cdot)$，有 $\\tfrac{d^+}{dt}\\|\\e\\|\\le\\mu\\big(A(\\uu)\\big)\\|\\e\\|$\\cite{soderlind2006logarithmic}。",
+            "group": 18,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/lognorm",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/soderlind2006logarithmic.md"
+      },
+      {
+        "key": "tsukamoto2021contraction",
+        "number": 15,
+        "bib_line": 564,
+        "entry": "H. Tsukamoto, S.-J. Chung, and J.-J.~E. Slotine. Contraction theory for nonlinear stability analysis and learning-based control: A tutorial overview. \\emph{Annual Reviews in Control}, 52:135--169, 2021.",
+        "title_short": "收缩理论",
+        "existence": "YES",
+        "doi": "10.1016/j.arcontrol.2021.10.001",
+        "metadata": "出版社页面核实作者顺序为 H. Tsukamoto、S.-J. Chung、J.-J. E. Slotine，题名为 Contraction theory for nonlinear stability analysis and learning-based control: A tutorial overview，刊于 Annual Reviews in Control，2021 年第 52 卷，第 135–169 页。与第 564 行著录一致。原条目未列 DOI，核实为 10.1016/j.arcontrol.2021.10.001。",
+        "sources": [
+          "https://doi.org/10.1016/j.arcontrol.2021.10.001",
+          "https://www.sciencedirect.com/science/article/pii/S1367578821000766",
+          "https://arxiv.org/pdf/2110.00675#page=13"
+        ],
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "唯一引文直接支持所用的收缩判据，稿件已明确热网络衰减界的来源和适用条件。",
+        "uses": [
+          {
+            "line": 132,
+            "topic": "收缩理论与相同驱动下初温差的指数衰减",
+            "verdict": "SUPPORTS",
+            "location": "出版社摘要及作者公开稿第 13–14 页，定理 2.1、式 (2.3)–(2.4) 及证明、定义 2.2",
+            "url": "https://arxiv.org/pdf/2110.00675#page=13",
+            "note": "定理给出一致正定度量下两条轨迹指数收敛的条件。稿件在相同输入和记忆下取常度量 M=C，由 AᵀC+CA=−2K ⪯ −2λC 满足式 (2.4)。引文紧随“收缩理论”，准确支持这一步。热导与热容给出的具体 λ 由稿件自行推导，不能据此推断清空工况记忆后的恢复速度。",
+            "file": "main.tex",
+            "sentence": "本文利用收缩理论\\cite{tsukamoto2021contraction}，由热容和热导直接给出衰减界。",
+            "group": 15,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/contraction",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/tsukamoto2021contraction.md"
+      },
+      {
+        "key": "virtanen2020scipy",
+        "number": 16,
+        "bib_line": 565,
+        "entry": "P. Virtanen, R. Gommers, T.~E. Oliphant, et al. SciPy 1.0: Fundamental algorithms for scientific computing in Python. \\emph{Nature Methods}, 17(3):261--272, 2020.",
+        "title_short": "SciPy 数值计算",
+        "existence": "YES",
+        "doi": "10.1038/s41592-019-0686-2",
+        "metadata": "PubMed 32015543 和作者预印本关联的正式刊本 DOI 一致。前三位署名依次为 Pauli Virtanen、Ralf Gommers、Travis E. Oliphant，后接等人，顺序及缩写正确。刊本题名为 SciPy 1.0: fundamental algorithms for scientific computing in Python，稿中副标题首字母大写属排版差异。Nature Methods，2020 年，17 卷 3 期，261–272 页，均正确。稿中未列 DOI，核实为 10.1038/s41592-019-0686-2。",
+        "sources": [
+          "https://doi.org/10.1038/s41592-019-0686-2",
+          "https://pubmed.ncbi.nlm.nih.gov/32015543/",
+          "https://arxiv.org/abs/1907.10121",
+          "https://arxiv.org/pdf/1907.10121#page=6",
+          "https://arxiv.org/pdf/1907.10121#page=9",
+          "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.lsq_linear.html",
+          "https://arxiv.org/pdf/1509.03580#page=6"
+        ],
+        "verdict": "FIX",
+        "axis_failures": [
+          "CONTEXT"
+        ],
+        "note": "引文放在 SciPy 的有界求解步骤，阈值筛选另引 [3]。",
+        "uses": [
+          {
+            "line": 237,
+            "topic": "相关。SciPy 提供拟合与数值优化工具，本文用它求解 SINDy 迭代中的有界线性最小二乘子问题。",
+            "verdict": "WEAK",
+            "location": "Virtanen 等作者预印本第 6 页 optimize 条目和第 9 页 Numerical optimization 节。SciPy 官方 lsq_linear 文档开头的目标函数及 method='bvls' 说明。另见 Brunton 等作者预印本第 3.1 节 Code 1。",
+            "url": "https://arxiv.org/pdf/1907.10121#page=6",
+            "note": "原文介绍 SciPy 的优化与最小二乘功能，未给出阈值稀疏回归流程。官方文档确认 lsq_linear 可对系数施加上下界。项目 core/sindy.py 第 48–62 行在调用 BVLS 后另按阈值筛选并反复拟合。将 SciPy 引文放在整个“有界最小二乘稀疏回归”之后，未区分求解器和稀疏化方法的来源。",
+            "file": "main.tex",
+            "sentence": "以 Savitzky--Golay 滤波\\cite{schafer2011savitzky}求得的导数为目标，做有界最小二乘稀疏回归\\cite{virtanen2020scipy}。",
+            "group": 20,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "WEAK",
+            "extra_urls": [
+              "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.lsq_linear.html",
+              "https://arxiv.org/pdf/1509.03580#page=6"
+            ]
+          }
+        ],
+        "reviewer": "/root/scipy",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/virtanen2020scipy.md",
+        "correction": "https://doi.org/10.1038/s41592-020-0772-5"
+      },
+      {
+        "key": "wallscheid2016global",
+        "number": 17,
+        "bib_line": 566,
+        "entry": "O. Wallscheid and J. Böcker. Global identification of a low-order lumped-parameter thermal network for permanent magnet synchronous motors. \\emph{IEEE Transactions on Energy Conversion}, 31(1):354--365, 2016.",
+        "title_short": "全局辨识热网络",
+        "existence": "YES",
+        "doi": "10.1109/TEC.2015.2473673",
+        "metadata": "作者原稿署名依次为 Oliver Wallscheid、Joachim Böcker。题名 Global Identification of a Low-Order Lumped-Parameter Thermal Network for Permanent Magnet Synchronous Motors。IEEE Transactions on Energy Conversion，2016 年 3 月，第 31 卷第 1 期，354–365 页。DOI 10.1109/TEC.2015.2473673。第 566 行所列信息正确，未列 DOI。Crossref 将次作者转写为 Bocker，登记日期为 2015 年 9 月，正式卷期年份为 2016 年。",
+        "sources": [
+          "https://doi.org/10.1109/TEC.2015.2473673",
+          "https://api.crossref.org/works/10.1109/TEC.2015.2473673",
+          "https://ieeexplore.ieee.org/document/7275139/",
+          "https://www.researchgate.net/publication/282332970_Global_Identification_of_a_Low-Order_Lumped-Parameter_Thermal_Network_for_Permanent_Magnet_Synchronous_Motors"
+        ],
+        "verdict": "FIX",
+        "axis_failures": [
+          "CONTEXT"
+        ],
+        "note": "将预设函数的条件限定到该文的全局辨识实例。",
+        "uses": [
+          {
+            "line": 92,
+            "topic": "热容与热导的物理作用，以及是否所有 LPTN 都需预设换热、损耗随工况变化的函数形式",
+            "verdict": "WEAK",
+            "location": "作者稿第 II 节末关于局部与全局辨识的比较，第 III 节图 2、第 III-A 节式（4）–（7）及第 III-B 节式（8）–（11）",
+            "url": "https://www.researchgate.net/publication/282332970_Global_Identification_of_a_Low-Order_Lumped-Parameter_Thermal_Network_for_Permanent_Magnet_Synchronous_Motors",
+            "note": "图 2 以节点热容和支路热阻（热导的倒数）表示蓄热与传热。作者先指定损耗分配系数与电流、转速的关系，以及部分热阻与冷却液温度或转速的关系。第 II 节明确将预设函数关系的要求限定在全局 LPV 辨识，原句将其泛化到所有 LPTN。建议将后半句改为“在该文的全局参数辨识中，需预先选定部分热阻和损耗分配系数随工况变化的函数形式”。",
+            "file": "main.tex",
+            "sentence": "集总参数热网络（LPTN）以热容和热导描述蓄热与传热，需预先选定换热、损耗随工况变化的函数形式\\cite{wallscheid2016global}。",
+            "group": 3,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "WEAK"
+          },
+          {
+            "line": 128,
+            "topic": "利用台架测量数据辨识集总热网络参数",
+            "verdict": "SUPPORTS",
+            "location": "作者稿摘要、第 III-A 节、第 IV 节式（19）–（22）及末段、表 I",
+            "url": "https://www.researchgate.net/publication/282332970_Global_Identification_of_a_Low-Order_Lumped-Parameter_Thermal_Network_for_Permanent_Magnet_Synchronous_Motors",
+            "note": "作者用约 40 小时的台架测量数据对 60 kW 永磁同步电机的四节点热网络进行全局辨识。第 IV 节说明了约束优化方法，表 I 列出热容、热阻和损耗模型系数，直接支持该句。",
+            "file": "main.tex",
+            "sentence": "}集总热网络的参数可由台架测量辨识\\cite{wallscheid2016global}（表~\\ref{tab:paradigm}）。",
+            "group": 6,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS"
+          }
+        ],
+        "reviewer": "/root/global",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/wallscheid2016global.md"
+      },
+      {
+        "key": "wallscheid2021thermal",
+        "number": 18,
+        "bib_line": 567,
+        "entry": "O. Wallscheid. Thermal monitoring of electric motors: State-of-the-art review and future challenges. \\emph{IEEE Open Journal of Industry Applications}, 2:204--223, 2021.",
+        "title_short": "电机热监测综述",
+        "existence": "YES",
+        "doi": "10.1109/OJIA.2021.3091870",
+        "metadata": "已核对 IEEE 原文和 Crossref 登记。唯一作者为 Oliver Wallscheid，题名为 Thermal Monitoring of Electric Motors: State-of-the-Art Review and Future Challenges，发表于 IEEE Open Journal of Industry Applications，2021 年第 2 卷，第 204–223 页，未单列期号。稿件第 567 行所列信息一致，未列的 DOI 为 10.1109/OJIA.2021.3091870。",
+        "sources": [
+          "https://doi.org/10.1109/OJIA.2021.3091870",
+          "https://api.crossref.org/works/10.1109/OJIA.2021.3091870",
+          "https://ieeexplore.ieee.org/document/9463739",
+          "https://xplorestaging.ieee.org/ielx7/8782707/9329249/09463739.pdf?arnumber=9463739&isnumber=9329249#page=2"
+        ],
+        "verdict": "KEEP",
+        "axis_failures": [],
+        "note": "唯一一处引文直接支持转子测温的工程限制。其后关于如何组合定子侧信号的论述另起一句，未将具体输入组合归于这篇综述。",
+        "uses": [
+          {
+            "line": 90,
+            "topic": "旋转转子上的测温线路难以布设",
+            "verdict": "SUPPORTS",
+            "location": "第 I.A 节 Sensor-Based Temperature Monitoring，第 204 页末至第 205 页左栏首段，尤其是原文引文 [12]–[15] 所在句及段末。",
+            "url": "https://ieeexplore.ieee.org/document/9463739",
+            "note": "原文明确指出，转子上的接触式温度传感器需要通过滑环、红外、蓝牙或 Wi-Fi 等专门途径传出信号，且转子测温装置集成难、占用安装空间。这直接支持稿件关于测温布线困难的表述。",
+            "file": "main.tex",
+            "sentence": "转子上的测温线路难以布设\\cite{wallscheid2021thermal}。",
+            "group": 2,
+            "topic_relevance": "RELATED",
+            "reviewer_verdict": "SUPPORTS",
+            "extra_urls": [
+              "https://xplorestaging.ieee.org/ielx7/8782707/9329249/09463739.pdf?arnumber=9463739&isnumber=9329249#page=2"
+            ]
+          }
+        ],
+        "reviewer": "/root/thermal",
+        "trace": ".aris/traces/citation-audit/2026-12-25_run01/wallscheid2021thermal.md"
+      }
+    ],
+    "cite_commands": 23,
+    "occurrences": 25,
+    "occurrence_counts": {
+      "SUPPORTS": 17,
+      "WEAK": 8,
+      "WRONG": 0,
+      "UNVERIFIED": 0
+    },
+    "full_support_among_verified": 0.68,
+    "verification_coverage": 1.0,
+    "verified_occurrences": 25,
+    "unmodified_files": {
+      "main.pdf": "sha256:c0d45faaf9dbcd1a06f43ad9777cc807fc993d2cd3659e8ea098b00eaa756232",
+      "main_original.tex": "sha256:85083e902f3b824dcf33ccf3d3e004604095e58f191403ab7145095a2390f6f3",
+      "main_original.pdf": "sha256:29c2a460389e098c88cf0d352977923f3767da2210de82a7145bd3d62c98e814"
+    },
+    "development_statistics": {
+      "raw_count": 1330816,
+      "profiles": 69,
+      "development": 49,
+      "sample_hours": 132.6725,
+      "steps": 95498,
+      "hours_5s": 132.63611111111112,
+      "sample_dt": 0.5,
+      "version": 3
+    },
+    "adjudication": "第 128 行的三条引文按“推动”这一完整因果判断统一归入部分支持。[8] 此处的单条初判为充分支持。原始评阅及最终判断均保留。",
+    "source_format": "main.tex contains thebibliography. inline.bib is a verbatim audit-only index.",
+    "manuscript_edited": false,
+    "render_html": "standalone, full review renderer unavailable. Supplementary search has its own HTML.",
+    "route_identity": "Host default route resolved for each item. No model override. Only native task paths were returned.",
+    "export_note": "Public copy with paper-relative paths and local session ID omitted. The measurement extract hash reflects the path conversion."
+  }
+}

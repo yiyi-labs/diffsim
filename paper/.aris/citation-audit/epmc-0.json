@@ -1,0 +1,71 @@
+{
+  "query": "JOURNAL:\"Sci Rep\" AND (\"permanent magnet synchronous motor\" OR \"permanent magnet motor\" OR \"permanent magnet synchronous machine\") AND (\"heat transfer\" OR \"temperature field\" OR \"thermal analysis\" OR \"irreversible demagnetization\")",
+  "results": [
+    {
+      "doi": "10.1038/s41598-025-07655-6",
+      "pmcid": "PMC12216262",
+      "title": "Multi-objective optimization of dual-stator permanent magnet motor based on composite algorithm.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-026-46669-6",
+      "pmcid": "PMC13216287",
+      "title": "Analysis and research on iron loss of multi-layer interior permanent magnet synchronous motor for electric vehicle applications.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-025-30653-7",
+      "pmcid": "PMC12783146",
+      "title": "Research and operational challenges of electric vehicles gear oils.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-026-42028-7",
+      "pmcid": "PMC13057008",
+      "title": "Multi-objective optimization design of oil spray cooling system for hairpin motor based on particle swarm optimization-backpropagation-non-dominated sorting genetic algorithm III.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-025-18704-5",
+      "pmcid": "PMC12504773",
+      "title": "Analysis of the temperature evolution of the canned motor with spiral tube heat exchanger in secondary water supply blackout fault.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-025-18499-5",
+      "pmcid": "PMC12474916",
+      "title": "A dynamic simulation approach to optimize thrust regulation in electric pump-fed rocket engines.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-025-02347-7",
+      "pmcid": "PMC12092626",
+      "title": "Performance degradation assessment method for linear motor feed systems driven by digital twins.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-025-98799-y",
+      "pmcid": "PMC12032277",
+      "title": "Optimization of tangential interior brushless DC motor rotor for hybrid vehicles.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-026-37981-2",
+      "pmcid": "PMC12921035",
+      "title": "Investigation of magnetic orientation effects on interior rotor BLDC motor performance for EVs: a response surface methodology approach.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-022-22959-7",
+      "pmcid": "PMC9613970",
+      "title": "Research on equivalent thermal network modeling for rare-earth giant magnetostrictive transducer.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-025-11330-1",
+      "pmcid": "PMC12340030",
+      "title": "Machine learning-based approach for reduction of energy consumption in hybrid energy storage electric vehicle.",
+      "journalTitle": "Sci Rep"
+    }
+  ]
+}

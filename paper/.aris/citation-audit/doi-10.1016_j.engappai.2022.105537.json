@@ -1,0 +1,134 @@
+{
+  "publisher": "Elsevier BV",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            1,
+            1
+          ]
+        ],
+        "date-time": "2023-01-01T00:00:00Z",
+        "timestamp": 1672531200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            1,
+            1
+          ]
+        ],
+        "date-time": "2023-01-01T00:00:00Z",
+        "timestamp": 1672531200000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://www.elsevier.com/legal/tdmrep-license"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2022,
+            10,
+            18
+          ]
+        ],
+        "date-time": "2022-10-18T00:00:00Z",
+        "timestamp": 1666051200000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "http://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2023,
+        1
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.engappai.2022.105537",
+  "type": "journal-article",
+  "page": "105537",
+  "title": [
+    "Thermal neural networks: Lumped-parameter thermal modeling with state-space machine learning"
+  ],
+  "volume": "117",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-9490-1843",
+      "authenticated-orcid": false,
+      "given": "Wilhelm",
+      "family": "Kirchgässner",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-9362-8777",
+      "authenticated-orcid": false,
+      "given": "Oliver",
+      "family": "Wallscheid",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0002-8480-7295",
+      "authenticated-orcid": false,
+      "given": "Joachim",
+      "family": "Böcker",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "container-title": [
+    "Engineering Applications of Artificial Intelligence"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0952197622005279"
+    }
+  },
+  "URL": "https://doi.org/10.1016/j.engappai.2022.105537",
+  "relation": {},
+  "ISSN": [
+    "0952-1976"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2023,
+        1
+      ]
+    ]
+  },
+  "article-number": "105537"
+}

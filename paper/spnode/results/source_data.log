@@ -1,0 +1,38 @@
+replayed SP-NODE
+replayed LPTN
+replayed SINDy
+360 minute checks, maximum absolute difference 2.6645352591003757e-15
+ condition  begin_min  end_min   model  records  endpoints  RMSE_C  low_C  high_C
+continuous          0        5 SP-NODE       46       2760  5.2988 4.0925  6.5544
+continuous          0        5    LPTN       46       2760  5.5082 4.6217  6.4197
+continuous          0        5   SINDy       46       2760  5.1537 4.1148  6.2179
+continuous          5       15 SP-NODE       46       5520  3.0135 2.2448  3.8001
+continuous          5       15    LPTN       46       5520  3.3276 2.7371  3.9001
+continuous          5       15   SINDy       46       5520  3.0616 2.3252  3.7976
+continuous         15       30 SP-NODE       46       8280  1.8724 1.5013  2.2311
+continuous         15       30    LPTN       46       8280  2.6771 2.2963  3.0369
+continuous         15       30   SINDy       46       8280  2.8185 1.7382  4.1222
+continuous         30       60 SP-NODE       46      16560  1.1620 0.9909  1.3288
+continuous         30       60    LPTN       46      16560  2.6879 2.1384  3.3162
+continuous         30       60   SINDy       46      16560  3.0559 1.8857  4.4783
+   matched          0        1 SP-NODE       49       2940  1.4851 1.0884  1.8974
+   matched          0        1    LPTN       49       2940  2.5962 2.2305  2.9964
+   matched          0        1   SINDy       49       2940  2.5268 1.8857  3.3620
+   matched         29       30 SP-NODE       49       2940  0.9682 0.8598  1.0787
+   matched         29       30    LPTN       49       2940  2.3664 2.0673  2.6654
+   matched         29       30   SINDy       49       2940  2.1931 1.7573  2.7631
+     reset          0        1 SP-NODE       49       2940  8.1605 6.9528  9.3843
+     reset          0        1    LPTN       49       2940  7.9304 6.7462  9.1722
+     reset          0        1   SINDy       49       2940  8.4367 7.0808  9.8016
+     reset         29       30 SP-NODE       49       2940  2.0472 1.7372  2.3917
+     reset         29       30    LPTN       49       2940  2.7843 2.1986  3.5310
+     reset         29       30   SINDy       49       2940  2.7836 1.9296  3.8701
+ condition  begin_min  end_min  LPTN_diff_C  LPTN_low_C  LPTN_high_C  SINDy_diff_C  SINDy_low_C  SINDy_high_C
+continuous          0        5      -0.2094     -0.7438       0.2478        0.1450      -0.3061        0.5357
+continuous          5       15      -0.3141     -0.9197       0.2344       -0.0480      -0.7996        0.5551
+continuous         15       30      -0.8048     -1.2971      -0.3007       -0.9461      -2.4174        0.2375
+continuous         30       60      -1.5259     -2.1148      -0.9683       -1.8939      -3.3320       -0.7239
+   matched          0        1      -1.1111     -1.5380      -0.7160       -1.0417      -2.0046       -0.3078
+   matched         29       30      -1.3982     -1.7168      -1.0833       -1.2249      -1.8099       -0.7652
+     reset          0        1       0.2301      0.0063       0.4558       -0.2761      -0.5390        0.0143
+     reset         29       30      -0.7371     -1.2268      -0.2528       -0.7364      -1.5921       -0.0042

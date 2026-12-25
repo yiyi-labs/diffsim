@@ -1,0 +1,22 @@
+note: Running TeX ...
+warning: accessing absolute path `C:/Windows/fonts\timesi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\timesbd.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\times.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\timesbi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\arialbd.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\ARIALN.TTF`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\ARIALNI.TTF`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\ariblk.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\arialbi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\ARIALNBI.TTF`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\ariali.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\arial.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\ARIALNB.TTF`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\simsun.ttc`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\simkai.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `C:/Windows/fonts\simhei.ttf`; build may not be reproducible in other environments
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Writing `tmp/pdfs/revision\main.log` (31.677734375 KiB)
+note: Writing `tmp/pdfs/revision\main.pdf` (622.427734375 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

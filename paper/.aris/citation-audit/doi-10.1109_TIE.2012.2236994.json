@@ -1,0 +1,133 @@
+{
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "issue": "12",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2013,
+            12,
+            1
+          ]
+        ],
+        "date-time": "2013-12-01T00:00:00Z",
+        "timestamp": 1385856000000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+    }
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2013,
+        12
+      ]
+    ]
+  },
+  "DOI": "10.1109/tie.2012.2236994",
+  "type": "journal-article",
+  "page": "5458-5471",
+  "title": [
+    "Industrial Applications of the Kalman Filter: A Review"
+  ],
+  "volume": "60",
+  "author": [
+    {
+      "given": "Francois",
+      "family": "Auger",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Mickael",
+      "family": "Hilairet",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Josep M.",
+      "family": "Guerrero",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Eric",
+      "family": "Monmasson",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Teresa",
+      "family": "Orlowska-Kowalska",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Seiichiro",
+      "family": "Katsura",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "container-title": [
+    "IEEE Transactions on Industrial Electronics"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "http://ieeexplore.ieee.org/document/6400245/"
+    }
+  },
+  "URL": "https://doi.org/10.1109/tie.2012.2236994",
+  "relation": {},
+  "ISSN": [
+    "0278-0046",
+    "1557-9948"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2013,
+        12
+      ]
+    ]
+  }
+}

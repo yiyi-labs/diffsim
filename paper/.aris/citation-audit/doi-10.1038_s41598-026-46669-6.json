@@ -1,0 +1,90 @@
+{
+  "publisher": "Springer Science and Business Media LLC",
+  "issue": "1",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            4,
+            6
+          ]
+        ],
+        "date-time": "2026-04-06T00:00:00Z",
+        "timestamp": 1775433600000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2026,
+            5,
+            28
+          ]
+        ],
+        "date-time": "2026-05-28T00:00:00Z",
+        "timestamp": 1779926400000
+      },
+      "content-version": "vor",
+      "delay-in-days": 52,
+      "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+    }
+  ],
+  "DOI": "10.1038/s41598-026-46669-6",
+  "type": "journal-article",
+  "title": [
+    "Analysis and research on iron loss of multi-layer interior permanent magnet synchronous motor for electric vehicle applications"
+  ],
+  "volume": "16",
+  "author": [
+    {
+      "given": "Lianbo",
+      "family": "Niu",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "published-online": {
+    "date-parts": [
+      [
+        2026,
+        4,
+        6
+      ]
+    ]
+  },
+  "container-title": [
+    "Scientific Reports"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "https://www.nature.com/articles/s41598-026-46669-6"
+    }
+  },
+  "URL": "https://doi.org/10.1038/s41598-026-46669-6",
+  "relation": {},
+  "ISSN": [
+    "2045-2322"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2026,
+        4,
+        6
+      ]
+    ]
+  },
+  "article-number": "16485"
+}

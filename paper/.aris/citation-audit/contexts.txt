@@ -1,0 +1,25 @@
+{"key": "kirchgassner2021dataset", "file": "main.tex", "line": 88, "group": 1, "sentence": "台架记录\\cite{kirchgassner2021dataset}显示，32 号工况从第 20 到第 30 分钟，绕组降温 14.4\\degC，磁体却升温 15.5\\degC。"}
+{"key": "wallscheid2021thermal", "file": "main.tex", "line": 90, "group": 2, "sentence": "转子上的测温线路难以布设\\cite{wallscheid2021thermal}。"}
+{"key": "wallscheid2016global", "file": "main.tex", "line": 92, "group": 3, "sentence": "集总参数热网络（LPTN）以热容和热导描述蓄热与传热，需预先选定换热、损耗随工况变化的函数形式\\cite{wallscheid2016global}。"}
+{"key": "kirchgassner2021deep", "file": "main.tex", "line": 92, "group": 4, "sentence": "神经网络可以学习这类关系\\cite{kirchgassner2021deep}，长期积分的稳定性则取决于如何把网络嵌入方程\\cite{manek2019learning}。"}
+{"key": "manek2019learning", "file": "main.tex", "line": 92, "group": 5, "sentence": "神经网络可以学习这类关系\\cite{kirchgassner2021deep}，长期积分的稳定性则取决于如何把网络嵌入方程\\cite{manek2019learning}。"}
+{"key": "wallscheid2016global", "file": "main.tex", "line": 128, "group": 6, "sentence": "}集总热网络的参数可由台架测量辨识\\cite{wallscheid2016global}（表~\\ref{tab:paradigm}）。"}
+{"key": "kirchgassner2021dataset", "file": "main.tex", "line": 128, "group": 7, "sentence": "公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。"}
+{"key": "kirchgassner2021benchmark", "file": "main.tex", "line": 128, "group": 8, "sentence": "公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。"}
+{"key": "kirchgassner2021deep", "file": "main.tex", "line": 128, "group": 8, "sentence": "公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。"}
+{"key": "kirchgassner2023tnn", "file": "main.tex", "line": 128, "group": 9, "sentence": "热神经网络\\cite{kirchgassner2023tnn}进一步用网络给出热导与损耗。"}
+{"key": "brunton2016sindy", "file": "main.tex", "line": 130, "group": 10, "sentence": "}SINDy 从候选函数库中稀疏回归出显式方程\\cite{brunton2016sindy}，等式约束可保留部分物理结构\\cite{loiseau2018constrained}。"}
+{"key": "loiseau2018constrained", "file": "main.tex", "line": 130, "group": 11, "sentence": "}SINDy 从候选函数库中稀疏回归出显式方程\\cite{brunton2016sindy}，等式约束可保留部分物理结构\\cite{loiseau2018constrained}。"}
+{"key": "chen2018neural", "file": "main.tex", "line": 132, "group": 12, "sentence": "}神经常微分方程\\cite{chen2018neural}和通用微分方程\\cite{rackauckas2020universal}把神经网络嵌入右端项。"}
+{"key": "rackauckas2020universal", "file": "main.tex", "line": 132, "group": 13, "sentence": "}神经常微分方程\\cite{chen2018neural}和通用微分方程\\cite{rackauckas2020universal}把神经网络嵌入右端项。"}
+{"key": "manek2019learning", "file": "main.tex", "line": 132, "group": 14, "sentence": "稳定性可通过学习 Lyapunov 函数约束\\cite{manek2019learning}。"}
+{"key": "tsukamoto2021contraction", "file": "main.tex", "line": 132, "group": 15, "sentence": "本文利用收缩理论\\cite{tsukamoto2021contraction}，由热容和热导直接给出衰减界。"}
+{"key": "auger2013industrial", "file": "main.tex", "line": 134, "group": 16, "sentence": "}电机状态观测常用卡尔曼滤波\\cite{auger2013industrial}。"}
+{"key": "almohy2011computing", "file": "main.tex", "line": 156, "group": 17, "sentence": "状态转移与非齐次项可由一次增广矩阵指数同时得到\\cite{almohy2011computing}，"}
+{"key": "soderlind2006logarithmic", "file": "main.tex", "line": 222, "group": 18, "sentence": "对任一向量范数及其诱导的对数范数 $\\mu(\\cdot)$，有 $\\tfrac{d^+}{dt}\\|\\e\\|\\le\\mu\\big(A(\\uu)\\big)\\|\\e\\|$\\cite{soderlind2006logarithmic}。"}
+{"key": "schafer2011savitzky", "file": "main.tex", "line": 237, "group": 19, "sentence": "以 Savitzky--Golay 滤波\\cite{schafer2011savitzky}求得的导数为目标，做有界最小二乘稀疏回归\\cite{virtanen2020scipy}。"}
+{"key": "virtanen2020scipy", "file": "main.tex", "line": 237, "group": 20, "sentence": "以 Savitzky--Golay 滤波\\cite{schafer2011savitzky}求得的导数为目标，做有界最小二乘稀疏回归\\cite{virtanen2020scipy}。"}
+{"key": "auger2013industrial", "file": "main.tex", "line": 241, "group": 21, "sentence": "}用同一 $\\Phi_k,\\bm q_k$ 作为卡尔曼滤波\\cite{auger2013industrial}的预测步。"}
+{"key": "kirchgassner2021dataset", "file": "main.tex", "line": 344, "group": 22, "sentence": "数据来自公开的永磁同步电机台架数据集\\cite{kirchgassner2021dataset,kirchgassner2021deep}。"}
+{"key": "kirchgassner2021deep", "file": "main.tex", "line": 344, "group": 22, "sentence": "数据来自公开的永磁同步电机台架数据集\\cite{kirchgassner2021dataset,kirchgassner2021deep}。"}
+{"key": "kingma2015adam", "file": "main.tex", "line": 348, "group": 23, "sentence": "先固定记忆，用 Adam\\cite{kingma2015adam} 在 256、512、1024 步窗口各更新 400 次，再联合训练整段轨迹 100 轮。"}

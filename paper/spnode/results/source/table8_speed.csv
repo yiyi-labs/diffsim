@@ -1,0 +1,6 @@
+measure,SP-NODE,LPTN,SINDy
+open_median_us,7.6,0.6,0.6
+full_median_us,7.7,0.7,0.7
+full_p95_us,8.3,0.8,0.8
+full_max_ms,24.23,1.65,5.58
+full_max_share_pct,0.485,0.033,0.112

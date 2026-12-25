@@ -3,10 +3,10 @@ and the fixed train / validation / test split in data/manifests/splits.json.
 
     .venv\\Scripts\\python.exe scripts/prepare_data.py [path\\to\\measures_v2.csv]
 
-Without a path it reads data/raw/measures_v2.csv.  Dataset (CC BY-SA 4.0):
+The default source is the original single-file ZIP in data/raw.  Dataset (CC BY-SA 4.0):
 https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature
 """
-import hashlib, json, sys
+import hashlib, json, sys, zipfile
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -19,7 +19,15 @@ SOURCE = 'https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature'
 
 
 def prepare(csv, root=ROOT):
+    csv = Path(csv)
     frame = pd.read_csv(csv)
+    hasher = hashlib.sha256()
+    if csv.suffix.lower() == '.zip':
+        with zipfile.ZipFile(csv) as z, z.open('measures_v2.csv') as src:
+            for part in iter(lambda: src.read(1 << 20), b''):
+                hasher.update(part)
+    else:
+        hasher.update(csv.read_bytes())
     cols = RAW + STATES + ['profile_id']
     assert set(cols) <= set(frame), 'missing columns'
     assert np.isfinite(frame[cols].to_numpy()).all(), 'missing or non-finite values'
@@ -36,7 +44,7 @@ def prepare(csv, root=ROOT):
     man = root / 'data/manifests'; man.mkdir(parents=True, exist_ok=True)
     path = man / 'data_manifest.json'
     meta = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
-    meta.update(source=SOURCE, sha256=hashlib.sha256(Path(csv).read_bytes()).hexdigest(), rows=len(frame),
+    meta.update(source=SOURCE, sha256=hasher.hexdigest(), rows=len(frame),
                 columns=frame.columns.tolist(), profile_lengths={str(k): len(g) for k, g in groups.items()})
     for name, obj in (('splits', split), ('data_manifest', meta)):
         (man / f'{name}.json').write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -44,6 +52,6 @@ def prepare(csv, root=ROOT):
 
 
 if __name__ == '__main__':
-    csv = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'data/raw/measures_v2.csv'
+    csv = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'data/raw/official_dataset.zip'
     meta = prepare(csv)
     print(f"{meta['rows']:,} rows, {len(meta['profile_lengths'])} profiles -> data/processed")

@@ -1,0 +1,76 @@
+{
+  "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+  "issue": "2",
+  "published-print": {
+    "date-parts": [
+      [
+        2011,
+        1
+      ]
+    ]
+  },
+  "DOI": "10.1137/100788860",
+  "type": "journal-article",
+  "page": "488-511",
+  "title": [
+    "Computing the Action of the Matrix Exponential, with an Application to Exponential Integrators"
+  ],
+  "volume": "33",
+  "author": [
+    {
+      "given": "Awad H.",
+      "family": "Al-Mohy",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Nicholas J.",
+      "family": "Higham",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "published-online": {
+    "date-parts": [
+      [
+        2011,
+        3,
+        1
+      ]
+    ]
+  },
+  "container-title": [
+    "SIAM Journal on Scientific Computing"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "https://epubs.siam.org/doi/10.1137/100788860"
+    }
+  },
+  "URL": "https://doi.org/10.1137/100788860",
+  "relation": {},
+  "ISSN": [
+    "1064-8275",
+    "1095-7197"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2011,
+        1
+      ]
+    ]
+  }
+}

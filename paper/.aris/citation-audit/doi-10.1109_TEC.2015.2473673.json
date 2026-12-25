@@ -1,0 +1,87 @@
+{
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "issue": "1",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2016,
+            3,
+            1
+          ]
+        ],
+        "date-time": "2016-03-01T00:00:00Z",
+        "timestamp": 1456790400000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+    }
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2016,
+        3
+      ]
+    ]
+  },
+  "DOI": "10.1109/tec.2015.2473673",
+  "type": "journal-article",
+  "page": "354-365",
+  "title": [
+    "Global Identification of a Low-Order Lumped-Parameter Thermal Network for Permanent Magnet Synchronous Motors"
+  ],
+  "volume": "31",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-9362-8777",
+      "authenticated-orcid": false,
+      "given": "Oliver",
+      "family": "Wallscheid",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Joachim",
+      "family": "Bocker",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "container-title": [
+    "IEEE Transactions on Energy Conversion"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "http://ieeexplore.ieee.org/document/7275139/"
+    }
+  },
+  "URL": "https://doi.org/10.1109/tec.2015.2473673",
+  "relation": {},
+  "ISSN": [
+    "0885-8969",
+    "1558-0059"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2016,
+        3
+      ]
+    ]
+  }
+}

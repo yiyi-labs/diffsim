@@ -1,0 +1,19 @@
+{
+  "scope": "thermal dynamics",
+  "weights": "TH.pt",
+  "weights_sha256": "b1b706ae2be2fcdf7e18e06e39c8e73dee3a0eefff15e6b2bb2cc4338cbd1190",
+  "log": "TH.json",
+  "log_sha256": "1f5dafa543bc2d79ce6ae702a409819b8ecd605cb69e5dc5e9a78ddbf9105ce4",
+  "splits_sha256": "76d9a931ebaff079229eca549f84daffcae136f9011e3d66b889ef662d9befa9",
+  "parameters": 7217,
+  "seed": 11,
+  "profiles": 49,
+  "intervals": 95498,
+  "epochs": 100,
+  "nodes": [
+    "pm",
+    "stator_yoke",
+    "stator_tooth",
+    "stator_winding"
+  ]
+}

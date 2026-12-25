@@ -1,0 +1,49 @@
+calibrated f0 TH 11 pack gap 0.0 online gap 9.308109838457312e-12
+calibrated f2 TH 11 pack gap 0.0 online gap 1.1468159755168017e-11
+calibrated f1 TH 11 pack gap 0.0 online gap 1.1866063687193673e-11
+calibrated r0 TH 11 pack gap 0.0 online gap 1.269739868803299e-11
+calibrated r1 TH 11 pack gap 0.0 online gap 8.611777957412414e-12
+calibrated r2 TH 11 pack gap 0.0 online gap 6.778577699151356e-12
+calibrated f0 TH 22 pack gap 0.0 online gap 1.1681322575896047e-11
+calibrated f2 TH 22 pack gap 0.0 online gap 1.1567635738174431e-11
+calibrated f1 TH 22 pack gap 0.0 online gap 8.08597633294994e-12
+calibrated r0 TH 22 pack gap 0.0 online gap 1.0544454198679887e-11
+calibrated r2 TH 22 pack gap 0.0 online gap 1.0032863428932615e-11
+calibrated r1 TH 22 pack gap 0.0 online gap 1.1098677532572765e-11
+calibrated f2 TH 33 pack gap 0.0 online gap 1.1809220268332865e-11
+calibrated f1 TH 33 pack gap 0.0 online gap 1.4708234630234074e-11
+calibrated f0 TH 33 pack gap 0.0 online gap 9.023892744153272e-12
+calibrated r2 TH 33 pack gap 0.0 online gap 7.972289495228324e-12
+calibrated r1 TH 33 pack gap 0.0 online gap 9.450218385609332e-12
+calibrated r0 TH 33 pack gap 0.0 online gap 5.9898752624576446e-12
+calibrated f2 LPTN 0 pack gap None online gap 0.0
+calibrated f0 LPTN 0 pack gap None online gap 0.0
+calibrated f1 LPTN 0 pack gap None online gap 0.0
+calibrated r2 LPTN 0 pack gap None online gap 0.0
+calibrated r0 LPTN 0 pack gap None online gap 0.0
+calibrated r1 LPTN 0 pack gap None online gap 0.0
+calibrated f1 SINDy 0 pack gap None online gap 0.0
+calibrated f2 SINDy 0 pack gap None online gap 0.0
+calibrated f0 SINDy 0 pack gap None online gap 0.0
+calibrated r1 SINDy 0 pack gap None online gap 0.0
+calibrated r2 SINDy 0 pack gap None online gap 0.0
+calibrated r0 SINDy 0 pack gap None online gap 0.0
+group   model   scene       pm     four     rate
+    f    LPTN matched 2.450581 1.571669 0.110348
+    f    LPTN   reset 4.387247 2.420860 0.227136
+    f    LPTN   start 2.719248 1.666932 0.200396
+    f   SINDy matched 2.347868 1.300226 0.006011
+    f   SINDy   reset 4.706780 2.423262 0.057535
+    f   SINDy   start 2.597540 1.407961 0.019117
+    f SP-NODE matched 1.044448 0.699162 0.012165
+    f SP-NODE   reset 3.820328 2.000886 0.046801
+    f SP-NODE   start 1.636840 0.943228 0.014283
+    r    LPTN matched 2.361997 1.537683 0.061829
+    r    LPTN   reset 4.232175 2.349827 0.199227
+    r    LPTN   start 2.648622 1.639509 0.142057
+    r   SINDy matched 2.364580 1.310019 0.005152
+    r   SINDy   reset 4.272063 2.214971 0.087162
+    r   SINDy   start 2.573345 1.400000 0.086684
+    r SP-NODE matched 1.152072 0.734990 0.000000
+    r SP-NODE   reset 3.767113 1.976798 0.060827
+    r SP-NODE   start 1.620547 0.930931 0.000000

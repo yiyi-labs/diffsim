@@ -1,0 +1,20 @@
+{
+  "scope": "engineering replay on training data only",
+  "TE_gap": 3.552713678800501e-15,
+  "D_gap": 0.0,
+  "TE_KKT": 1.0481838651899014e-15,
+  "S_gap": 5.684341886080801e-13,
+  "records": 49,
+  "episodes": 294,
+  "steps": 183698,
+  "max_gap": 1.2860823517257813e-11,
+  "pm_gap": 1.2860823517257813e-11,
+  "missing_gap": 1.0700773600547109e-11,
+  "snapshot_count": 245,
+  "snapshot_steps": 88200,
+  "resume_gap": 0,
+  "replay_gap": 0,
+  "recalibration": "identical to the full SP-NODE release",
+  "thermal_tensor_max_error": 0,
+  "training_loss_log_identical": true
+}

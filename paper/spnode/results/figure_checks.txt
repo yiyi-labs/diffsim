@@ -1,0 +1,181 @@
+Nature Figure Static Preflight
+source: paper\spnode\figures.py
+backend: python
+
+[PASS] SOURCE-SYNTAX: Python source parses successfully
+[PASS] FONT-FAMILY: A publication-safe sans-serif family is configured
+  - Arial
+[PASS] FONT-SIZE: All detected text sizes are at least 5 pt (minimum 8 pt)
+[PASS] FONT-GLYPH-FLOOR: No mathtext superscript/subscript expression detected
+[PASS] LEGEND-LABEL-CASE: No auditable literal legend labels detected
+[PASS] COLOR-MAP: No rainbow/jet/hsv color mapping detected
+[PASS] EDITABLE-TEXT: SVG and PDF editable-text settings are configured
+[PASS] EXPORT-VECTOR: Both SVG and PDF exports are present
+[PASS] EXPORT-RASTER: TIFF raster export is present
+[PASS] RASTER-DPI: A raster export of at least 600 dpi is configured
+  - 600
+[WARN] FINAL-WIDTH: Detected width 174.6 mm is not near the common 89/183 mm defaults; verify the target journal
+[PASS] DATA-SAMPLING: No high-confidence row-sampling operation detected
+[PASS] DATA-EXCLUSION: No high-confidence missing-data exclusion detected
+[PASS] DEMO-DATA: No obvious simulated-data generator detected
+[PASS] LOG-GUARD: No logarithmic transform or axis detected
+[PASS] INTERP-MONOTONIC: No NumPy interpolation requiring an increasing x-grid detected
+[PASS] UNCERTAINTY-ENCODING: No stochastic aggregate requiring a variability audit was inferred
+[PASS] ROTATION-ANCHOR: No rotated Matplotlib text detected
+[PASS] ANNOTATION-WORKAROUND: No high-risk hard-coded label height or opaque white text mask detected
+[PASS] PANEL-ALIGNMENT-GATE: Render-time panel-alignment gate is wired into the plotting source
+  - require_matplotlib_panel_alignment(
+[PASS] BACKEND-EXCLUSIVE: No obvious cross-backend plotting reference found for python
+
+summary: 20 pass, 1 warn, 0 fail
+verdict: READY FOR VISUAL QA
+note: static preflight does not validate statistics, source-data truth, or rendered appearance
+
+Nature Figure PDF Text Audit
+pdf: paper\spnode\figures\thermal.pdf
+minimum required: 7 pt
+minimum found: 8.1 pt
+text runs: 3
+below minimum: 0
+spacing issues: 0
+verdict: PASS
+note: content-stream scanning does not replace final-size visual inspection or account for every PDF transform (e.g. Form XObject matrices)
+
+Nature Figure Rendered Collision Audit
+pdf: paper\spnode\figures\thermal.pdf
+pages: 1
+visible text boxes: 12
+stroke paths: 128
+
+
+summary: 0 fail, 0 warn, 4 contained fill overlays, 0 contained image overlays
+verdict: PASS
+note: contained overlays can be intentional; WARN findings need final-size visual review
+
+{
+  "svg": "paper\\spnode\\figures\\thermal.svg",
+  "verdict": "PASS WITH WARNINGS",
+  "auditable": true,
+  "width_mm": 83.34375,
+  "text_count": 12,
+  "minimum_found_pt": 8.1,
+  "maximum_found_pt": 8.5,
+  "thresholds": {
+    "min_pt": 7.0,
+    "max_pt": 13.0,
+    "max_width_mm": 175.0
+  },
+  "findings": [
+    {
+      "severity": "WARN",
+      "kind": "canvas.width",
+      "message": "width 83.3 mm is not 89 mm or 183 mm"
+    }
+  ]
+}
+
+Nature Figure PDF Text Audit
+pdf: paper\spnode\figures\system.pdf
+minimum required: 7 pt
+minimum found: 7.42 pt
+text runs: 112
+below minimum: 0
+spacing issues: 0
+verdict: PASS
+note: content-stream scanning does not replace final-size visual inspection or account for every PDF transform (e.g. Form XObject matrices)
+
+Nature Figure Rendered Collision Audit
+pdf: paper\spnode\figures\system.pdf
+pages: 1
+visible text boxes: 72
+stroke paths: 619
+
+
+summary: 0 fail, 0 warn, 6 contained fill overlays, 0 contained image overlays
+verdict: PASS
+note: contained overlays can be intentional; WARN findings need final-size visual review
+
+{
+  "svg": "paper\\spnode\\figures\\system.svg",
+  "verdict": "PASS WITH WARNINGS",
+  "auditable": true,
+  "width_mm": 174.625,
+  "text_count": 125,
+  "minimum_found_pt": 7.42,
+  "maximum_found_pt": 12.8,
+  "thresholds": {
+    "min_pt": 7.0,
+    "max_pt": 13.0,
+    "max_width_mm": 175.0
+  },
+  "findings": [
+    {
+      "severity": "WARN",
+      "kind": "canvas.width",
+      "message": "width 174.6 mm is not 89 mm or 183 mm"
+    }
+  ]
+}
+
+Nature Figure PDF Text Audit
+pdf: paper\spnode\figures\fig_forecast.pdf
+minimum required: 7 pt
+minimum found: 8 pt
+text runs: 22
+below minimum: 0
+spacing issues: 0
+verdict: PASS
+note: content-stream scanning does not replace final-size visual inspection or account for every PDF transform (e.g. Form XObject matrices)
+
+Nature Figure Rendered Collision Audit
+pdf: paper\spnode\figures\fig_forecast.pdf
+pages: 1
+visible text boxes: 30
+stroke paths: 227
+
+
+summary: 0 fail, 0 warn, 0 contained fill overlays, 0 contained image overlays
+verdict: PASS
+note: contained overlays can be intentional; WARN findings need final-size visual review
+
+Nature Figure PDF Text Audit
+pdf: paper\spnode\figures\first_hour.pdf
+minimum required: 7 pt
+minimum found: 8 pt
+text runs: 9
+below minimum: 0
+spacing issues: 0
+verdict: PASS
+note: content-stream scanning does not replace final-size visual inspection or account for every PDF transform (e.g. Form XObject matrices)
+
+Nature Figure Rendered Collision Audit
+pdf: paper\spnode\figures\first_hour.pdf
+pages: 1
+visible text boxes: 13
+stroke paths: 61
+
+
+summary: 0 fail, 0 warn, 0 contained fill overlays, 0 contained image overlays
+verdict: PASS
+note: contained overlays can be intentional; WARN findings need final-size visual review
+
+Nature Figure PDF Text Audit
+pdf: paper\spnode\figures\history.pdf
+minimum required: 7 pt
+minimum found: 8 pt
+text runs: 21
+below minimum: 0
+spacing issues: 0
+verdict: PASS
+note: content-stream scanning does not replace final-size visual inspection or account for every PDF transform (e.g. Form XObject matrices)
+
+Nature Figure Rendered Collision Audit
+pdf: paper\spnode\figures\history.pdf
+pages: 1
+visible text boxes: 34
+stroke paths: 79
+
+
+summary: 0 fail, 0 warn, 0 contained fill overlays, 0 contained image overlays
+verdict: PASS
+note: contained overlays can be intentional; WARN findings need final-size visual review

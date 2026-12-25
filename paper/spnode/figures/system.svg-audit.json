@@ -1,0 +1,21 @@
+{
+  "svg": "paper\\spnode\\figures\\system.svg",
+  "verdict": "PASS WITH WARNINGS",
+  "auditable": true,
+  "width_mm": 174.625,
+  "text_count": 125,
+  "minimum_found_pt": 7.42,
+  "maximum_found_pt": 12.8,
+  "thresholds": {
+    "min_pt": 7.0,
+    "max_pt": 13.0,
+    "max_width_mm": 175.0
+  },
+  "findings": [
+    {
+      "severity": "WARN",
+      "kind": "canvas.width",
+      "message": "width 174.6 mm is not 89 mm or 183 mm"
+    }
+  ]
+}

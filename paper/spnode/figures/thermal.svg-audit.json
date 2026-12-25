@@ -1,0 +1,21 @@
+{
+  "svg": "paper\\spnode\\figures\\thermal.svg",
+  "verdict": "PASS WITH WARNINGS",
+  "auditable": true,
+  "width_mm": 83.34375,
+  "text_count": 12,
+  "minimum_found_pt": 8.1,
+  "maximum_found_pt": 8.5,
+  "thresholds": {
+    "min_pt": 7.0,
+    "max_pt": 13.0,
+    "max_width_mm": 175.0
+  },
+  "findings": [
+    {
+      "severity": "WARN",
+      "kind": "canvas.width",
+      "message": "width 83.3 mm is not 89 mm or 183 mm"
+    }
+  ]
+}

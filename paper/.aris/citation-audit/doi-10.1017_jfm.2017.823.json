@@ -1,0 +1,97 @@
+{
+  "publisher": "Cambridge University Press (CUP)",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2018,
+            1,
+            10
+          ]
+        ],
+        "date-time": "2018-01-10T00:00:00Z",
+        "timestamp": 1515542400000
+      },
+      "content-version": "unspecified",
+      "delay-in-days": 0,
+      "URL": "https://www.cambridge.org/core/terms"
+    }
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2018,
+        3,
+        10
+      ]
+    ]
+  },
+  "DOI": "10.1017/jfm.2017.823",
+  "type": "journal-article",
+  "page": "42-67",
+  "title": [
+    "Constrained sparse Galerkin regression"
+  ],
+  "volume": "838",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0002-7244-8416",
+      "authenticated-orcid": false,
+      "given": "Jean-Christophe",
+      "family": "Loiseau",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Steven L.",
+      "family": "Brunton",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "published-online": {
+    "date-parts": [
+      [
+        2018,
+        1,
+        10
+      ]
+    ]
+  },
+  "container-title": [
+    "Journal of Fluid Mechanics"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "https://www.cambridge.org/core/product/identifier/S0022112017008230/type/journal_article"
+    }
+  },
+  "URL": "https://doi.org/10.1017/jfm.2017.823",
+  "relation": {},
+  "ISSN": [
+    "0022-1120",
+    "1469-7645"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2018,
+        1,
+        10
+      ]
+    ]
+  }
+}

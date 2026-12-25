@@ -1,0 +1,133 @@
+{
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "issue": "3",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            9,
+            1
+          ]
+        ],
+        "date-time": "2021-09-01T00:00:00Z",
+        "timestamp": 1630454400000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            9,
+            1
+          ]
+        ],
+        "date-time": "2021-09-01T00:00:00Z",
+        "timestamp": 1630454400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-029"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            9,
+            1
+          ]
+        ],
+        "date-time": "2021-09-01T00:00:00Z",
+        "timestamp": 1630454400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-037"
+    }
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2021,
+        9
+      ]
+    ]
+  },
+  "DOI": "10.1109/tec.2021.3052546",
+  "type": "journal-article",
+  "page": "2059-2067",
+  "title": [
+    "Data-Driven Permanent Magnet Temperature Estimation in Synchronous Motors With Supervised Machine Learning: A Benchmark"
+  ],
+  "volume": "36",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-9490-1843",
+      "authenticated-orcid": false,
+      "given": "Wilhelm",
+      "family": "Kirchgassner",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-9362-8777",
+      "authenticated-orcid": false,
+      "given": "Oliver",
+      "family": "Wallscheid",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Joachim",
+      "family": "Bocker",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "container-title": [
+    "IEEE Transactions on Energy Conversion"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "https://ieeexplore.ieee.org/document/9328339/"
+    }
+  },
+  "URL": "https://doi.org/10.1109/tec.2021.3052546",
+  "relation": {},
+  "ISSN": [
+    "0885-8969",
+    "1558-0059"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2021,
+        9
+      ]
+    ]
+  }
+}

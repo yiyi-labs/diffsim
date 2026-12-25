@@ -1,0 +1,72 @@
+{
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "issue": "4",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2011,
+            7,
+            1
+          ]
+        ],
+        "date-time": "2011-07-01T00:00:00Z",
+        "timestamp": 1309478400000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+    }
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2011,
+        7
+      ]
+    ]
+  },
+  "DOI": "10.1109/msp.2011.941097",
+  "type": "journal-article",
+  "page": "111-117",
+  "title": [
+    "What Is a Savitzky-Golay Filter? [Lecture Notes]"
+  ],
+  "volume": "28",
+  "author": [
+    {
+      "given": "Ronald",
+      "family": "Schafer",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "container-title": [
+    "IEEE Signal Processing Magazine"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "http://ieeexplore.ieee.org/document/5888646/"
+    }
+  },
+  "URL": "https://doi.org/10.1109/msp.2011.941097",
+  "relation": {},
+  "ISSN": [
+    "1053-5888"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2011,
+        7
+      ]
+    ]
+  }
+}

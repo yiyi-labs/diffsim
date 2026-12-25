@@ -1,0 +1,83 @@
+{
+  "publisher": "Springer Science and Business Media LLC",
+  "issue": "3",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2006,
+            8,
+            16
+          ]
+        ],
+        "date-time": "2006-08-16T00:00:00Z",
+        "timestamp": 1155686400000
+      },
+      "content-version": "tdm",
+      "delay-in-days": 0,
+      "URL": "http://www.springer.com/tdm"
+    }
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2006,
+        9
+      ]
+    ]
+  },
+  "DOI": "10.1007/s10543-006-0069-9",
+  "type": "journal-article",
+  "page": "631-652",
+  "title": [
+    "The logarithmic norm. History and modern theory"
+  ],
+  "volume": "46",
+  "author": [
+    {
+      "given": "Gustaf",
+      "family": "Söderlind",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "published-online": {
+    "date-parts": [
+      [
+        2006,
+        8,
+        16
+      ]
+    ]
+  },
+  "container-title": [
+    "BIT Numerical Mathematics"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "http://link.springer.com/10.1007/s10543-006-0069-9"
+    }
+  },
+  "URL": "https://doi.org/10.1007/s10543-006-0069-9",
+  "relation": {},
+  "ISSN": [
+    "0006-3835",
+    "1572-9125"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2006,
+        8,
+        16
+      ]
+    ]
+  }
+}

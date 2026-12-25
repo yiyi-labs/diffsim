@@ -1,0 +1,31 @@
+{
+  "doi": "10.34740/kaggle/dsv/2161054",
+  "creators": [
+    {
+      "name": "Wilhelm Kirchgässner",
+      "affiliation": [],
+      "nameIdentifiers": []
+    },
+    {
+      "name": "Oliver Wallscheid",
+      "affiliation": [],
+      "nameIdentifiers": []
+    },
+    {
+      "name": "Joachim Böcker",
+      "affiliation": [],
+      "nameIdentifiers": []
+    }
+  ],
+  "titles": [
+    {
+      "title": "Electric Motor Temperature"
+    }
+  ],
+  "publisher": "Kaggle",
+  "publicationYear": 2021,
+  "dates": [],
+  "version": null,
+  "url": "https://www.kaggle.com/dsv/2161054",
+  "published": "2021"
+}

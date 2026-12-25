@@ -1,0 +1,295 @@
+{
+  "log_capacity": {
+    "index": 0,
+    "shape": [
+      3
+    ]
+  },
+  "mean": {
+    "index": 3,
+    "shape": [
+      10
+    ]
+  },
+  "std": {
+    "index": 13,
+    "shape": [
+      10
+    ]
+  },
+  "scale": {
+    "index": 23,
+    "shape": [
+      8
+    ]
+  },
+  "em": {
+    "index": 31,
+    "shape": [
+      2
+    ]
+  },
+  "es": {
+    "index": 33,
+    "shape": [
+      2
+    ]
+  },
+  "rms": {
+    "index": 35,
+    "shape": [
+      12
+    ]
+  },
+  "g_ref": {
+    "index": 47,
+    "shape": [
+      14
+    ]
+  },
+  "p_ref": {
+    "index": 61,
+    "shape": [
+      8
+    ]
+  },
+  "history.logits": {
+    "index": 69,
+    "shape": [
+      4,
+      3
+    ]
+  },
+  "history.lo": {
+    "index": 81,
+    "shape": [
+      3
+    ]
+  },
+  "history.hi": {
+    "index": 84,
+    "shape": [
+      3
+    ]
+  },
+  "history.mod.weight": {
+    "index": 87,
+    "shape": [
+      12,
+      4
+    ]
+  },
+  "history.net.0.weight": {
+    "index": 135,
+    "shape": [
+      16,
+      4
+    ]
+  },
+  "history.net.0.bias": {
+    "index": 199,
+    "shape": [
+      16
+    ]
+  },
+  "history.net.2.weight": {
+    "index": 215,
+    "shape": [
+      4,
+      16
+    ]
+  },
+  "history.net.2.bias": {
+    "index": 279,
+    "shape": [
+      4
+    ]
+  },
+  "shared.0.weight": {
+    "index": 283,
+    "shape": [
+      48,
+      19
+    ]
+  },
+  "shared.0.bias": {
+    "index": 1195,
+    "shape": [
+      48
+    ]
+  },
+  "shared.2.weight": {
+    "index": 1243,
+    "shape": [
+      48,
+      48
+    ]
+  },
+  "shared.2.bias": {
+    "index": 3547,
+    "shape": [
+      48
+    ]
+  },
+  "internal.0.weight": {
+    "index": 3595,
+    "shape": [
+      16,
+      48
+    ]
+  },
+  "internal.0.bias": {
+    "index": 4363,
+    "shape": [
+      16
+    ]
+  },
+  "internal.2.weight": {
+    "index": 4379,
+    "shape": [
+      6,
+      16
+    ]
+  },
+  "internal.2.bias": {
+    "index": 4475,
+    "shape": [
+      6
+    ]
+  },
+  "boundary.0.weight": {
+    "index": 4481,
+    "shape": [
+      16,
+      48
+    ]
+  },
+  "boundary.0.bias": {
+    "index": 5249,
+    "shape": [
+      16
+    ]
+  },
+  "boundary.2.weight": {
+    "index": 5265,
+    "shape": [
+      8,
+      16
+    ]
+  },
+  "boundary.2.bias": {
+    "index": 5393,
+    "shape": [
+      8
+    ]
+  },
+  "loss.0.weight": {
+    "index": 5401,
+    "shape": [
+      32,
+      48
+    ]
+  },
+  "loss.0.bias": {
+    "index": 6937,
+    "shape": [
+      32
+    ]
+  },
+  "loss.2.weight": {
+    "index": 6969,
+    "shape": [
+      8,
+      32
+    ]
+  },
+  "loss.2.bias": {
+    "index": 7225,
+    "shape": [
+      8
+    ]
+  },
+  "side.current.weight": {
+    "index": 7233,
+    "shape": [
+      48,
+      1
+    ]
+  },
+  "side.loss.weight": {
+    "index": 7281,
+    "shape": [
+      8,
+      1
+    ]
+  },
+  "temp_scale": {
+    "index": 7289,
+    "shape": [
+      2
+    ]
+  },
+  "e_mean": {
+    "index": 7291,
+    "shape": [
+      5
+    ]
+  },
+  "e_std": {
+    "index": 7296,
+    "shape": [
+      5
+    ]
+  },
+  "coef": {
+    "index": 7301,
+    "shape": [
+      8,
+      3
+    ]
+  },
+  "offset": {
+    "index": 7325,
+    "shape": [
+      8
+    ]
+  },
+  "gram": {
+    "index": 7333,
+    "shape": [
+      3,
+      3
+    ]
+  },
+  "Q": {
+    "index": 7342,
+    "shape": [
+      4,
+      4
+    ]
+  },
+  "R": {
+    "index": 7358,
+    "shape": []
+  },
+  "b": {
+    "index": 7359,
+    "shape": [
+      12
+    ]
+  },
+  "t": {
+    "index": 7371,
+    "shape": []
+  },
+  "sigma": {
+    "index": 7372,
+    "shape": []
+  },
+  "TE": {
+    "index": 7373,
+    "shape": [
+      4
+    ]
+  }
+}

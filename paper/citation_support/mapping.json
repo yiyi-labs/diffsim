@@ -1,0 +1,149 @@
+{
+  "scope": "Nature Portfolio",
+  "date": "2026-12-25T06:55:06+00:00",
+  "years": null,
+  "segments": [
+    {
+      "id": "S001",
+      "line": 82,
+      "original": "转子永磁体过热可能引起不可逆退磁，因此监测磁体温度是永磁同步电机热保护的关键。",
+      "claim_type": "背景",
+      "queries": [
+        "irreversible demagnetization temperature interior permanent magnet synchronous motor",
+        "NdFeB magnet thermal demagnetization losses rotor motor"
+      ],
+      "evidence": "Niu 在引言中讨论内置式永磁同步电机温升与不可逆退磁风险。研究的实验对象是铁耗，未测定本电机的退磁临界温度。",
+      "grade": "背景支撑",
+      "suggestion": "如需交代热保护动机，可在引言首次讨论过热风险处引用。摘要保持简洁。文中的 90 ℃ 是统计分组界限。",
+      "doi": "10.1038/s41598-026-46669-6",
+      "pmid": "41942562",
+      "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13216287/",
+      "location": "引言第 1 段",
+      "authors": [
+        "Niu, Lianbo"
+      ],
+      "title": "Analysis and research on iron loss of multi-layer interior permanent magnet synchronous motor for electric vehicle applications",
+      "year": "2026",
+      "journal": "Scientific Reports",
+      "volume": "16",
+      "article": "16485",
+      "ris": "TY  - JOUR\nTI  - Analysis and research on iron loss of multi-layer interior permanent magnet synchronous motor for electric vehicle applications\nAU  - Niu, Lianbo\nT2  - Scientific Reports\nJO  - Scientific Reports\nPY  - 2026\nY1  - 2026/04/06\nVL  - 16\nIS  - 1\nSP  - 16485\nDO  - 10.1038/s41598-026-46669-6\nAN  - PMID:41942562\nUR  - https://doi.org/10.1038/s41598-026-46669-6\nSN  - 2045-2322\nN1  - 背景支撑。引言第 1 段。Niu 在引言中讨论内置式永磁同步电机温升与不可逆退磁风险。研究的实验对象是铁耗，未测定本电机的退磁临界温度。\nER  -"
+    },
+    {
+      "id": "S002",
+      "line": 82,
+      "original": "磁体随转子高速旋转，难以直接测温。",
+      "claim_type": "背景",
+      "queries": [
+        "PMSM rotor magnet temperature online measurement difficulty",
+        "rotating rotor temperature sensor wiring winding estimation"
+      ],
+      "evidence": "现稿 [18] 第 I.A 节已直接说明旋转部件接线与信号传输的困难。",
+      "grade": "沿用原引文",
+      "suggestion": "保留第 90 行 [18]。",
+      "doi": "",
+      "pmid": "",
+      "evidence_url": "",
+      "location": ""
+    },
+    {
+      "id": "S003",
+      "line": 82,
+      "original": "定子绕组便于测温，但它与磁体的热惯性和散热路径不同，绕组降温时磁体仍可能升温。",
+      "claim_type": "物理机制",
+      "queries": [
+        "motor winding permanent magnet temperature thermal inertia transient heat transfer",
+        "electric motor temperature rotor stator winding different cooling time constants"
+      ],
+      "evidence": "32 号工况可直接展示温度变化方向相反。温度序列本身不能唯一确定热容或各条传热路径。",
+      "grade": "沿用实测证据",
+      "suggestion": "保留第 88 行的例子，机制讨论可参照现稿 [17] 的四节点模型。",
+      "doi": "",
+      "pmid": "",
+      "evidence_url": "",
+      "location": ""
+    },
+    {
+      "id": "S004",
+      "line": 90,
+      "original": "电流变化会直接改变绕组铜耗",
+      "claim_type": "物理机制",
+      "queries": [
+        "permanent magnet motor winding copper loss phase resistance current",
+        "hairpin motor winding losses effective phase current thermal model"
+      ],
+      "evidence": "Liu 等在绕组损耗计算中使用 Pₜ = mI²r，其中 I 为相电流有效值。该式支持电流与铜耗的关系。",
+      "grade": "强支撑",
+      "suggestion": "可在“绕组铜耗”后插入。若写平方律，需注明相电阻给定且采用相电流有效值。",
+      "doi": "10.1038/s41598-026-42028-7",
+      "pmid": "41772116",
+      "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13057008/",
+      "location": "Fluid control equation and motor electromagnetic loss，式（4）",
+      "authors": [
+        "Liu, Yuxi",
+        "Xu, Pingxiang",
+        "Chen, Song",
+        "Li, Shuge",
+        "Zhang, Jian",
+        "Liu, Tianshun"
+      ],
+      "title": "Multi-objective optimization design of oil spray cooling system for hairpin motor based on particle swarm optimization-backpropagation-non-dominated sorting genetic algorithm III",
+      "year": "2026",
+      "journal": "Scientific Reports",
+      "volume": "16",
+      "article": "11593",
+      "ris": "TY  - JOUR\nTI  - Multi-objective optimization design of oil spray cooling system for hairpin motor based on particle swarm optimization-backpropagation-non-dominated sorting genetic algorithm III\nAU  - Liu, Yuxi\nAU  - Xu, Pingxiang\nAU  - Chen, Song\nAU  - Li, Shuge\nAU  - Zhang, Jian\nAU  - Liu, Tianshun\nT2  - Scientific Reports\nJO  - Scientific Reports\nPY  - 2026\nY1  - 2026/03/02\nVL  - 16\nIS  - 1\nSP  - 11593\nDO  - 10.1038/s41598-026-42028-7\nAN  - PMID:41772116\nUR  - https://doi.org/10.1038/s41598-026-42028-7\nSN  - 2045-2322\nN1  - 强支撑。Fluid control equation and motor electromagnetic loss，式（4）。Liu 等在绕组损耗计算中使用 Pₜ = mI²r，其中 I 为相电流有效值。该式支持电流与铜耗的关系。\nER  -"
+    },
+    {
+      "id": "S005",
+      "line": 90,
+      "original": "磁体与定子之间的换热则受气隙和转速影响。",
+      "claim_type": "物理机制",
+      "queries": [
+        "air gap rotor rotational speed heat transfer PMSM stator",
+        "air gap Reynolds number thermal resistance rotor stator electric motor"
+      ],
+      "evidence": "本次未找到能同时验证本机气隙几何与速度效应的直接研究。现稿 [17] 第 III-B 节给出部分热阻随转速变化的模型。",
+      "grade": "限定表述",
+      "suggestion": "可写“已有热网络将转子与定子之间的等效热阻建模为转速的函数”，并引用 [17]。",
+      "doi": "",
+      "pmid": "",
+      "evidence_url": "",
+      "location": ""
+    },
+    {
+      "id": "S006",
+      "line": 128,
+      "original": "热神经网络\\cite{kirchgassner2023tnn}进一步用网络给出热导与损耗。",
+      "claim_type": "方法",
+      "queries": [
+        "thermal neural networks motor temperature thermal conductance power loss",
+        "electric machine lumped parameter neural estimation rotor stator thermal network"
+      ],
+      "evidence": "现稿 [9] 图 3、式（8）直接定义了两个估计量。",
+      "grade": "沿用原引文",
+      "suggestion": "第 92 行也可引用 [9]，由此引出 SP-NODE 将温度状态与系数生成分开的设计。",
+      "doi": "",
+      "pmid": "",
+      "evidence_url": "",
+      "location": ""
+    },
+    {
+      "id": "S007",
+      "line": 96,
+      "original": "历史丢失后，磁体和定子的初温偏差可能在绕组测量中相互抵消。",
+      "claim_type": "可辨识性",
+      "queries": [
+        "PMSM temperature estimation unknown initial condition winding observation rotor",
+        "thermal network initial state observability rotor magnet temperature restart"
+      ],
+      "evidence": "本次未找到直接验证相同观测算子与清历史条件的 Nature 系列研究。",
+      "grade": "沿用本文推导",
+      "suggestion": "以稿中初温响应和可分离性分析说明适用条件。不要用一般电机热分析支撑本文的误差或恢复率。",
+      "doi": "",
+      "pmid": "",
+      "evidence_url": "",
+      "location": ""
+    }
+  ]
+}

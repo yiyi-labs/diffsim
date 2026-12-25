@@ -1,0 +1,101 @@
+{
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "issue": "7",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            7,
+            1
+          ]
+        ],
+        "date-time": "2021-07-01T00:00:00Z",
+        "timestamp": 1625097600000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0/legalcode"
+    }
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2021,
+        7
+      ]
+    ]
+  },
+  "DOI": "10.1109/tpel.2020.3045596",
+  "type": "journal-article",
+  "page": "7480-7488",
+  "title": [
+    "Estimating Electric Motor Temperatures With Deep Residual Machine Learning"
+  ],
+  "volume": "36",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-9490-1843",
+      "authenticated-orcid": false,
+      "given": "Wilhelm",
+      "family": "Kirchgassner",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-9362-8777",
+      "authenticated-orcid": false,
+      "given": "Oliver",
+      "family": "Wallscheid",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Joachim",
+      "family": "Bocker",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "container-title": [
+    "IEEE Transactions on Power Electronics"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "https://ieeexplore.ieee.org/document/9296842/"
+    }
+  },
+  "URL": "https://doi.org/10.1109/tpel.2020.3045596",
+  "relation": {},
+  "ISSN": [
+    "0885-8993",
+    "1941-0107"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2021,
+        7
+      ]
+    ]
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "entries": {
+    "almohy2011computing": {
+      "bib": "A.~H. Al-Mohy and N.~J. Higham. Computing the action of the matrix exponential, with an application to exponential integrators. \\emph{SIAM Journal on Scientific Computing}, 33(2):488--511, 2011.",
+      "line": 549
+    },
+    "auger2013industrial": {
+      "bib": "F. Auger, M. Hilairet, J.~M. Guerrero, E. Monmasson, T. Orlowska-Kowalska, and S. Katsura. Industrial applications of the Kalman filter: A review. \\emph{IEEE Transactions on Industrial Electronics}, 60(12):5458--5471, 2013.",
+      "line": 550
+    },
+    "brunton2016sindy": {
+      "bib": "S.~L. Brunton, J.~L. Proctor, and J.~N. Kutz. Discovering governing equations from data by sparse identification of nonlinear dynamical systems. \\emph{Proceedings of the National Academy of Sciences}, 113(15):3932--3937, 2016.",
+      "line": 551
+    },
+    "chen2018neural": {
+      "bib": "R.~T.~Q. Chen, Y. Rubanova, J. Bettencourt, and D. Duvenaud. Neural ordinary differential equations. In \\emph{Advances in Neural Information Processing Systems}, 2018.",
+      "line": 552
+    },
+    "kingma2015adam": {
+      "bib": "D.~P. Kingma and J. Ba. Adam: A method for stochastic optimization. In \\emph{International Conference on Learning Representations}, 2015.",
+      "line": 553
+    },
+    "kirchgassner2021benchmark": {
+      "bib": "W. Kirchgässner, O. Wallscheid, and J. Böcker. Data-driven permanent magnet temperature estimation in synchronous motors with supervised machine learning: A benchmark. \\emph{IEEE Transactions on Energy Conversion}, 36(3):2059--2067, 2021.",
+      "line": 554
+    },
+    "kirchgassner2021dataset": {
+      "bib": "W. Kirchgässner, O. Wallscheid, and J. Böcker. Electric motor temperature. Kaggle dataset, 2021. \\href{https://doi.org/10.34740/KAGGLE/DSV/2161054}{doi:10.34740/KAGGLE/DSV/2161054}.",
+      "line": 555
+    },
+    "kirchgassner2021deep": {
+      "bib": "W. Kirchgässner, O. Wallscheid, and J. Böcker. Estimating electric motor temperatures with deep residual machine learning. \\emph{IEEE Transactions on Power Electronics}, 36(7):7480--7488, 2021.",
+      "line": 556
+    },
+    "kirchgassner2023tnn": {
+      "bib": "W. Kirchgässner, O. Wallscheid, and J. Böcker. Thermal neural networks: Lumped-parameter thermal modeling with state-space machine learning. \\emph{Engineering Applications of Artificial Intelligence}, 117:105537, 2023.",
+      "line": 558
+    },
+    "loiseau2018constrained": {
+      "bib": "J.-C. Loiseau and S.~L. Brunton. Constrained sparse Galerkin regression. \\emph{Journal of Fluid Mechanics}, 838:42--67, 2018.",
+      "line": 559
+    },
+    "manek2019learning": {
+      "bib": "G. Manek and J.~Z. Kolter. Learning stable deep dynamics models. In \\emph{Advances in Neural Information Processing Systems}, 2019.",
+      "line": 560
+    },
+    "rackauckas2020universal": {
+      "bib": "C. Rackauckas, Y. Ma, J. Martensen, C. Warner, K. Zubov, R. Supekar, D. Skinner, A. Ramadhan, and A. Edelman. Universal differential equations for scientific machine learning. \\emph{arXiv preprint arXiv:2001.04385}, 2020.",
+      "line": 561
+    },
+    "schafer2011savitzky": {
+      "bib": "R.~W. Schafer. What is a Savitzky--Golay filter? \\emph{IEEE Signal Processing Magazine}, 28(4):111--117, 2011.",
+      "line": 562
+    },
+    "soderlind2006logarithmic": {
+      "bib": "G. Söderlind. The logarithmic norm. History and modern theory. \\emph{BIT Numerical Mathematics}, 46(3):631--652, 2006.",
+      "line": 563
+    },
+    "tsukamoto2021contraction": {
+      "bib": "H. Tsukamoto, S.-J. Chung, and J.-J.~E. Slotine. Contraction theory for nonlinear stability analysis and learning-based control: A tutorial overview. \\emph{Annual Reviews in Control}, 52:135--169, 2021.",
+      "line": 564
+    },
+    "virtanen2020scipy": {
+      "bib": "P. Virtanen, R. Gommers, T.~E. Oliphant, et al. SciPy 1.0: Fundamental algorithms for scientific computing in Python. \\emph{Nature Methods}, 17(3):261--272, 2020.",
+      "line": 565
+    },
+    "wallscheid2016global": {
+      "bib": "O. Wallscheid and J. Böcker. Global identification of a low-order lumped-parameter thermal network for permanent magnet synchronous motors. \\emph{IEEE Transactions on Energy Conversion}, 31(1):354--365, 2016.",
+      "line": 566
+    },
+    "wallscheid2021thermal": {
+      "bib": "O. Wallscheid. Thermal monitoring of electric motors: State-of-the-art review and future challenges. \\emph{IEEE Open Journal of Industry Applications}, 2:204--223, 2021.",
+      "line": 567
+    }
+  },
+  "contexts": [
+    {
+      "key": "kirchgassner2021dataset",
+      "file": "main.tex",
+      "line": 88,
+      "group": 1,
+      "sentence": "台架记录\\cite{kirchgassner2021dataset}显示，32 号工况从第 20 到第 30 分钟，绕组降温 14.4\\degC，磁体却升温 15.5\\degC。",
+      "context": "台架记录\\cite{kirchgassner2021dataset}显示，32 号工况从第 20 到第 30 分钟，绕组降温 14.4\\degC，磁体却升温 15.5\\degC。在第 30 分钟，2 号与 32 号工况的绕组温度都约为 102\\degC，磁体温度分别为 38.4 和 74.3\\degC。可见，单凭绕组读数很难判断磁体的实际温度及其变化方向。"
+    },
+    {
+      "key": "wallscheid2021thermal",
+      "file": "main.tex",
+      "line": 90,
+      "group": 2,
+      "sentence": "转子上的测温线路难以布设\\cite{wallscheid2021thermal}。",
+      "context": "电流变化会直接改变绕组铜耗，磁体与定子之间的换热则受气隙和转速影响。各部件的热容与散热路径不同，升温和冷却的快慢也不同。转子上的测温线路难以布设\\cite{wallscheid2021thermal}。要从定子侧估计磁体温度，就需要结合绕组测温、电气量、转速和冷却条件，追踪各部件在此前运行中积累的热量。"
+    },
+    {
+      "key": "wallscheid2016global",
+      "file": "main.tex",
+      "line": 92,
+      "group": 3,
+      "sentence": "集总参数热网络（LPTN）以热容和热导描述蓄热与传热，需预先选定换热、损耗随工况变化的函数形式\\cite{wallscheid2016global}。",
+      "context": "集总参数热网络（LPTN）以热容和热导描述蓄热与传热，需预先选定换热、损耗随工况变化的函数形式\\cite{wallscheid2016global}。神经网络可以学习这类关系\\cite{kirchgassner2021deep}，长期积分的稳定性则取决于如何把网络嵌入方程\\cite{manek2019learning}。本文把负载历史与温度状态分开建模。"
+    },
+    {
+      "key": "kirchgassner2021deep",
+      "file": "main.tex",
+      "line": 92,
+      "group": 4,
+      "sentence": "神经网络可以学习这类关系\\cite{kirchgassner2021deep}，长期积分的稳定性则取决于如何把网络嵌入方程\\cite{manek2019learning}。",
+      "context": "集总参数热网络（LPTN）以热容和热导描述蓄热与传热，需预先选定换热、损耗随工况变化的函数形式\\cite{wallscheid2016global}。神经网络可以学习这类关系\\cite{kirchgassner2021deep}，长期积分的稳定性则取决于如何把网络嵌入方程\\cite{manek2019learning}。本文把负载历史与温度状态分开建模。"
+    },
+    {
+      "key": "manek2019learning",
+      "file": "main.tex",
+      "line": 92,
+      "group": 5,
+      "sentence": "神经网络可以学习这类关系\\cite{kirchgassner2021deep}，长期积分的稳定性则取决于如何把网络嵌入方程\\cite{manek2019learning}。",
+      "context": "集总参数热网络（LPTN）以热容和热导描述蓄热与传热，需预先选定换热、损耗随工况变化的函数形式\\cite{wallscheid2016global}。神经网络可以学习这类关系\\cite{kirchgassner2021deep}，长期积分的稳定性则取决于如何把网络嵌入方程\\cite{manek2019learning}。本文把负载历史与温度状态分开建模。"
+    },
+    {
+      "key": "wallscheid2016global",
+      "file": "main.tex",
+      "line": 128,
+      "group": 6,
+      "sentence": "}集总热网络的参数可由台架测量辨识\\cite{wallscheid2016global}（表~\\ref{tab:paradigm}）。",
+      "context": "\\textbf{电机热建模。}集总热网络的参数可由台架测量辨识\\cite{wallscheid2016global}（表~\\ref{tab:paradigm}）。公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。热神经网络\\cite{kirchgassner2023tnn}进一步用网络给出热导与损耗。本文沿用这一视角，将历史放在工况通路，并使系数生成独立于四节点温度估计。"
+    },
+    {
+      "key": "kirchgassner2021dataset",
+      "file": "main.tex",
+      "line": 128,
+      "group": 7,
+      "sentence": "公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。",
+      "context": "\\textbf{电机热建模。}集总热网络的参数可由台架测量辨识\\cite{wallscheid2016global}（表~\\ref{tab:paradigm}）。公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。热神经网络\\cite{kirchgassner2023tnn}进一步用网络给出热导与损耗。本文沿用这一视角，将历史放在工况通路，并使系数生成独立于四节点温度估计。"
+    },
+    {
+      "key": "kirchgassner2021benchmark",
+      "file": "main.tex",
+      "line": 128,
+      "group": 8,
+      "sentence": "公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。",
+      "context": "\\textbf{电机热建模。}集总热网络的参数可由台架测量辨识\\cite{wallscheid2016global}（表~\\ref{tab:paradigm}）。公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。热神经网络\\cite{kirchgassner2023tnn}进一步用网络给出热导与损耗。本文沿用这一视角，将历史放在工况通路，并使系数生成独立于四节点温度估计。"
+    },
+    {
+      "key": "kirchgassner2021deep",
+      "file": "main.tex",
+      "line": 128,
+      "group": 8,
+      "sentence": "公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。",
+      "context": "\\textbf{电机热建模。}集总热网络的参数可由台架测量辨识\\cite{wallscheid2016global}（表~\\ref{tab:paradigm}）。公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。热神经网络\\cite{kirchgassner2023tnn}进一步用网络给出热导与损耗。本文沿用这一视角，将历史放在工况通路，并使系数生成独立于四节点温度估计。"
+    },
+    {
+      "key": "kirchgassner2023tnn",
+      "file": "main.tex",
+      "line": 128,
+      "group": 9,
+      "sentence": "热神经网络\\cite{kirchgassner2023tnn}进一步用网络给出热导与损耗。",
+      "context": "\\textbf{电机热建模。}集总热网络的参数可由台架测量辨识\\cite{wallscheid2016global}（表~\\ref{tab:paradigm}）。公开数据\\cite{kirchgassner2021dataset}推动了监督学习方法的比较\\cite{kirchgassner2021benchmark,kirchgassner2021deep}。热神经网络\\cite{kirchgassner2023tnn}进一步用网络给出热导与损耗。本文沿用这一视角，将历史放在工况通路，并使系数生成独立于四节点温度估计。"
+    },
+    {
+      "key": "brunton2016sindy",
+      "file": "main.tex",
+      "line": 130,
+      "group": 10,
+      "sentence": "}SINDy 从候选函数库中稀疏回归出显式方程\\cite{brunton2016sindy}，等式约束可保留部分物理结构\\cite{loiseau2018constrained}。",
+      "context": "\\textbf{数据驱动的方程发现。}SINDy 从候选函数库中稀疏回归出显式方程\\cite{brunton2016sindy}，等式约束可保留部分物理结构\\cite{loiseau2018constrained}。本文检验逐节点回归得到的换热项能否满足互易性。"
+    },
+    {
+      "key": "loiseau2018constrained",
+      "file": "main.tex",
+      "line": 130,
+      "group": 11,
+      "sentence": "}SINDy 从候选函数库中稀疏回归出显式方程\\cite{brunton2016sindy}，等式约束可保留部分物理结构\\cite{loiseau2018constrained}。",
+      "context": "\\textbf{数据驱动的方程发现。}SINDy 从候选函数库中稀疏回归出显式方程\\cite{brunton2016sindy}，等式约束可保留部分物理结构\\cite{loiseau2018constrained}。本文检验逐节点回归得到的换热项能否满足互易性。"
+    },
+    {
+      "key": "chen2018neural",
+      "file": "main.tex",
+      "line": 132,
+      "group": 12,
+      "sentence": "}神经常微分方程\\cite{chen2018neural}和通用微分方程\\cite{rackauckas2020universal}把神经网络嵌入右端项。",
+      "context": "\\textbf{神经微分方程与收缩分析。}神经常微分方程\\cite{chen2018neural}和通用微分方程\\cite{rackauckas2020universal}把神经网络嵌入右端项。稳定性可通过学习 Lyapunov 函数约束\\cite{manek2019learning}。本文利用收缩理论\\cite{tsukamoto2021contraction}，由热容和热导直接给出衰减界。"
+    },
+    {
+      "key": "rackauckas2020universal",
+      "file": "main.tex",
+      "line": 132,
+      "group": 13,
+      "sentence": "}神经常微分方程\\cite{chen2018neural}和通用微分方程\\cite{rackauckas2020universal}把神经网络嵌入右端项。",
+      "context": "\\textbf{神经微分方程与收缩分析。}神经常微分方程\\cite{chen2018neural}和通用微分方程\\cite{rackauckas2020universal}把神经网络嵌入右端项。稳定性可通过学习 Lyapunov 函数约束\\cite{manek2019learning}。本文利用收缩理论\\cite{tsukamoto2021contraction}，由热容和热导直接给出衰减界。"
+    },
+    {
+      "key": "manek2019learning",
+      "file": "main.tex",
+      "line": 132,
+      "group": 14,
+      "sentence": "稳定性可通过学习 Lyapunov 函数约束\\cite{manek2019learning}。",
+      "context": "\\textbf{神经微分方程与收缩分析。}神经常微分方程\\cite{chen2018neural}和通用微分方程\\cite{rackauckas2020universal}把神经网络嵌入右端项。稳定性可通过学习 Lyapunov 函数约束\\cite{manek2019learning}。本文利用收缩理论\\cite{tsukamoto2021contraction}，由热容和热导直接给出衰减界。"
+    },
+    {
+      "key": "tsukamoto2021contraction",
+      "file": "main.tex",
+      "line": 132,
+      "group": 15,
+      "sentence": "本文利用收缩理论\\cite{tsukamoto2021contraction}，由热容和热导直接给出衰减界。",
+      "context": "\\textbf{神经微分方程与收缩分析。}神经常微分方程\\cite{chen2018neural}和通用微分方程\\cite{rackauckas2020universal}把神经网络嵌入右端项。稳定性可通过学习 Lyapunov 函数约束\\cite{manek2019learning}。本文利用收缩理论\\cite{tsukamoto2021contraction}，由热容和热导直接给出衰减界。"
+    },
+    {
+      "key": "auger2013industrial",
+      "file": "main.tex",
+      "line": 134,
+      "group": 16,
+      "sentence": "}电机状态观测常用卡尔曼滤波\\cite{auger2013industrial}。",
+      "context": "\\textbf{状态观测。}电机状态观测常用卡尔曼滤波\\cite{auger2013industrial}。本文用绕组测温校正热状态，以电压残差修正磁体读出。"
+    },
+    {
+      "key": "almohy2011computing",
+      "file": "main.tex",
+      "line": 156,
+      "group": 17,
+      "sentence": "状态转移与非齐次项可由一次增广矩阵指数同时得到\\cite{almohy2011computing}，",
+      "context": "以 $h=5$\\,s 为步长，在第 $k$ 个区间内保持系数不变。常数变易公式给出 $\\T_k^-=\\Phi_k\\T_{k-1}+\\bm q_k$。状态转移与非齐次项可由一次增广矩阵指数同时得到\\cite{almohy2011computing}，"
+    },
+    {
+      "key": "soderlind2006logarithmic",
+      "file": "main.tex",
+      "line": 222,
+      "group": 18,
+      "sentence": "对任一向量范数及其诱导的对数范数 $\\mu(\\cdot)$，有 $\\tfrac{d^+}{dt}\\|\\e\\|\\le\\mu\\big(A(\\uu)\\big)\\|\\e\\|$\\cite{soderlind2006logarithmic}。",
+      "context": "对任一向量范数及其诱导的对数范数 $\\mu(\\cdot)$，有 $\\tfrac{d^+}{dt}\\|\\e\\|\\le\\mu\\big(A(\\uu)\\big)\\|\\e\\|$\\cite{soderlind2006logarithmic}。取能量范数 $\\|\\e\\|_C^2=\\e^\\top C\\e$，对应的对数范数为"
+    },
+    {
+      "key": "schafer2011savitzky",
+      "file": "main.tex",
+      "line": 237,
+      "group": 19,
+      "sentence": "以 Savitzky--Golay 滤波\\cite{schafer2011savitzky}求得的导数为目标，做有界最小二乘稀疏回归\\cite{virtanen2020scipy}。",
+      "context": "\\textbf{物理约束 SINDy。}每个节点有 19 个候选项。与其余节点和两个边界的五个温差各乘 1 或 $\\omega$，另有 8 个损耗特征和反馈项 $I^2T_i$。以 Savitzky--Golay 滤波\\cite{schafer2011savitzky}求得的导数为目标，做有界最小二乘稀疏回归\\cite{virtanen2020scipy}。温差项和损耗项的系数非负，反馈项允许有符号。保留选定项后再用开环轨迹精修系数。各节点独立回归，$a_{ij}$ 与 $a_{ji}$ 之间没有互易约束。"
+    },
+    {
+      "key": "virtanen2020scipy",
+      "file": "main.tex",
+      "line": 237,
+      "group": 20,
+      "sentence": "以 Savitzky--Golay 滤波\\cite{schafer2011savitzky}求得的导数为目标，做有界最小二乘稀疏回归\\cite{virtanen2020scipy}。",
+      "context": "\\textbf{物理约束 SINDy。}每个节点有 19 个候选项。与其余节点和两个边界的五个温差各乘 1 或 $\\omega$，另有 8 个损耗特征和反馈项 $I^2T_i$。以 Savitzky--Golay 滤波\\cite{schafer2011savitzky}求得的导数为目标，做有界最小二乘稀疏回归\\cite{virtanen2020scipy}。温差项和损耗项的系数非负，反馈项允许有符号。保留选定项后再用开环轨迹精修系数。各节点独立回归，$a_{ij}$ 与 $a_{ji}$ 之间没有互易约束。"
+    },
+    {
+      "key": "auger2013industrial",
+      "file": "main.tex",
+      "line": 241,
+      "group": 21,
+      "sentence": "}用同一 $\\Phi_k,\\bm q_k$ 作为卡尔曼滤波\\cite{auger2013industrial}的预测步。",
+      "context": "\\textbf{绕组测温校正。}用同一 $\\Phi_k,\\bm q_k$ 作为卡尔曼滤波\\cite{auger2013industrial}的预测步。记 $w_k$ 为右端绕组测量，$H=(0,0,0,1)$，$\\bm x_k$ 为物理后验。令"
+    },
+    {
+      "key": "kirchgassner2021dataset",
+      "file": "main.tex",
+      "line": 344,
+      "group": 22,
+      "sentence": "数据来自公开的永磁同步电机台架数据集\\cite{kirchgassner2021dataset,kirchgassner2021deep}。",
+      "context": "数据来自公开的永磁同步电机台架数据集\\cite{kirchgassner2021dataset,kirchgassner2021deep}。原始数据以 2\\,Hz 采集，共 1{,}330{,}816 条记录，按测量编号分为 69 段工况。选用固定的 49 段开发工况，累计约 132.6 小时。其余 20 段不参与本次研究。每隔 5\\,s 读取一次右端温度，共 95{,}498 个端点。"
+    },
+    {
+      "key": "kirchgassner2021deep",
+      "file": "main.tex",
+      "line": 344,
+      "group": 22,
+      "sentence": "数据来自公开的永磁同步电机台架数据集\\cite{kirchgassner2021dataset,kirchgassner2021deep}。",
+      "context": "数据来自公开的永磁同步电机台架数据集\\cite{kirchgassner2021dataset,kirchgassner2021deep}。原始数据以 2\\,Hz 采集，共 1{,}330{,}816 条记录，按测量编号分为 69 段工况。选用固定的 49 段开发工况，累计约 132.6 小时。其余 20 段不参与本次研究。每隔 5\\,s 读取一次右端温度，共 95{,}498 个端点。"
+    },
+    {
+      "key": "kingma2015adam",
+      "file": "main.tex",
+      "line": 348,
+      "group": 23,
+      "sentence": "先固定记忆，用 Adam\\cite{kingma2015adam} 在 256、512、1024 步窗口各更新 400 次，再联合训练整段轨迹 100 轮。",
+      "context": "\\textbf{动力学拟合。}三者训练时均以实测四温为初值。SP-NODE 最小化四温轨迹均方误差。先固定记忆，用 Adam\\cite{kingma2015adam} 在 256、512、1024 步窗口各更新 400 次，再联合训练整段轨迹 100 轮。每折独立训练三次，随后固定动力学参数。"
+    }
+  ],
+  "hashes": {
+    "main.tex": "sha256:c2439d86f19b80969b98e3c3d94948477c32077b12c90382bd25a1cb9c7fe588",
+    ".aris/citation-audit/inline.bib": "sha256:a218a407c4dffb86e5e209601c55c8195a277d74b15535b38bccb1cbade61497",
+    ".aris/citation-audit/contexts.txt": "sha256:70c931192d48e14372e117a2063e5b82963d76c89320a5729ad21fa2c066afc3"
+  },
+  "preserved": {
+    "main.pdf": "sha256:c0d45faaf9dbcd1a06f43ad9777cc807fc993d2cd3659e8ea098b00eaa756232",
+    "main_original.tex": "sha256:85083e902f3b824dcf33ccf3d3e004604095e58f191403ab7145095a2390f6f3",
+    "main_original.pdf": "sha256:29c2a460389e098c88cf0d352977923f3767da2210de82a7145bd3d62c98e814"
+  }
+}

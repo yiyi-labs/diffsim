@@ -7,3 +7,11 @@ data/raw/
 data/data_cache.npz
 artifacts/checkpoints/
 paper/*.log
+/runs/
+/tmp/
+
+# Local audit sessions and machine-specific verification records
+/paper/.aris/private/
+/paper/.aris/traces/**/*.json
+/paper/.aris/citation-audit/verification.json
+/paper/.aris/citation-audit/verify.py

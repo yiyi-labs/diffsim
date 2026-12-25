@@ -1,0 +1,41 @@
+{
+  "query": "JOURNAL:\"Sci Rep\" AND \"irreversible demagnetization\" AND (\"rotor\" OR \"NdFeB\") AND temperature",
+  "results": [
+    {
+      "doi": "10.1038/s41598-026-46669-6",
+      "pmcid": "PMC13216287",
+      "title": "Analysis and research on iron loss of multi-layer interior permanent magnet synchronous motor for electric vehicle applications.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-024-81165-9",
+      "pmcid": "PMC11603129",
+      "title": "Research on magnetic force of magnetic seal in aero-engine.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-025-22461-w",
+      "pmcid": "PMC12586609",
+      "title": "Research on an innovative magnetic helix hybrid excitation rotary generator with remarkable power density and efficiency for wave energy conversion.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-025-98799-y",
+      "pmcid": "PMC12032277",
+      "title": "Optimization of tangential interior brushless DC motor rotor for hybrid vehicles.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-024-83495-0",
+      "pmcid": "PMC11685943",
+      "title": "Optimal design of a novel modified electric eel foraging optimization (MEEFO) based super twisting sliding mode controller for controlling the speed of a switched reluctance motor.",
+      "journalTitle": "Sci Rep"
+    },
+    {
+      "doi": "10.1038/s41598-018-23890-6",
+      "pmcid": "PMC5890254",
+      "title": "Correcting B<sub>0</sub> Field Distortions in MRI Caused by Stainless Steel Orthodontic Appliances at 1.5 T Using Permanent Magnets - A Head Phantom Study.",
+      "journalTitle": "Sci Rep"
+    }
+  ]
+}

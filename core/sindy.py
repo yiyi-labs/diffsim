@@ -1,4 +1,4 @@
-"""Physics-constrained SINDy on the shared feature pool (written by notebooks/sindy.ipynb).
+"""Physics-constrained SINDy on the shared feature pool.
 
 For every node i the right-hand side is a sparse combination of candidate terms
 that are affine in T, so the identified model is again  dT/dt = A(u) T + b(u)

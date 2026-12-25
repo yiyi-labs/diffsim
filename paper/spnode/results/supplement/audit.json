@@ -1,0 +1,32 @@
+{
+  "max_abs_O_W_T": [
+    1.4665602066088468e-11,
+    1.411137873219559e-11,
+    1.453770437365165e-11
+  ],
+  "summary_max_error": {
+    "pm": 8.339995360984176e-13,
+    "four": 4.098943406916078e-13,
+    "rate": 4.621303340002214e-15
+  },
+  "tasks": 1470,
+  "cpu": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+  "core": 0,
+  "compiler": "g++ (x86_64-posix-seh-rev0, Built by MinGW-Builds project) 13.2.0",
+  "system": "Windows-10-10.0.26200-SP0",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-static",
+    "-shared",
+    "-Wl,--no-insert-timestamp"
+  ],
+  "source": {
+    "protocol.md": "55f934f10ebfe117e56e1784517618202e330276b7d5b4362a28166c40580da9",
+    "scope.md": "342b17ab2d1fad32171bcf21f846548b24f32c7fb1fe1f655a8ce75806fceb0b",
+    "bench.cpp": "61f864a5278fce6826c6f28261b0ebe2528f423801d74ac246b882ba08534d15",
+    "experiment.py": "e301b72a9c94bf8738536fdcb6a627c4eb9420452b24f8872b86271cb23547e6"
+  }
+}

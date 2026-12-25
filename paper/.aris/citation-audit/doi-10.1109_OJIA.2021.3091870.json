@@ -1,0 +1,71 @@
+{
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2021,
+            1,
+            1
+          ]
+        ],
+        "date-time": "2021-01-01T00:00:00Z",
+        "timestamp": 1609459200000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "https://creativecommons.org/licenses/by/4.0/legalcode"
+    }
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "DOI": "10.1109/ojia.2021.3091870",
+  "type": "journal-article",
+  "page": "204-223",
+  "title": [
+    "Thermal Monitoring of Electric Motors: State-of-the-Art Review and Future Challenges"
+  ],
+  "volume": "2",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0001-9362-8777",
+      "authenticated-orcid": false,
+      "given": "Oliver",
+      "family": "Wallscheid",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "container-title": [
+    "IEEE Open Journal of Industry Applications"
+  ],
+  "resource": {
+    "primary": {
+      "URL": "https://ieeexplore.ieee.org/document/9463739/"
+    }
+  },
+  "URL": "https://doi.org/10.1109/ojia.2021.3091870",
+  "relation": {},
+  "ISSN": [
+    "2644-1241"
+  ],
+  "published": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  }
+}

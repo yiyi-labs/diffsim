@@ -1,5 +1,5 @@
-"""Virtual magnet sensor: start from a quasi-steady magnet estimate, then correct the
-model's prediction with the measured stator temperatures (discrete Kalman filter).
+"""Virtual magnet sensor: start from a quasi-steady estimate of the unmeasured nodes, then
+correct the model's prediction with the measured temperatures (discrete Kalman filter).
 
 Works with any of the three models: it only uses the exact ZOH matrices of
 dT/dt = A(u) T + b(u), so no model is retrained.
@@ -8,15 +8,18 @@ import torch
 from .data import H
 from .ode import zoh
 
-STATOR = {'winding': [3], 'stator': [1, 2, 3]}          # measured nodes (pm = 0 is never measured)
+SENSORS = {'winding': [3], 'stator': [1, 2, 3]}         # measured nodes (pm = 0 is never measured)
 
 
-def pm_quasi_steady(model, batch):
-    """T(0) with the magnet solved from dT_pm/dt = 0 at t = 0; stator nodes measured."""
+def quasi_steady(model, batch, measured):
+    """T(0) at power-up: measured nodes from the data, the others (always the magnet)
+    solved from dT_U/dt = 0 at t = 0, i.e. A_UU T_U = -(b_U + A_UM T_M)."""
     with torch.no_grad():
         A, b, _ = model.system(batch['u'][:, :1])
     A, b = A[:, 0], b[:, 0]; T0 = batch['y'][:, 0].clone()
-    T0[:, 0] = -(b[:, 0] + (A[:, 0, 1:] * T0[:, 1:]).sum(-1)) / A[:, 0, 0]
+    U = [i for i in range(4) if i not in measured]
+    rhs = -(b[:, U] + (A[:, U][:, :, measured] * T0[:, None, measured]).sum(-1))
+    T0[:, U] = torch.linalg.solve(A[:, U][:, :, U], rhs)               # A_UU is invertible for a symmetric network
     return T0
 
 

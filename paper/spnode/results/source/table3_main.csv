@@ -1,0 +1,9 @@
+quantity_scene,SP-NODE_C,LPTN_C,SINDy_C,reduction_vs_LPTN_pct,reduction_vs_SINDy_pct
+pm_first5,5.330,5.529,5.180,+3.6,-2.9
+pm_full,1.629,2.684,2.585,+39.3,+37.0
+pm_after60,1.030,2.396,2.148,+57.0,+52.1
+pm_matched,1.098,2.406,2.356,+54.4,+53.4
+pm_reset,3.794,4.310,4.489,+12.0,+15.5
+four_full,0.937,1.653,1.404,+43.3,+33.3
+four_matched,0.717,1.555,1.305,+53.9,+45.1
+four_reset,1.989,2.385,2.319,+16.6,+14.2

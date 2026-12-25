@@ -1,0 +1,11 @@
+# The published SHA-256 manifests check the exact bytes of these files.
+/artifacts/** -text
+/paper/** -text
+/spnode/** -text
+/th/** -text
+/scripts/*.ps1 text eol=lf
+/core/*.py text eol=crlf
+/core/export.py text eol=lf
+/core/lptn.py text eol=lf
+/core/sindy.py text eol=lf
+/data/manifests/*.json text eol=crlf

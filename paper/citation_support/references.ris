@@ -1,0 +1,38 @@
+TY  - JOUR
+TI  - Analysis and research on iron loss of multi-layer interior permanent magnet synchronous motor for electric vehicle applications
+AU  - Niu, Lianbo
+T2  - Scientific Reports
+JO  - Scientific Reports
+PY  - 2026
+Y1  - 2026/04/06
+VL  - 16
+IS  - 1
+SP  - 16485
+DO  - 10.1038/s41598-026-46669-6
+AN  - PMID:41942562
+UR  - https://doi.org/10.1038/s41598-026-46669-6
+SN  - 2045-2322
+N1  - 背景支撑。引言第 1 段。Niu 在引言中讨论内置式永磁同步电机温升与不可逆退磁风险。研究的实验对象是铁耗，未测定本电机的退磁临界温度。
+ER  -
+
+TY  - JOUR
+TI  - Multi-objective optimization design of oil spray cooling system for hairpin motor based on particle swarm optimization-backpropagation-non-dominated sorting genetic algorithm III
+AU  - Liu, Yuxi
+AU  - Xu, Pingxiang
+AU  - Chen, Song
+AU  - Li, Shuge
+AU  - Zhang, Jian
+AU  - Liu, Tianshun
+T2  - Scientific Reports
+JO  - Scientific Reports
+PY  - 2026
+Y1  - 2026/03/02
+VL  - 16
+IS  - 1
+SP  - 11593
+DO  - 10.1038/s41598-026-42028-7
+AN  - PMID:41772116
+UR  - https://doi.org/10.1038/s41598-026-42028-7
+SN  - 2045-2322
+N1  - 强支撑。Fluid control equation and motor electromagnetic loss，式（4）。Liu 等在绕组损耗计算中使用 Pₜ = mI²r，其中 I 为相电流有效值。该式支持电流与铜耗的关系。
+ER  -
